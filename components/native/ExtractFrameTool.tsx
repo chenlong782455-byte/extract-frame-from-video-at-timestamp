@@ -49,8 +49,11 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
+  const timeEchoRef = useRef(false);
   const [dragActive, setDragActive] = useState(false);
   const [downloadName, setDownloadName] = useState("frame.png");
+  const previewUrlRef = useRef("");
+  previewUrlRef.current = preview;
 
   const busy = phase === "reading" || phase === "seeking";
   const hasResult = Boolean(preview && png && actual !== null && !busy);
@@ -65,11 +68,13 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     setFrameDuration(null);
   }, []);
 
+  // Unmount only. Depending on preview disposed the open video every time a frame URL changed, so the next-frame step failed.
   useEffect(() => () => {
     abortRef.current += 1;
     decodedRef.current?.input.dispose();
-    if (preview) URL.revokeObjectURL(preview);
-  }, [preview]);
+    decodedRef.current = null;
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+  }, []);
 
   const readFile = useCallback(async (file: File, token: number): Promise<Decoded> => {
     const { Input: MediaInput, BlobSource, VideoSampleSink, CanvasSink, ALL_FORMATS } = await import("mediabunny");
@@ -139,10 +144,14 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         setStatus(strings.firstFrame); setPhase("ready"); return;
       }
       setStatus(strings.encoding);
-      const source = frame.canvas;
-      const blob = source instanceof HTMLCanvasElement
-        ? await new Promise<Blob | null>((resolve) => source.toBlob(resolve, "image/png"))
-        : await source.convertToBlob({ type: "image/png" });
+      // CanvasSink reuses one canvas and closes the sample after drawing. Copy now so the next frame cannot rewrite the preview.
+      const source = document.createElement("canvas");
+      source.width = frame.canvas.width;
+      source.height = frame.canvas.height;
+      const context = source.getContext("2d");
+      if (!context) throw new Error("png");
+      context.drawImage(frame.canvas, 0, 0);
+      const blob = await new Promise<Blob | null>((resolve) => source.toBlob(resolve, "image/png"));
       if (token !== abortRef.current) return;
       if (!blob) throw new Error("png");
       const url = URL.createObjectURL(blob);
@@ -155,7 +164,10 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setRequested(direction === 0 ? seconds : measured);
       setWidth(frame.canvas.width);
       setHeight(frame.canvas.height);
-      if (direction !== 0) setTime(formatTimestamp(measured));
+      if (direction !== 0) {
+        timeEchoRef.current = true;
+        setTime(formatTimestamp(measured));
+      }
       const base = fileName.replace(/\.[^.]+$/, "") || "video";
       setDownloadName(`${base}-frame-${formatTimestamp(measured).replace(/:/g, "-")}.png`);
       setPhase("ready");
@@ -170,7 +182,10 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   useEffect(() => {
     if (!fileName || busy || requested === null) return;
     const next = parseTimestamp(time);
-    if (next === null || next === requested) return;
+    if (next === null) return;
+    if (timeEchoRef.current) { timeEchoRef.current = false; return; }
+    if (actual !== null && Math.abs(next - actual) < 0.0005) return;
+    if (next === requested) return;
     setDirty(true);
     setPng(null);
     setStatus(strings.stale);
@@ -179,6 +194,15 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     const timer = window.setTimeout(() => void extract(next), 220);
     return () => window.clearTimeout(timer);
   }, [busy, duration, extract, fileName, requested, strings, time]);
+
+  // A time typed before the video is ready (the sample path does this) extracts once it opens.
+  useEffect(() => {
+    if (!fileName || duration === null || phase !== "ready" || requested !== null) return;
+    const seconds = parseTimestamp(time);
+    if (seconds === null || seconds === 0) return;
+    if (seconds > duration) return;
+    void extract(seconds);
+  }, [duration, extract, fileName, phase, requested, time]);
 
   const validateAndExtract = () => {
     if (!decodedRef.current) { setError(strings.noFile); setPhase("error"); fileRef.current?.focus(); return; }
@@ -238,7 +262,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <h2>{strings.chooseFile}</h2>
               <p>{fileName || strings.dropHint}</p>
               <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
-              <button id="sample-video" type="button" className="text-link" onClick={() => void loadSample()} disabled={busy}>{strings.sampleButton}</button>
+              <button id="sample-video" type="button" className="text-link" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">

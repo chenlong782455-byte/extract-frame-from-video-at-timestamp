@@ -8,16 +8,6 @@
       "label": "Extract a frame",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Choose monthly Workflow",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Choose yearly Workflow",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [

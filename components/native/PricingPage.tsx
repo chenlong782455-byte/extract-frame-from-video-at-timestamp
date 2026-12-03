@@ -34,17 +34,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       <p>Save a still from your video without an account.</p>
                       <a className="button button-secondary" href="/">Extract a frame</a>
                     </article>
-                    <article className="plan-card plan-card-paid" data-billing="monthly">
+                    <article className="plan-card plan-card-paid billing-month" data-billing="monthly">
                       <h2>Workflow</h2>
                       <p className="plan-price"><span>$2.99</span> /month</p>
                       <p>Keep your handoffs organized as new jobs come in. Billed $2.99 monthly.</p>
-                      <a className="button button-primary" href="/api/pay/checkout?plan=workflow" data-shipsite-checkout data-product="workflow">Choose monthly Workflow</a>
+                      <p className="plan-coming-soon">Coming soon</p>
                     </article>
                     <article className="plan-card plan-card-paid billing-year" data-billing="yearly">
                       <h2>Workflow</h2>
                       <p className="plan-price"><span>$2.49</span> /month</p>
                       <p>Save 17%. Billed $29.90 yearly. For recordings you deliver throughout the year.</p>
-                      <a className="button button-primary" href="/api/pay/checkout?plan=workflow_yearly" data-shipsite-checkout data-product="workflow_yearly">Choose yearly Workflow</a>
+                      <p className="plan-coming-soon">Coming soon</p>
                     </article>
                   </div>
                 </div>
