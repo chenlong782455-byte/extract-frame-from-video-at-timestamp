@@ -158,40 +158,6 @@
     "lastModified": "2026-12-03"
   },
   {
-    "path": "/account-archived/",
-    "contentKey": "account",
-    "title": "Extract Frame From Video At Timestamp | Account",
-    "description": "Find your Workflow projects, naming presets, and delivery records, or manage your subscription.",
-    "index": false,
-    "canonical": "/account-archived/",
-    "navLabel": "",
-    "publicExposure": false,
-    "role": "feature",
-    "routeArchetype": "account",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/account/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c6b74a2a01c55608ebc7ab658cf3f39900f0ebdc9f083efab031aeb1884e10a6",
-    "requiredStates": [
-      "unauthenticated_redirect",
-      "loading",
-      "ready",
-      "error",
-      "session_expired"
-    ],
-    "requiredActions": [
-      "load_session_identity",
-      "navigate_account_sections",
-      "logout"
-    ],
-    "copyContractRef": "copy:04086935cc2b7bf4171e7e6dc4dbb38a76b8e298d56d435cc187857896f109e6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
     "path": "/about/",
     "contentKey": "about",
     "title": "About Extract Frame From Video At Timestamp",

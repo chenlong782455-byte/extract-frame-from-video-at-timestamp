@@ -1,1 +1,8 @@
-{}
+{
+  "/images/handoff.png": {
+    "src": "/images/derived/share/handoff.35d9abd9.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "35d9abd9be96b46ae3224b825ba990a733951c5dae61fcd9183204275641dd3c"
+  }
+}

@@ -165,6 +165,11 @@ h3 { font-size: 24px; }
 .reading-column { max-width: 75ch; }
 .reading-column p + p { margin-top: 16px; }
 .reading-column ul, .reading-column ol { padding-left: 24px; display: grid; gap: 10px; }
+.contact-form { display: grid; gap: 14px; max-width: 640px; margin-top: 28px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 700; }
+.contact-form input, .contact-form textarea { width: 100%; min-height: 48px; border: 2px solid #2d4f62; border-radius: var(--radius-small); background: var(--surface); color: var(--ink); padding: 10px 12px; font: inherit; }
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-status { min-height: 24px; color: var(--muted); }
 
 @media (max-width: 900px) {
   .header-inner { min-height: 66px; gap: 12px; flex-wrap: wrap; padding-block: 10px; }

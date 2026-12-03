@@ -133,6 +133,24 @@ const FREE_LIMITS = {
   checklist_exports_per_month: 0,
 };
 
+async function storeContact(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  const email = String(body.email ?? "").trim();
+  const message = String(body.message ?? "").trim();
+  const name = String(body.name ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10 || message.length > 4000) {
+    return json({ error: "invalid_contact" }, 400);
+  }
+  if (!env.DB) return json({ error: "contact_unavailable" }, 503);
+  const id = `msg_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
+  const created = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
+  ).bind(id, "/contact/", JSON.stringify({ name, email, message }), created).run();
+  return json({ ok: true, id });
+}
+
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -169,7 +187,7 @@ async function handleApi(request, env) {
   }
   if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payment_not_connected" }, 503);
   if (path === "/api/_site/contact" && method === "POST") {
-    return json({ error: "contact_unavailable" }, 503);
+    return storeContact(request, env);
   }
   if (path.startsWith("/api/workflow/")) {
     return json({ error: "sign_in_required" }, 401);
