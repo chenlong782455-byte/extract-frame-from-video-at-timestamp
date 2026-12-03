@@ -6,481 +6,248 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Extract Frame From Video At Timestamp | Free PNG Tool",
-    "description": "Extract Frame From Video At Timestamp for free. Check which frame you selected and save a full-size PNG from a video on your device.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Frame Extractor",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "78b7bd6f52508a1ff6e80d7337ff7246cbe8d8cd68b32ef49934fdd48d1365da",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:7d519bdc1f1469ff6a26413f2cd0f095feda646f9ce385c160998c718eb91087",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Extract Frame From Video At Timestamp | Frame Extractor Pricing",
-    "description": "Compare free frame extraction with Workflow for organizing projects, reusing file names, and keeping delivery records.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "0f25c106ef776129115edab3e856120ed11b8d135d0d8577d153f9cef94a2159",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:aa89ef1e3e7567a07038eaf7dc8063a89e40d72724295712eb08b8cae103fef2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Video frame extractor privacy — Extract Frame From Video At Timestamp",
-    "description": "See what stays on your device and how hosting, Workflow and support handle information.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9525632b2c22503ea9c8d78ab8fc3b94ed59760ff155ad7207457e960a313f5c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:38d2bb9ebc29867d016e0ecc2342c6a7293f6d7ac289dd45d534448c7b5e6e6d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Extract Frame From Video At Timestamp | Terms of Use",
-    "description": "Read the terms for using frames from your videos and handling subscription charges.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d1a4adc6c5575a1dcf9f271dc0912d36956d818b4186c59b8ee38c104c4f7612",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6e62fa3b4fb4ca0e4fbefe3307e242b011d289b5eb98b518cab38aecff9eaad0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Video frame extractor support — Extract Frame From Video At Timestamp",
-    "description": "Report a video preview or download problem, suggest a feature, or ask about billing or privacy using the contact form.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f66747fa88c025d26849a4ade9ad74288bc307256d7af6fc1298bd9b5c94de3c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:aae1defd56631c53f2847777236356214d7802ff9ffca65bb095e24699c5b402",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Extract Frame From Video At Timestamp",
-    "description": "See how the tool finds a frame in your recording, why its time can differ from the one you entered, and who runs the site.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "adb6b8344178a011fbea4258653dcf6cbc0f7545cee7a26200f51f02af791f32",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7cb684f5e5b31ccb04422ac8a061d50aaaee6c322281922539af399cc77f9745",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Extract Frame From Video At Timestamp | Free PNG Tool",
+      "description": "Extract Frame From Video At Timestamp for free. Check which frame you selected and save a full-size PNG from a video on your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Frame Extractor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "78b7bd6f52508a1ff6e80d7337ff7246cbe8d8cd68b32ef49934fdd48d1365da",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7d519bdc1f1469ff6a26413f2cd0f095feda646f9ce385c160998c718eb91087",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Extract Frame From Video At Timestamp | Frame Extractor Pricing",
+      "description": "Compare free frame extraction with Workflow for organizing projects, reusing file names, and keeping delivery records.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0f25c106ef776129115edab3e856120ed11b8d135d0d8577d153f9cef94a2159",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:aa89ef1e3e7567a07038eaf7dc8063a89e40d72724295712eb08b8cae103fef2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Video frame extractor privacy — Extract Frame From Video At Timestamp",
+      "description": "See what stays on your device and how hosting, Workflow and support handle information.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9525632b2c22503ea9c8d78ab8fc3b94ed59760ff155ad7207457e960a313f5c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:38d2bb9ebc29867d016e0ecc2342c6a7293f6d7ac289dd45d534448c7b5e6e6d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Extract Frame From Video At Timestamp | Terms of Use",
+      "description": "Read the terms for using frames from your videos and handling subscription charges.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d1a4adc6c5575a1dcf9f271dc0912d36956d818b4186c59b8ee38c104c4f7612",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6e62fa3b4fb4ca0e4fbefe3307e242b011d289b5eb98b518cab38aecff9eaad0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Video frame extractor support — Extract Frame From Video At Timestamp",
+      "description": "Report a video preview or download problem, suggest a feature, or ask about billing or privacy using the contact form.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f66747fa88c025d26849a4ade9ad74288bc307256d7af6fc1298bd9b5c94de3c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:aae1defd56631c53f2847777236356214d7802ff9ffca65bb095e24699c5b402",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Extract Frame From Video At Timestamp",
+      "description": "See how the tool finds a frame in your recording, why its time can differ from the one you entered, and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "adb6b8344178a011fbea4258653dcf6cbc0f7545cee7a26200f51f02af791f32",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7cb684f5e5b31ccb04422ac8a061d50aaaee6c322281922539af399cc77f9745",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
   "nav": [
-  {
-    "label": "Frame Extractor",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Frame Extractor",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#153548",
-  "surface": "#244b60",
-  "text": "#f6f7f1",
-  "accent": "#ffcb96",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [],
-  "typeScale": 1.5,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#153548",
     "surface": "#244b60",
     "text": "#f6f7f1",
     "accent": "#ffcb96",
-    "secondary": "#a3bbc5",
-    "gradient": {
-      "angle": 180,
-      "from": "#314751",
-      "to": "#5b625f"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [],
+    "typeScale": 1.5,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#153548",
+      "surface": "#244b60",
+      "text": "#f6f7f1",
+      "accent": "#ffcb96",
+      "secondary": "#a3bbc5",
+      "gradient": {
+        "angle": 180,
+        "from": "#314751",
+        "to": "#5b625f"
+      },
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Barlow Semi Condensed', sans-serif"
     },
-    "font": "'Public Sans', Arial, sans-serif",
-    "headingFont": "'Barlow Semi Condensed', sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "textureOpacity": 0
     },
-    "textureOpacity": 0
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The frame behind your time note",
+      "lede": "Open your recording, check the picture at your timestamp and save it at its original size."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "The frame behind your time note",
-    "lede": "Open your recording, check the picture at your timestamp and save it at its original size."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "文件区原位展现解码图像与双时刻",
-            "capability": "extract-frame"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "source": "timestamp-and-frame",
-            "span": 7
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "source": "compatibility"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "source": "delivery"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison"
-        },
-        {
-          "type": "prose",
-          "source": "purchase"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "dataGrid",
-          "source": "archive"
-        },
-        {
-          "type": "actions",
-          "source": "subscription"
-        },
-        {
-          "type": "prose",
-          "source": "return"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "source": "report"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "media",
-          "source": "method"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "on-your-device"
-        },
-        {
-          "type": "prose",
-          "source": "site-visits"
-        },
-        {
-          "type": "prose",
-          "source": "workflow-data"
-        },
-        {
-          "type": "prose",
-          "source": "privacy-requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "materials"
-        },
-        {
-          "type": "prose",
-          "source": "payments"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -540,249 +307,502 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "prose",
+            "source": "purchase"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "dataGrid",
+            "source": "archive"
+          },
+          {
+            "type": "actions",
+            "source": "subscription"
+          },
+          {
+            "type": "prose",
+            "source": "return"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "source": "report"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "media",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "on-your-device"
+          },
+          {
+            "type": "prose",
+            "source": "site-visits"
+          },
+          {
+            "type": "prose",
+            "source": "workflow-data"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "materials"
+          },
+          {
+            "type": "prose",
+            "source": "payments"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "文件区原位展现解码图像与双时刻",
+                "capability": "extract-frame"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "timestamp-and-frame",
+                "span": 7
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "compatibility"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "delivery"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "extract-frame",
-    "title": "Frame Extractor",
-    "jtbd": "Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available.",
-    "inputs": [
-      {
-        "id": "video",
-        "kind": "file",
-        "label": "Open a video",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "Full tutorial screencast, MP4 or WebM, several minutes to a full lecture, often over 100 MB."
-        }
-      },
-      {
-        "id": "timestamp",
-        "kind": "text",
-        "label": "Requested timestamp",
-        "placeholder": "00:00:00.000",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Selected frame",
-      "description": "Show decoded pixels, requested and measured times and native dimensions. Save the same pixels to PNG."
-    },
-    "acceptance": [
-      {
-        "id": "inspect-and-save",
-        "given": {
-          "timestamp": "0.540"
+    {
+      "id": "extract-frame",
+      "title": "Frame Extractor",
+      "jtbd": "Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available.",
+      "inputs": [
+        {
+          "id": "video",
+          "kind": "file",
+          "label": "Open a video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "Full tutorial screencast, MP4 or WebM, several minutes to a full lecture, often over 100 MB."
+          }
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "160 × 90"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "#tool",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
+        {
+          "id": "timestamp",
+          "kind": "text",
+          "label": "Requested timestamp",
+          "placeholder": "00:00:00.000",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Selected frame",
+        "description": "Show decoded pixels, requested and measured times and native dimensions. Save the same pixels to PNG."
+      },
+      "acceptance": [
+        {
+          "id": "inspect-and-save",
+          "given": {
+            "timestamp": "0.540"
           },
-          {
-            "do": "assert-text",
-            "target": "[data-actual]",
-            "contains": "0.500"
-          },
-          {
-            "do": "click",
-            "target": "Next frame"
-          },
-          {
-            "do": "wait-for",
-            "target": "#tool",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-actual]",
-            "contains": "0.583"
-          },
-          {
-            "do": "click",
-            "target": "Previous frame"
-          },
-          {
-            "do": "download",
-            "target": "Save PNG",
-            "minBytes": 64,
-            "type": "png"
-          }
-        ],
-        "files": {
-          "video": {
-            "name": "shipsite-test-video.mp4",
-            "mimeType": "video/mp4",
-            "base64": "AAAAGGZ0eXBpc29t"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "160 × 90"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "#tool",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-actual]",
+              "contains": "0.500"
+            },
+            {
+              "do": "click",
+              "target": "Next frame"
+            },
+            {
+              "do": "wait-for",
+              "target": "#tool",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-actual]",
+              "contains": "0.583"
+            },
+            {
+              "do": "click",
+              "target": "Previous frame"
+            },
+            {
+              "do": "download",
+              "target": "Save PNG",
+              "minBytes": 64,
+              "type": "png"
+            }
+          ],
+          "files": {
+            "video": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Local media is read in this browser; neither pixels nor timestamps are uploaded for extraction."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Local media is read in this browser; neither pixels nor timestamps are uploaded for extraction."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "b408274c9304a5fd0984dae1650c3059e8816120f0c991279efd565d5af7787f",
   "assetPlan": [
-  {
-    "path": "/images/handoff.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "A picture proof being placed beside its matching tutorial step.",
-    "source": "ai-image-generated",
-    "sourcePage": null,
-    "license": "ai-image-generated",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "delivery",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/entities/projects-for-grouping-related-deliveries.svg",
-    "subject": "Projects for grouping related deliveries",
-    "purpose": "",
-    "alt": "Projects for grouping related deliveries",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "projects-for-grouping-related-deliveries",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/naming-presets-for-consistent-filenames.svg",
-    "subject": "Naming presets for consistent filenames",
-    "purpose": "",
-    "alt": "Naming presets for consistent filenames",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "naming-presets-for-consistent-filenames",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/delivery-records-for-tracking-handoffs.svg",
-    "subject": "Delivery records for tracking handoffs",
-    "purpose": "",
-    "alt": "Delivery records for tracking handoffs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "delivery-records-for-tracking-handoffs",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checklist-exports-for-sharing-handoff-details.svg",
-    "subject": "Checklist exports for sharing handoff details",
-    "purpose": "",
-    "alt": "Checklist exports for sharing handoff details",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checklist-exports-for-sharing-handoff-details",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/handoff.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A picture proof being placed beside its matching tutorial step.",
+      "source": "ai-image-generated",
+      "sourcePage": null,
+      "license": "ai-image-generated",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "delivery",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/projects-for-grouping-related-deliveries.svg",
+      "subject": "Projects for grouping related deliveries",
+      "purpose": "",
+      "alt": "Projects for grouping related deliveries",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "projects-for-grouping-related-deliveries",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/naming-presets-for-consistent-filenames.svg",
+      "subject": "Naming presets for consistent filenames",
+      "purpose": "",
+      "alt": "Naming presets for consistent filenames",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "naming-presets-for-consistent-filenames",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/delivery-records-for-tracking-handoffs.svg",
+      "subject": "Delivery records for tracking handoffs",
+      "purpose": "",
+      "alt": "Delivery records for tracking handoffs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "delivery-records-for-tracking-handoffs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checklist-exports-for-sharing-handoff-details.svg",
+      "subject": "Checklist exports for sharing handoff details",
+      "purpose": "",
+      "alt": "Checklist exports for sharing handoff details",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checklist-exports-for-sharing-handoff-details",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#153548;--surface:#244b60;--text:#f6f7f1;--accent:#ffcb96;--edge:#a3bbc5}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 'Public Sans',Arial,sans-serif}header,main,footer{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}h1,h2,h3{font-family:'Barlow Semi Condensed',sans-serif;text-wrap:balance}h1{font-size:clamp(40px,5.6vw,80px);line-height:.98}p{max-width:72ch;text-wrap:pretty}button,input,select{font:inherit;min-height:48px;border-radius:4px}button{background:var(--accent);color:#153548}button:hover{outline:2px solid var(--accent);outline-offset:2px}button:active{filter:brightness(.85);transform:translateY(2px)}:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled,[aria-disabled=true]{background:#576b75;color:white}output,td{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "extract-frame"
+    "executableCapabilityIds": [
+      "extract-frame"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;700&display=swap"],
   "ogImage": "/images/handoff.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Frame extraction",
-    "links": [
-      {
-        "label": "Frame Extractor",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Site information",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
+    {
+      "title": "Frame extraction",
+      "links": [
+        {
+          "label": "Frame Extractor",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Site information",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "An independent site run by its owner."
 }

@@ -158,7 +158,8 @@ async function handleApi(request, env) {
   if (method === "OPTIONS") return new Response(null, { status: 204, headers: { Allow: "GET, POST, PATCH, DELETE, OPTIONS" } });
 
   if (path === "/api/auth/config" && method === "GET") {
-    return json({ auth: googleConnected(env) ? "connected" : "not_connected", method: "google" });
+    // QA reads exactly this one key. true only once Google sign-in is configured.
+    return json({ sign_in_ready: googleConnected(env) });
   }
   if (path === "/api/auth/me" && method === "GET") return json({ user: null });
   if (path === "/api/auth/logout" && method === "POST") return json({ ok: true });

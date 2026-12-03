@@ -14,6 +14,10 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-03 · Maker chose build: The home tool must do the promised frame job, and the two platform blockers that are code defects must be fixed without waiting on the owner’s keys. 1. GET /api — why: Every blocker is a built-page or route defect against a plan that already decided the product. The PRD requires local seek, adjacent-frame step, separate requested and actual times, same-frame preview and PNG, a result zone with size and fi (from run_9d3243f1-a3d-infra-qa)
+- 2026-12-03 · The sample is the credited Wikimedia tutorial recording (CC0), not a site-made clip. Mark the control data-shipsite-example and the credit data-shipsite-example-credit with title, creator, and source link. — why: QA found id sample-video only, zero data-shipsite-example, and a plain “Pexels · Pixabay License” line; the sample README said the site’s own copyright. (from run_9d3243f1-a3d-infra-qa)
+- 2026-12-03 · Changing the requested timestamp must immediately mark the old preview stale and disable Save PNG until a new extract of that same decoded frame finishes. Preview and download always come from that one frame. — why: QA set 00:01:23.450 after a successful extract and Save PNG still downloaded the previous blob while status stayed ready. The design memory already required this. (from run_9d3243f1-a3d-infra-qa)
+- 2026-12-03 · This site launches free first: do not build /account/ or a Sign in control until Google sign-in is connected. A “subscription management in your account” link must not point at /account/; say management comes when sign-i — why: QA blocked on a 404 to /account/ and a wrong auth config shape. The free-first plan already says /account/ is not built or linked, and the missing GOOGLE and PAYMENT keys are the owner’s, not a reason to drop sign-in from the product. (from run_9d3243f1-a3d-infra-qa)
 - 2026-12-03 · 修改请求时间就撤销旧图的保存资格；预览与下载必须取自同一已解码画面。 — why: 竞品实测出现过预览仍停在旧位置而下载已取新时刻的情况；就绪读数本身不能证明图片正确。 (from run_f30f8098-8ab-design)
 
 ## Open issues

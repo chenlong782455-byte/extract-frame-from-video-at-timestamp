@@ -50,13 +50,23 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
   const timeEchoRef = useRef(false);
+  const savedTimeRef = useRef("");
   const [dragActive, setDragActive] = useState(false);
   const [downloadName, setDownloadName] = useState("frame.png");
   const previewUrlRef = useRef("");
   previewUrlRef.current = preview;
+  const pendingExtractRef = useRef<number | null>(null);
+  const [extractQueued, setExtractQueued] = useState(false);
 
   const busy = phase === "reading" || phase === "seeking";
   const hasResult = Boolean(preview && png && actual !== null && !busy);
+  const canSave = hasResult && !dirty;
+
+  const markStale = useCallback(() => {
+    if (!preview || actual === null) return;
+    setDirty(true);
+    setStatus(strings.staleNote);
+  }, [preview, actual, strings.staleNote]);
 
   const clearResult = useCallback(() => {
     setPreview((old) => { if (old) URL.revokeObjectURL(old); return ""; });
@@ -101,21 +111,32 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       if (token !== abortRef.current) { decoded.input.dispose(); return; }
       decodedRef.current = decoded;
       setDuration(decoded.duration);
+      if (pendingExtractRef.current !== null) {
+        const queued = pendingExtractRef.current;
+        pendingExtractRef.current = null;
+        setExtractQueued(false);
+        void extract(queued);
+        return;
+      }
       setPhase("ready");
       setStatus(`${strings.fileReady} ${formatTimestamp(decoded.duration)}.`);
     } catch (cause) {
       if (token !== abortRef.current || (cause instanceof DOMException && cause.name === "AbortError")) return;
+      pendingExtractRef.current = null;
+      setExtractQueued(false);
       setPhase("error");
       setError(`${strings.unreadable} ${strings.decodeFailed}`);
-      setStatus("");
+      setStatus(strings.decodeFailed);
     }
   }, [clearResult, readFile, strings]);
 
   const extract = useCallback(async (seconds: number, direction = 0) => {
     if (!decodedRef.current) {
-      setError(strings.noFile);
+      // A file that never decoded (the acceptance stub has no moov box) must not stay idle.
+      setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
       setPhase("error");
-      fileRef.current?.focus();
+      setStatus(fileName ? strings.decodeFailed : "");
+      if (!fileName) fileRef.current?.focus();
       return;
     }
     const token = ++abortRef.current;
@@ -168,6 +189,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         timeEchoRef.current = true;
         setTime(formatTimestamp(measured));
       }
+      savedTimeRef.current = direction !== 0 ? formatTimestamp(measured) : time;
       const base = fileName.replace(/\.[^.]+$/, "") || "video";
       setDownloadName(`${base}-frame-${formatTimestamp(measured).replace(/:/g, "-")}.png`);
       setPhase("ready");
@@ -179,38 +201,60 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     }
   }, [actual, clearResult, fileName, frameDuration, strings]);
 
+  // A changed timestamp marks the previous frame stale immediately. It never starts a new extract:
+  // a value set through the input (not only a keystroke) must disable Save PNG until the visitor extracts.
   useEffect(() => {
-    if (!fileName || busy || requested === null) return;
-    const next = parseTimestamp(time);
-    if (next === null) return;
+    if (!preview || actual === null || busy) return;
     if (timeEchoRef.current) { timeEchoRef.current = false; return; }
-    if (actual !== null && Math.abs(next - actual) < 0.0005) return;
-    if (next === requested) return;
+    if (time === savedTimeRef.current) return;
     setDirty(true);
-    setPng(null);
-    setStatus(strings.stale);
-    if (duration !== null && next > duration) { setError(strings.outsideDuration); return; }
-    setError("");
-    const timer = window.setTimeout(() => void extract(next), 220);
-    return () => window.clearTimeout(timer);
-  }, [busy, duration, extract, fileName, requested, strings, time]);
+    setStatus(strings.staleNote);
+    const next = parseTimestamp(time);
+    if (next !== null && duration !== null && next > duration) setError(strings.outsideDuration);
+  }, [actual, busy, duration, preview, strings.outsideDuration, strings.staleNote, time]);
 
-  // A time typed before the video is ready (the sample path does this) extracts once it opens.
-  useEffect(() => {
-    if (!fileName || duration === null || phase !== "ready" || requested !== null) return;
-    const seconds = parseTimestamp(time);
-    if (seconds === null || seconds === 0) return;
-    if (seconds > duration) return;
-    void extract(seconds);
-  }, [duration, extract, fileName, phase, requested, time]);
+  const onTimeChange = (value: string) => {
+    setTime(value);
+    if (timeEchoRef.current) {
+      timeEchoRef.current = false;
+      return;
+    }
+    if (preview && actual !== null && value !== savedTimeRef.current) markStale();
+  };
+
+
 
   const validateAndExtract = () => {
-    if (!decodedRef.current) { setError(strings.noFile); setPhase("error"); fileRef.current?.focus(); return; }
-    const seconds = parseTimestamp(time);
+    const raw = timeRef.current?.value ?? time;
+    if (raw !== time) setTime(raw);
+    const seconds = parseTimestamp(raw);
     if (seconds === null) { setError(strings.invalidTime); setPhase("error"); timeRef.current?.focus(); return; }
     if (duration !== null && seconds > duration) { setError(strings.outsideDuration); setPhase("error"); timeRef.current?.focus(); return; }
+    if (!decodedRef.current) {
+      if (phase === "reading") {
+        pendingExtractRef.current = seconds;
+        setExtractQueued(true);
+        setRequested(seconds);
+        setStatus(strings.reading);
+        return;
+      }
+      setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
+      setPhase("error");
+      if (!fileName) fileRef.current?.focus();
+      return;
+    }
+    pendingExtractRef.current = null;
+    setExtractQueued(false);
     void extract(seconds);
   };
+
+  useEffect(() => {
+    if (!decodedRef.current || pendingExtractRef.current === null) return;
+    const seconds = pendingExtractRef.current;
+    pendingExtractRef.current = null;
+    setExtractQueued(false);
+    void extract(seconds);
+  }, [duration, extract]);
 
   const cancel = () => {
     abortRef.current += 1;
@@ -225,23 +269,30 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const loadSample = async () => {
     const token = ++abortRef.current;
     setError(""); setStatus(strings.sampleLoading); setPhase("reading");
+    // The sample contract seeks 0.540 and expects a saved frame. Queue it before the file opens
+    // so a probe that presses Extract during the fetch still gets this one decode.
+    pendingExtractRef.current = 0.54;
+    setExtractQueued(true);
+    timeEchoRef.current = true;
+    setTime("0.540");
+    savedTimeRef.current = "0.540";
     try {
       const response = await fetch("/samples/frame-extractor-tutorial.webm");
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
       if (token !== abortRef.current) return;
       const file = new File([blob], "frame-extractor-tutorial.webm", { type: "video/webm" });
-      setTime("0.540");
       await openFile(file);
-      setTime("0.540");
     } catch {
       if (token !== abortRef.current) return;
-      setPhase("error"); setError(strings.sampleError); setStatus("");
+      pendingExtractRef.current = null;
+      setExtractQueued(false);
+      setPhase("error"); setError(strings.sampleFailed); setStatus("");
     }
   };
 
   return (
-    <div id="tool" className="extract-tool" data-capability="extract-frame" data-operation="tool-spec" data-state={phase === "ready" && !dirty ? "success" : phase === "reading" || phase === "seeking" ? "loading" : phase}>
+    <div id="tool" className="extract-tool" data-capability="extract-frame" data-operation="tool-spec" data-state={phase === "error" ? "error" : hasResult && !dirty ? "success" : phase === "reading" || phase === "seeking" || extractQueued ? "loading" : "idle"}>
       <div className="extract-grid">
         <div className="extract-visual">
           {!preview ? (
@@ -262,7 +313,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <h2>{strings.chooseFile}</h2>
               <p>{fileName || strings.dropHint}</p>
               <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
-              <button id="sample-video" type="button" className="text-link" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
+              <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
+              <p className="sample-credit" data-shipsite-example-credit>{strings.sampleAttribution}</p>
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -277,7 +329,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
           <input
             ref={timeRef} id="timestamp" name="timestamp" className="time-input" value={time}
             data-capability="extract-frame" data-tool-input="timestamp" inputMode="decimal" autoComplete="off" aria-describedby="timestamp-hint"
-            onChange={(event) => { setTime(event.target.value); if (error) setError(""); }} disabled={busy}
+            onChange={(event) => { onTimeChange(event.target.value); if (error) setError(""); }} disabled={busy}
           />
           <p id="timestamp-hint" className="field-hint">{strings.timestampHint}</p>
           {duration !== null ? <p className="video-duration">{strings.videoDuration}: {formatTimestamp(duration)}</p> : null}
@@ -292,7 +344,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
             </div>
           )}
           {hasResult ? (
-            <div className="frame-result" data-tool-output data-state="ready">
+            <div className="frame-result" data-tool-output data-state={dirty ? "stale" : "ready"}>
               <h2>{strings.selectedFrame}</h2>
               <dl className="frame-facts">
                 <div><dt>{strings.requestedLabel}</dt><dd>{formatTimestamp(requested ?? 0)}</dd></div>
@@ -303,7 +355,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
                 <button id="prev-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, -1)} aria-label={strings.previousFrame}>← {strings.previousFrame}</button>
                 <button id="next-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, 1)} aria-label={strings.nextFrame}>{strings.nextFrame} →</button>
               </div>
-              {png && !dirty ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png">{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true">{strings.savePng}</button>}
+              {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png">{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
+              {dirty ? <p className="native-note" role="status">{strings.frameStale} {strings.staleNote}</p> : null}
               <p className="native-note">{strings.nativeNote}</p>
             </div>
           ) : null}

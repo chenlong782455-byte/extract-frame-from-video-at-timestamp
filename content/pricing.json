@@ -95,7 +95,7 @@
     },
     {
       "question": "Where do I cancel my subscription?",
-      "answer": "Go to [subscription management in your account](/account/) to cancel renewal."
+      "answer": "Use the [billing support form](/contact/) to cancel renewal."
     },
     {
       "question": "How do I ask about a refund?",
@@ -119,7 +119,7 @@
         "name": "Where do I cancel my subscription?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Go to subscription management in your account to cancel renewal."
+          "text": "Use the billing support form to cancel renewal."
         }
       },
       {
