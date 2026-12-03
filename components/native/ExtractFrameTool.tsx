@@ -217,7 +217,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   };
 
   return (
-    <div id="tool" className="extract-tool" data-capability="extract-frame" data-state={phase === "ready" && !dirty ? "success" : phase === "reading" || phase === "seeking" ? "loading" : phase}>
+    <div id="tool" className="extract-tool" data-capability="extract-frame" data-operation="tool-spec" data-state={phase === "ready" && !dirty ? "success" : phase === "reading" || phase === "seeking" ? "loading" : phase}>
       <div className="extract-grid">
         <div className="extract-visual">
           {!preview ? (
@@ -230,7 +230,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
             >
               <input
                 ref={fileRef} id="video-file" className="sr-only" type="file" accept="video/mp4,video/webm,video/*"
-                data-capability="extract-frame" aria-label={strings.chooseFile} disabled={busy}
+                data-capability="extract-frame" data-tool-input="video" aria-label={strings.chooseFile} disabled={busy}
                 onChange={(event) => { const file = event.target.files?.[0]; if (file) void openFile(file); event.target.value = ""; }}
               />
               <span className="step-number">1</span>
@@ -252,13 +252,13 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
           <div className="time-heading"><span className="step-number">2</span><label htmlFor="timestamp">{strings.timestampLabel}</label></div>
           <input
             ref={timeRef} id="timestamp" name="timestamp" className="time-input" value={time}
-            data-capability="extract-frame" inputMode="decimal" autoComplete="off" aria-describedby="timestamp-hint"
+            data-capability="extract-frame" data-tool-input="timestamp" inputMode="decimal" autoComplete="off" aria-describedby="timestamp-hint"
             onChange={(event) => { setTime(event.target.value); if (error) setError(""); }} disabled={busy}
           />
           <p id="timestamp-hint" className="field-hint">{strings.timestampHint}</p>
           {duration !== null ? <p className="video-duration">{strings.videoDuration}: {formatTimestamp(duration)}</p> : null}
           {!busy ? (
-            <button id="extract" type="button" className="button button-primary extract-action" onClick={validateAndExtract} aria-disabled={!fileName}>
+            <button id="extract" type="button" className="button button-primary extract-action" data-jtbd-action onClick={validateAndExtract} aria-disabled={!fileName}>
               {fileName ? strings.extractFrame : strings.chooseVideo}
             </button>
           ) : (
@@ -268,7 +268,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
             </div>
           )}
           {hasResult ? (
-            <div className="frame-result" data-state="ready">
+            <div className="frame-result" data-tool-output data-state="ready">
               <h2>{strings.selectedFrame}</h2>
               <dl className="frame-facts">
                 <div><dt>{strings.requestedLabel}</dt><dd>{formatTimestamp(requested ?? 0)}</dd></div>
