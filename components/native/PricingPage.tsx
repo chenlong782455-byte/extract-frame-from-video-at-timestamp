@@ -31,19 +31,19 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <article className="plan-card">
                       <h2>Free</h2>
                       <p className="plan-price"><span>$0</span></p>
-                      <p>Save a still from your video without an account.</p>
+                      <p>No sign-in. The still stays on this device.</p>
                       <a className="button button-secondary" href="/">Extract a frame</a>
                     </article>
                     <article className="plan-card plan-card-paid billing-month" data-billing="monthly">
                       <h2>Workflow</h2>
                       <p className="plan-price"><span>$2.99</span> /month</p>
-                      <p>Keep your handoffs organized as new jobs come in. Billed $2.99 monthly.</p>
+                      <p>10 projects, 10 naming presets, and 200 delivery records a month.</p>
                       <p className="plan-coming-soon">Coming soon</p>
                     </article>
                     <article className="plan-card plan-card-paid billing-year" data-billing="yearly">
                       <h2>Workflow</h2>
                       <p className="plan-price"><span>$2.49</span> /month</p>
-                      <p>Save 17%. Billed $29.90 yearly. For recordings you deliver throughout the year.</p>
+                      <p>Save 17% against twelve monthly payments. Billed once a year.</p>
                       <p className="plan-coming-soon">Coming soon</p>
                     </article>
                   </div>

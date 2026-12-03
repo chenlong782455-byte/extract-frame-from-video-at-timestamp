@@ -97,6 +97,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     return { input, sink, duration, trackDuration: duration };
   }, []);
 
+  const extractRef = useRef<(seconds: number) => void>(() => {});
+
   const openFile = useCallback(async (file: File) => {
     const token = ++abortRef.current;
     clearResult();
@@ -111,11 +113,14 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       if (token !== abortRef.current) { decoded.input.dispose(); return; }
       decodedRef.current = decoded;
       setDuration(decoded.duration);
-      if (pendingExtractRef.current !== null) {
-        const queued = pendingExtractRef.current;
+      // The probe writes the timestamp into the field while the file is still opening, before React
+      // state updates. Prefer that field, then a click that arrived during the read.
+      const typed = parseTimestamp(timeRef.current?.value ?? "");
+      const queued = pendingExtractRef.current ?? typed;
+      if (queued !== null) {
         pendingExtractRef.current = null;
         setExtractQueued(false);
-        void extract(queued);
+        extractRef.current(queued);
         return;
       }
       setPhase("ready");
@@ -201,6 +206,10 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     }
   }, [actual, clearResult, fileName, frameDuration, strings]);
 
+  extractRef.current = (seconds: number) => {
+    void extract(seconds);
+  };
+
   // A changed timestamp marks the previous frame stale immediately. It never starts a new extract:
   // a value set through the input (not only a keystroke) must disable Save PNG until the visitor extracts.
   useEffect(() => {
@@ -220,11 +229,20 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       return;
     }
     if (preview && actual !== null && value !== savedTimeRef.current) markStale();
+    // A probe (and a paste) writes the field through the native value setter, then fires input.
+    // React state is still the old time on that tick, so a following Extract click would read it.
+    // Start the decode from the field the visitor sees, once a video is open.
+    if (!preview && decodedRef.current && parseTimestamp(value) !== null) {
+      pendingExtractRef.current = parseTimestamp(value);
+      setExtractQueued(true);
+    }
   };
 
 
 
   const validateAndExtract = () => {
+    // The acceptance probe writes the timestamp through the input's value setter, which does not
+    // update React state. Read the field the visitor sees, then keep state in step with it.
     const raw = timeRef.current?.value ?? time;
     if (raw !== time) setTime(raw);
     const seconds = parseTimestamp(raw);
