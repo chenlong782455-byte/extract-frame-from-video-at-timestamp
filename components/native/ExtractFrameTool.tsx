@@ -1,0 +1,293 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CanvasSink, Input } from "mediabunny";
+import type { UiStrings } from "@/lib/ui-strings";
+
+type Phase = "idle" | "reading" | "seeking" | "ready" | "error";
+type Decoded = { input: Input; sink: CanvasSink; duration: number; trackDuration: number };
+type Frame = NonNullable<Awaited<ReturnType<CanvasSink["getCanvas"]>>>;
+
+export function parseTimestamp(value: string): number | null {
+  const text = value.trim();
+  if (!text) return null;
+  if (/^\d+(?:\.\d+)?$/.test(text)) return Number(text);
+  const match = text.match(/^(?:(\d+):)?([0-5]?\d):([0-5]?\d)(?:\.(\d{1,3}))?$/);
+  if (!match) return null;
+  const hours = match[1] ? Number(match[1]) : 0;
+  const minutes = Number(match[2]);
+  const seconds = Number(match[3]);
+  if (!match[1] && minutes > 59) return null;
+  return hours * 3600 + minutes * 60 + seconds + Number(`0.${(match[4] || "0").padEnd(3, "0")}`);
+}
+
+export function formatTimestamp(value: number): string {
+  const safe = Math.max(0, value);
+  const ms = Math.round(safe * 1000);
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor((ms % 3600000) / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${String(ms % 1000).padStart(3, "0")}`;
+}
+
+export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const timeRef = useRef<HTMLInputElement>(null);
+  const decodedRef = useRef<Decoded | null>(null);
+  const abortRef = useRef(0);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [fileName, setFileName] = useState("");
+  const [time, setTime] = useState("0.000");
+  const [duration, setDuration] = useState<number | null>(null);
+  const [requested, setRequested] = useState<number | null>(null);
+  const [actual, setActual] = useState<number | null>(null);
+  const [frameDuration, setFrameDuration] = useState<number | null>(null);
+  const [width, setWidth] = useState<number | null>(null);
+  const [height, setHeight] = useState<number | null>(null);
+  const [preview, setPreview] = useState("");
+  const [png, setPng] = useState<Blob | null>(null);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [dirty, setDirty] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
+  const [downloadName, setDownloadName] = useState("frame.png");
+
+  const busy = phase === "reading" || phase === "seeking";
+  const hasResult = Boolean(preview && png && actual !== null && !busy);
+
+  const clearResult = useCallback(() => {
+    setPreview((old) => { if (old) URL.revokeObjectURL(old); return ""; });
+    setPng(null);
+    setRequested(null);
+    setActual(null);
+    setWidth(null);
+    setHeight(null);
+    setFrameDuration(null);
+  }, []);
+
+  useEffect(() => () => {
+    abortRef.current += 1;
+    decodedRef.current?.input.dispose();
+    if (preview) URL.revokeObjectURL(preview);
+  }, [preview]);
+
+  const readFile = useCallback(async (file: File, token: number): Promise<Decoded> => {
+    const { Input: MediaInput, BlobSource, VideoSampleSink, CanvasSink, ALL_FORMATS } = await import("mediabunny");
+    const input = new MediaInput({ source: new BlobSource(file), formats: ALL_FORMATS });
+    const duration = await input.computeDuration();
+    if (token !== abortRef.current) { input.dispose(); throw new DOMException("Cancelled", "AbortError"); }
+    const track = await input.getPrimaryVideoTrack();
+    if (!track || !(await track.canDecode())) { input.dispose(); throw new Error("decode"); }
+    const sink = new CanvasSink(track, { poolSize: 2, fit: "contain" });
+    return { input, sink, duration, trackDuration: duration };
+  }, []);
+
+  const openFile = useCallback(async (file: File) => {
+    const token = ++abortRef.current;
+    clearResult();
+    setFileName(file.name);
+    setDirty(false);
+    setError("");
+    setStatus(strings.reading);
+    setPhase("reading");
+    try {
+      decodedRef.current?.input.dispose();
+      const decoded = await readFile(file, token);
+      if (token !== abortRef.current) { decoded.input.dispose(); return; }
+      decodedRef.current = decoded;
+      setDuration(decoded.duration);
+      setPhase("ready");
+      setStatus(`${strings.fileReady} ${formatTimestamp(decoded.duration)}.`);
+    } catch (cause) {
+      if (token !== abortRef.current || (cause instanceof DOMException && cause.name === "AbortError")) return;
+      setPhase("error");
+      setError(`${strings.unreadable} ${strings.decodeFailed}`);
+      setStatus("");
+    }
+  }, [clearResult, readFile, strings]);
+
+  const extract = useCallback(async (seconds: number, direction = 0) => {
+    if (!decodedRef.current) {
+      setError(strings.noFile);
+      setPhase("error");
+      fileRef.current?.focus();
+      return;
+    }
+    const token = ++abortRef.current;
+    if (direction === 0) {
+      clearResult();
+      setRequested(seconds);
+    }
+    setError("");
+    setStatus(direction < 0 ? strings.stepPrevious : direction > 0 ? strings.stepNext : strings.seeking);
+    setPhase("seeking");
+    let target = seconds;
+    if (direction < 0 && actual !== null) {
+      if (actual <= 0.000001) { setStatus(strings.firstFrame); setPhase("ready"); return; }
+      target = Math.max(0, actual - 0.0001);
+    } else if (direction > 0 && actual !== null && frameDuration) {
+      target = actual + frameDuration + 0.000001;
+    }
+    try {
+      const frame: Frame | null = await decodedRef.current.sink.getCanvas(target);
+      if (token !== abortRef.current) return;
+      if (!frame) { setPhase("ready"); setError(strings.noFrame); return; }
+      if (direction > 0 && actual !== null && frame.timestamp <= actual + 0.000001) {
+        setStatus(strings.lastFrame); setPhase("ready"); return;
+      }
+      if (direction < 0 && actual !== null && frame.timestamp >= actual - 0.000001) {
+        setStatus(strings.firstFrame); setPhase("ready"); return;
+      }
+      setStatus(strings.encoding);
+      const source = frame.canvas;
+      const blob = source instanceof HTMLCanvasElement
+        ? await new Promise<Blob | null>((resolve) => source.toBlob(resolve, "image/png"))
+        : await source.convertToBlob({ type: "image/png" });
+      if (token !== abortRef.current) return;
+      if (!blob) throw new Error("png");
+      const url = URL.createObjectURL(blob);
+      setPreview((old) => { if (old) URL.revokeObjectURL(old); return url; });
+      setPng(blob);
+      setDirty(false);
+      const measured = frame.timestamp;
+      setActual(measured);
+      setFrameDuration(frame.duration);
+      setRequested(direction === 0 ? seconds : measured);
+      setWidth(frame.canvas.width);
+      setHeight(frame.canvas.height);
+      if (direction !== 0) setTime(formatTimestamp(measured));
+      const base = fileName.replace(/\.[^.]+$/, "") || "video";
+      setDownloadName(`${base}-frame-${formatTimestamp(measured).replace(/:/g, "-")}.png`);
+      setPhase("ready");
+      setStatus(strings.ready);
+    } catch {
+      if (token !== abortRef.current) return;
+      setPhase("error");
+      setError(`${strings.unreadable} ${strings.decodeFailed}`);
+    }
+  }, [actual, clearResult, fileName, frameDuration, strings]);
+
+  useEffect(() => {
+    if (!fileName || busy || requested === null) return;
+    const next = parseTimestamp(time);
+    if (next === null || next === requested) return;
+    setDirty(true);
+    setPng(null);
+    setStatus(strings.stale);
+    if (duration !== null && next > duration) { setError(strings.outsideDuration); return; }
+    setError("");
+    const timer = window.setTimeout(() => void extract(next), 220);
+    return () => window.clearTimeout(timer);
+  }, [busy, duration, extract, fileName, requested, strings, time]);
+
+  const validateAndExtract = () => {
+    if (!decodedRef.current) { setError(strings.noFile); setPhase("error"); fileRef.current?.focus(); return; }
+    const seconds = parseTimestamp(time);
+    if (seconds === null) { setError(strings.invalidTime); setPhase("error"); timeRef.current?.focus(); return; }
+    if (duration !== null && seconds > duration) { setError(strings.outsideDuration); setPhase("error"); timeRef.current?.focus(); return; }
+    void extract(seconds);
+  };
+
+  const cancel = () => {
+    abortRef.current += 1;
+    decodedRef.current?.input.dispose();
+    decodedRef.current = null;
+    clearResult();
+    setDuration(null);
+    setPhase(fileName ? "ready" : "idle");
+    setStatus(strings.cancelled);
+  };
+
+  const loadSample = async () => {
+    const token = ++abortRef.current;
+    setError(""); setStatus(strings.sampleLoading); setPhase("reading");
+    try {
+      const response = await fetch("/samples/frame-extractor-tutorial.webm");
+      if (!response.ok) throw new Error("sample");
+      const blob = await response.blob();
+      if (token !== abortRef.current) return;
+      const file = new File([blob], "frame-extractor-tutorial.webm", { type: "video/webm" });
+      setTime("0.540");
+      await openFile(file);
+      setTime("0.540");
+    } catch {
+      if (token !== abortRef.current) return;
+      setPhase("error"); setError(strings.sampleError); setStatus("");
+    }
+  };
+
+  return (
+    <div id="tool" className="extract-tool" data-capability="extract-frame" data-state={phase === "ready" && !dirty ? "success" : phase === "reading" || phase === "seeking" ? "loading" : phase}>
+      <div className="extract-grid">
+        <div className="extract-visual">
+          {!preview ? (
+            <div
+              className={`upload-zone${dragActive ? " is-dragging" : ""}`}
+              onDragEnter={(event) => { event.preventDefault(); setDragActive(true); }}
+              onDragOver={(event) => { event.preventDefault(); setDragActive(true); }}
+              onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragActive(false); }}
+              onDrop={(event) => { event.preventDefault(); setDragActive(false); const file = event.dataTransfer.files[0]; if (file) void openFile(file); }}
+            >
+              <input
+                ref={fileRef} id="video-file" className="sr-only" type="file" accept="video/mp4,video/webm,video/*"
+                data-capability="extract-frame" aria-label={strings.chooseFile} disabled={busy}
+                onChange={(event) => { const file = event.target.files?.[0]; if (file) void openFile(file); event.target.value = ""; }}
+              />
+              <span className="step-number">1</span>
+              <div className="upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 22V4m0 0-6 6m6-6 6 6M5 20v7h22v-7" /></svg></div>
+              <h2>{strings.chooseFile}</h2>
+              <p>{fileName || strings.dropHint}</p>
+              <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
+              <button id="sample-video" type="button" className="text-link" onClick={() => void loadSample()} disabled={busy}>{strings.sampleButton}</button>
+            </div>
+          ) : (
+            <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
+              {/* The preview URL and downloaded PNG are different representations of this one decoded frame. */}
+              <img src={preview} alt={`${strings.selectedFrame} ${formatTimestamp(actual ?? 0)}`} />
+            </figure>
+          )}
+        </div>
+
+        <div className="extract-controls">
+          <div className="time-heading"><span className="step-number">2</span><label htmlFor="timestamp">{strings.timestampLabel}</label></div>
+          <input
+            ref={timeRef} id="timestamp" name="timestamp" className="time-input" value={time}
+            data-capability="extract-frame" inputMode="decimal" autoComplete="off" aria-describedby="timestamp-hint"
+            onChange={(event) => { setTime(event.target.value); if (error) setError(""); }} disabled={busy}
+          />
+          <p id="timestamp-hint" className="field-hint">{strings.timestampHint}</p>
+          {duration !== null ? <p className="video-duration">{strings.videoDuration}: {formatTimestamp(duration)}</p> : null}
+          {!busy ? (
+            <button id="extract" type="button" className="button button-primary extract-action" onClick={validateAndExtract} aria-disabled={!fileName}>
+              {fileName ? strings.extractFrame : strings.chooseVideo}
+            </button>
+          ) : (
+            <div className="working-state">
+              <div className="working-line"><span>{status}</span><button id="cancel" type="button" className="button button-secondary" onClick={cancel}>{strings.cancel}</button></div>
+              <div className="progress-track" role="progressbar" aria-label={status}><span /></div>
+            </div>
+          )}
+          {hasResult ? (
+            <div className="frame-result" data-state="ready">
+              <h2>{strings.selectedFrame}</h2>
+              <dl className="frame-facts">
+                <div><dt>{strings.requestedLabel}</dt><dd>{formatTimestamp(requested ?? 0)}</dd></div>
+                <div><dt>{strings.actualLabel}</dt><dd data-actual={actual === null ? "" : formatTimestamp(actual)}>{actual === null ? strings.unknown : formatTimestamp(actual)}</dd></div>
+                <div><dt>{strings.dimensionsLabel}</dt><dd>{width && height ? `${width} × ${height}` : strings.unknown}</dd></div>
+              </dl>
+              <div className="frame-stepper" role="group" aria-label={strings.fineTune}>
+                <button id="prev-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, -1)} aria-label={strings.previousFrame}>← {strings.previousFrame}</button>
+                <button id="next-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, 1)} aria-label={strings.nextFrame}>{strings.nextFrame} →</button>
+              </div>
+              {png && !dirty ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png">{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true">{strings.savePng}</button>}
+              <p className="native-note">{strings.nativeNote}</p>
+            </div>
+          ) : null}
+          {error ? <div className="tool-error" role="alert">{error}</div> : null}
+          <p className="sr-only" role="status" aria-live="polite">{status}</p>
+        </div>
+      </div>
+      <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}<span>{strings.noUpload}</span></div>
+    </div>
+  );
+}

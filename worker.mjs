@@ -110,10 +110,80 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+function json(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, no-store", ...extra },
+  });
+}
+
+function googleConnected(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function paymentConnected(env) {
+  return Boolean(env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
+}
+
+const FREE_LIMITS = {
+  frames_per_export: 1,
+  projects: 0,
+  naming_presets: 0,
+  delivery_records_per_month: 0,
+  checklist_exports_per_month: 0,
+};
+
+async function handleApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method.toUpperCase();
+  if (method === "OPTIONS") return new Response(null, { status: 204, headers: { Allow: "GET, POST, PATCH, DELETE, OPTIONS" } });
+
+  if (path === "/api/auth/config" && method === "GET") {
+    return json({ auth: googleConnected(env) ? "connected" : "not_connected", method: "google" });
+  }
+  if (path === "/api/auth/me" && method === "GET") return json({ user: null });
+  if (path === "/api/auth/logout" && method === "POST") return json({ ok: true });
+  if ((path === "/api/auth/google/start" || path === "/api/auth/google/callback") && method === "GET") {
+    if (!googleConnected(env)) {
+      const body = { error: "google_not_connected" };
+      if (request.headers.get("accept")?.includes("text/html")) {
+        return new Response(null, { status: 302, headers: { Location: "/contact/?auth=not_connected", "Cache-Control": "private, no-store" } });
+      }
+      return json(body, 503);
+    }
+    return json({ error: "google_not_connected" }, 503);
+  }
+  if (path === "/api/pay/plan" && method === "GET") {
+    return json({
+      tier: "free",
+      billing_period: "none",
+      limits: FREE_LIMITS,
+      checkout: "disabled",
+      payment: paymentConnected(env) ? "connected" : "not_connected",
+      auth: googleConnected(env) ? "connected" : "not_connected",
+    });
+  }
+  if (["/api/pay/checkout", "/api/pay/return", "/api/pay/portal"].includes(path) && method === "GET") {
+    return json({ error: "payment_not_connected" }, 503);
+  }
+  if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payment_not_connected" }, 503);
+  if (path === "/api/_site/contact" && method === "POST") {
+    return json({ error: "contact_unavailable" }, 503);
+  }
+  if (path.startsWith("/api/workflow/")) {
+    return json({ error: "sign_in_required" }, 401);
+  }
+  if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const api = await handleApi(request, env);
+    if (api) return api;
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

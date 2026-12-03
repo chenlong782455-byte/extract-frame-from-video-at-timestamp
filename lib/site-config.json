@@ -158,13 +158,14 @@
     "lastModified": "2026-12-03"
   },
   {
-    "path": "/account/",
+    "path": "/account-archived/",
     "contentKey": "account",
     "title": "Extract Frame From Video At Timestamp | Account",
     "description": "Find your Workflow projects, naming presets, and delivery records, or manage your subscription.",
     "index": false,
-    "canonical": "/account/",
-    "navLabel": "Account",
+    "canonical": "/account-archived/",
+    "navLabel": "",
+    "publicExposure": false,
     "role": "feature",
     "routeArchetype": "account",
     "indexPolicy": "noindex",
@@ -227,10 +228,6 @@
   {
     "label": "Pricing",
     "href": "/pricing/"
-  },
-  {
-    "label": "Account",
-    "href": "/account/"
   }
 ],
   "navGroups": [],
@@ -797,10 +794,7 @@
         "label": "Pricing",
         "href": "/pricing/"
       },
-      {
-        "label": "Account",
-        "href": "/account/"
-      }
+
     ]
   },
   {
