@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/handoff.png",
+    "/images/vision-manifest.json",
+    "/images/entities/projects-for-grouping-related-deliveries.svg",
+    "/images/entities/naming-presets-for-consistent-filenames.svg",
+    "/images/entities/delivery-records-for-tracking-handoffs.svg",
+    "/images/entities/checklist-exports-for-sharing-handoff-details.svg"
+  ],
+  "missing": []
+}

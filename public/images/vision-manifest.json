@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T17:01:55.787Z",
+  "assets": {
+    "/images/handoff.png": {
+      "path": "/images/handoff.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181a1a",
+        "#060c0e",
+        "#322b24",
+        "#0c1113",
+        "#2a2824"
+      ],
+      "contentDescription": "A hand places a photo of a paper crane onto a dark sheet with white origami outline diagrams on a wooden table.",
+      "subjectTags": [
+        "origami",
+        "paper crane",
+        "hand",
+        "photograph",
+        "diagrams",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T17:01:55.787Z",
+      "sourceEtag": "9b5c834e27f664b74e85fe8fdadbe30c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T17:01:55.787Z"
+  }
+}

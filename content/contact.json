@@ -1,0 +1,46 @@
+{
+  "title": "Video frame extractor support — Extract Frame From Video At Timestamp",
+  "description": "Report a video preview or download problem, suggest a feature, or ask about billing or privacy using the contact form.",
+  "h1": "Contact support",
+  "heroText": "Use this form to write to the site owner. Leave out passwords, full card numbers and private recordings.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "report",
+      "title": "What to include",
+      "body": "Tell us what happened and include the details that fit your message.",
+      "items": [
+        {
+          "title": "Video preview or PNG download",
+          "body": "Share your device, browser, file extension and the point in the recording involved. Tell us what you expected and what you saw instead."
+        },
+        {
+          "title": "Feature suggestion",
+          "body": "Describe what you were preparing and the step you could not finish with the [frame extractor](/)."
+        },
+        {
+          "title": "Billing question",
+          "body": "Include the account email, charge date and amount. If you need to find the subscription first, go to [your account](/account/)."
+        },
+        {
+          "title": "Privacy or deletion request",
+          "body": "Tell us which account or message the request concerns and what you want removed. See the [privacy policy](/privacy/) for how the site handles your information."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What we can help with",
+      "body": "We can look into problems with this tool and its subscriptions. We cannot repair a damaged source video or retrieve a recording from your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact support",
+    "author": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp"
+    }
+  }
+}

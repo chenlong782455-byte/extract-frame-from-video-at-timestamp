@@ -1,0 +1,152 @@
+{
+  "title": "Extract Frame From Video At Timestamp | Free PNG Tool",
+  "description": "Extract Frame From Video At Timestamp for free. Check which frame you selected and save a full-size PNG from a video on your device.",
+  "h1": "Extract Frame From Video At Timestamp",
+  "heroText": "Use Extract Frame From Video At Timestamp to turn a note in your tutorial draft into a still, without cutting a new clip first. Single-frame extraction is free and needs no account.",
+  "ctas": [
+    {
+      "label": "Open a video",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See how to pick a frame",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From recording to still",
+      "body": "Start with the same version of the recording your time note refers to. If someone trimmed the opening after you made the note, use the original file or update the note before looking for the shot.",
+      "steps": [
+        {
+          "title": "Open the recording",
+          "body": "Choose a local video and check its video duration before seeking. A mark at 08:12 cannot refer to a moment in a file that ends at 07:54; check whether you opened an excerpt instead of the full take."
+        },
+        {
+          "title": "Find the right screen state",
+          "body": "Seek to the requested timestamp, then move frame by frame through adjacent decoded images. For a tutorial about saving a document, look for the confirmation message in the video preview rather than stopping on the click that triggers it."
+        },
+        {
+          "title": "Save the selection",
+          "body": "Save one image per PNG download, at the original resolution. A timestamped filename uses the selected frame's time when known, so keep it attached to the image when passing the file to an editor."
+        }
+      ]
+    },
+    {
+      "id": "timestamp-and-frame",
+      "title": "Read the two times",
+      "body": "The requested timestamp is your target; the actual frame time is when the displayed image starts. The tool shows them separately when available and marks the frame time unknown rather than substituting the playback position.",
+      "items": [
+        {
+          "title": "Use elapsed time",
+          "body": "A note of 01:23.450 means 1 minute, 23 seconds and 450 milliseconds from the start, or 83.450 seconds. It does not refer to the time of day; there is no time zone to convert."
+        },
+        {
+          "title": "Work through a gap",
+          "body": "Suppose a dialog frame starts at 12.400 seconds and the next starts at 12.433 seconds. At 12.420 seconds the earlier image is still on screen. See the [decoded sample documentation](https://mediabunny.dev/api/VideoSampleSink) for how time-based selection works."
+        },
+        {
+          "title": "Allow for uneven spacing",
+          "body": "In a variable frame rate recording, the interval from one image to the next can change. Multiplying elapsed seconds by a nominal frame rate is not a reliable way to identify the adjacent image."
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "If the file won't open",
+      "body": "Supported long recordings can be opened untrimmed. Whether a particular file works depends on how its pictures are encoded, what your browser can decode and how much memory is available on your device.",
+      "items": [
+        {
+          "title": "Check what's inside",
+          "body": "The extension identifies the wrapper, not necessarily the video codec, which is the method used to encode the pictures. Two files with the same extension can behave differently. See the [media reading guide](https://mediabunny.dev/guide/reading-media-files)."
+        },
+        {
+          "title": "Separate file and device issues",
+          "body": "Check whether the source plays in your usual player and try the original on another device if available. If one version consistently fails, export a fresh copy from your editor without shortening the timeline."
+        },
+        {
+          "title": "Describe the failure",
+          "body": "If you [report a file issue](/contact/), say whether it happened while opening, seeking or saving, and include your browser and operating system rather than attaching a recording with private material."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Hand off a usable image",
+      "body": "Before adding the still to a tutorial, reopen the saved file in an image viewer. Check the part the reader must recognize, such as the selected menu item or the state of a checkbox.",
+      "items": [
+        {
+          "title": "Check pixels, not zoom",
+          "body": "A 1920 × 1080 example has those pixel dimensions even if the preview fits into a narrow column. Check the image properties rather than measuring the window. The [browser image export documentation](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) describes the image file the browser creates."
+        },
+        {
+          "title": "Match the step in the draft",
+          "body": "If the recording shows the same settings panel several times, note what distinguishes this visit. For instance, record that the checkbox is cleared after the reset, not merely that the settings panel is open."
+        },
+        {
+          "title": "Keep the timeline reference",
+          "body": "Identify the source take in your handoff note. Two files can show different screens at the same elapsed second, especially if one is a revised cut with a new intro. Use the filename of the source version your editor has."
+        },
+        {
+          "title": "File the next handoff",
+          "body": "If you hand off screenshots across several tutorials, see [Workflow pricing for delivery records and checklists](/pricing/). If you need to know what leaves the device during extraction, read the [privacy notice](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready for your still?",
+      "body": "Pick the moment your reader needs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the mouse pointer appear in the picture?",
+      "answer": "Only if it was recorded as part of the video image. If your screen recorder hid the pointer during capture, taking a still won't put it back. Check for any tooltip the pointer may have left visible before using the image in your instructions."
+    },
+    {
+      "question": "Which moment should I use for a menu that animates open?",
+      "answer": "Choose a moment after the menu has settled if the reader needs to see the options. A transition image is useful only if the motion itself is what you're documenting; it may show labels before they are fully visible."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Extract Frame From Video At Timestamp",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the mouse pointer appear in the picture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if it was recorded as part of the video image. If your screen recorder hid the pointer during capture, taking a still won't put it back. Check for any tooltip the pointer may have left visible before using the image in your instructions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which moment should I use for a menu that animates open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose a moment after the menu has settled if the reader needs to see the options. A transition image is useful only if the motion itself is what you're documenting; it may show labels before they are fully visible."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

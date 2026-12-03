@@ -1,0 +1,75 @@
+{
+  "title": "Video frame extractor privacy — Extract Frame From Video At Timestamp",
+  "description": "See what stays on your device and how hosting, Workflow and support handle information.",
+  "h1": "Privacy",
+  "heroText": "Extract Frame From Video At Timestamp is an independent site run by its owner. This notice explains what the tool handles on your device and what the site and its service providers process.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "on-your-device",
+      "title": "Your recording and stills",
+      "body": "The [frame tool](/) opens, seeks, steps and saves in your browser. The video, filename, selected image and times used by the free tool are not uploaded or used for model training.",
+      "items": [
+        {
+          "title": "Temporary browser data",
+          "body": "The tool releases its temporary file references when you replace the recording or leave the page. A downloaded image remains wherever you save it until you remove it yourself."
+        }
+      ]
+    },
+    {
+      "id": "site-visits",
+      "title": "Visits and hosting",
+      "body": "Site measurement keeps aggregate counts of visits and completed tasks, not individual histories or identifiers. These counts use no cookies or device storage.",
+      "items": [
+        {
+          "title": "Hosting requests",
+          "body": "The hosting provider may process request metadata to serve and protect the site. Hosting logs are separate from usage counts; use the contact form to ask about retention or a specific request."
+        },
+        {
+          "title": "Advertising",
+          "body": "We do not sell personal information or share it for targeted advertising. We do not use advertising cookies."
+        }
+      ]
+    },
+    {
+      "id": "workflow-data",
+      "title": "Workflow and billing",
+      "body": "If you use Workflow, account information supports sign-in and plan access. The site stores the project and naming details you save, along with delivery records that include requested and actual frame times when available and pixel dimensions. Images stay on your device.",
+      "items": [
+        {
+          "title": "Hosted checkout",
+          "body": "The payment provider processes the card details you supply at checkout. The site uses subscription status to manage access to Workflow."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy requests and support",
+      "body": "Use the [contact form](/contact/) to ask what information we hold or to request a correction or deletion. Include enough detail to locate the account or message, but do not send payment card numbers or private recordings.",
+      "items": [
+        {
+          "title": "Support messages",
+          "body": "We use your message and reply details to resolve your request. Replies may pass through our email service. Support correspondence is deleted 90 days after the issue is closed unless the law requires us to keep it."
+        },
+        {
+          "title": "Children",
+          "body": "The site is not directed to children under 13. If you believe a child has sent us personal information, tell us so we can stop further collection and handle the information as required by law."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy",
+        "url": "https://site.example/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Extract Frame From Video At Timestamp"
+        }
+      }
+    ]
+  }
+}

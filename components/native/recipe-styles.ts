@@ -1,0 +1,6 @@
+// The site's own visual recipe, written by the design stage and owned by the
+// site's engineer from then on. PageRenderer links it in every page's <head>;
+// the platform ships no stylesheet of its own, so the site's look is this
+// recipe and the styles its engineer writes. Rules that fetch, execute or
+// cover the page are not allowed in it.
+export const recipeStyles: string = ":root{--background:#153548;--surface:#244b60;--text:#f6f7f1;--accent:#ffcb96;--edge:#a3bbc5}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 'Public Sans',Arial,sans-serif}header,main,footer{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}h1,h2,h3{font-family:'Barlow Semi Condensed',sans-serif;text-wrap:balance}h1{font-size:clamp(40px,5.6vw,80px);line-height:.98}p{max-width:72ch;text-wrap:pretty}button,input,select{font:inherit;min-height:48px;border-radius:4px}button{background:var(--accent);color:#153548}button:hover{outline:2px solid var(--accent);outline-offset:2px}button:active{filter:brightness(.85);transform:translateY(2px)}:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled,[aria-disabled=true]{background:#576b75;color:white}output,td{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}";

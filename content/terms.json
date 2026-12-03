@@ -1,0 +1,28 @@
+{
+  "title": "Extract Frame From Video At Timestamp | Terms of Use",
+  "description": "Read the terms for using frames from your videos and handling subscription charges.",
+  "h1": "Terms of use",
+  "heroText": "These terms cover the videos you use with the tool and any subscription you purchase.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "materials",
+      "title": "Videos and stills",
+      "body": "Use recordings and share extracted images only when you have the necessary rights or permission. Check for private information in a frame before handing it off to someone else."
+    },
+    {
+      "id": "payments",
+      "title": "Charges and renewal",
+      "body": "A subscription renews on the billing period you choose unless you cancel renewal. Review [plan prices and billing periods](/pricing/) before confirming a purchase."
+    },
+    {
+      "id": "refunds",
+      "title": "Refund requests",
+      "body": "Use [billing support](/contact/) to request a review of a charge. Nothing in these terms limits refund rights you have under applicable law."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

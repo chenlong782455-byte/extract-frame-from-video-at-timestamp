@@ -1,0 +1,149 @@
+{
+  "title": "Extract Frame From Video At Timestamp | Frame Extractor Pricing",
+  "description": "Compare free frame extraction with Workflow for organizing projects, reusing file names, and keeping delivery records.",
+  "h1": "Frame extractor pricing",
+  "heroText": "Use Free when you need a still for a document. Choose Workflow when you need to keep track of what you deliver across projects.",
+  "ctas": [
+    {
+      "label": "Extract a frame",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Choose monthly Workflow",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "workflow"
+    },
+    {
+      "label": "Choose yearly Workflow",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "workflow_yearly"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "All prices are in US dollars.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Save a still from your video without an account."
+        },
+        {
+          "title": "Workflow",
+          "body": "$2.99 a month. Keep your handoffs organized as new jobs come in."
+        },
+        {
+          "title": "Workflow (yearly)",
+          "body": "$2.49 a month equivalent. Save 16.7%; billed $29.90 yearly. For recordings you deliver throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What Workflow adds",
+      "body": "Compare the tools available for organizing a handoff.",
+      "table": {
+        "caption": "Delivery organization by plan",
+        "columns": [
+          "Feature",
+          "Free",
+          "Workflow"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Projects for grouping related deliveries",
+              "Not included",
+              "10"
+            ],
+            "recordKey": "projects-for-grouping-related-deliveries",
+            "observedAt": "2026-12-03T12:29:27.446Z"
+          },
+          {
+            "cells": [
+              "Naming presets for consistent filenames",
+              "Not included",
+              "10"
+            ],
+            "recordKey": "naming-presets-for-consistent-filenames",
+            "observedAt": "2026-12-03T12:29:27.446Z"
+          },
+          {
+            "cells": [
+              "Delivery records for tracking handoffs",
+              "Not included",
+              "200 per month"
+            ],
+            "recordKey": "delivery-records-for-tracking-handoffs",
+            "observedAt": "2026-12-03T12:29:27.446Z"
+          },
+          {
+            "cells": [
+              "Checklist exports for sharing handoff details",
+              "Not included",
+              "20 per month"
+            ],
+            "recordKey": "checklist-exports-for-sharing-handoff-details",
+            "observedAt": "2026-12-03T12:29:27.446Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03T12:29:27.446Z"
+      }
+    },
+    {
+      "id": "purchase",
+      "title": "Before you pay",
+      "body": "Review the total and billing period at checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will switching billing periods change what Workflow includes?",
+      "answer": "No. The billing period changes when you pay, not what you can use."
+    },
+    {
+      "question": "Where do I cancel my subscription?",
+      "answer": "Go to [subscription management in your account](/account/) to cancel renewal."
+    },
+    {
+      "question": "How do I ask about a refund?",
+      "answer": "Use the [billing support form](/contact/) for a specific charge. See the [terms for payments](/terms/) before purchasing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will switching billing periods change what Workflow includes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The billing period changes when you pay, not what you can use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I cancel my subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Go to subscription management in your account to cancel renewal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I ask about a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the billing support form for a specific charge. See the terms for payments before purchasing."
+        }
+      }
+    ]
+  }
+}

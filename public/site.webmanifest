@@ -1,0 +1,16 @@
+{
+  "name": "Extract Frame From Video At Timestamp",
+  "short_name": "Extract Frame From Video",
+  "description": "Open a local video, check the selected frame time, and save an original-size PNG without uploading your recording.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#153548",
+  "theme_color": "#153548",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

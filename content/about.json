@@ -1,0 +1,43 @@
+{
+  "title": "About Extract Frame From Video At Timestamp",
+  "description": "See how the tool finds a frame in your recording, why its time can differ from the one you entered, and who runs the site.",
+  "h1": "About the frame extractor",
+  "heroText": "Made for people who need a still from a screen recording for a tutorial or handoff, without opening a video editor.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "Where the image comes from",
+      "body": "Your browser reads the video file on your device and saves the selected picture at its original size. The file must use a video codec, or way of encoding the picture, that your browser can decode.",
+      "items": [
+        {
+          "title": "Two different times",
+          "body": "The requested timestamp is where you want to look. The time shown for the selected frame, when available, tells you where that picture actually appears in the recording."
+        },
+        {
+          "title": "Nearby pictures",
+          "body": "When a menu opens or a cursor moves, [inspect the recording frame by frame](/) to choose the picture just before or after the change."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "One still at a time",
+      "body": "The tool does not edit the source recording or generate new pictures between the frames it contains."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner. Use the [contact form for the frame extractor](/contact/) to get in touch."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About the frame extractor",
+    "author": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp"
+    }
+  }
+}
