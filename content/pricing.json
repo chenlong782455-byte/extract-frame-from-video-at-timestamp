@@ -12,16 +12,12 @@
     {
       "label": "Choose monthly Workflow",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "workflow"
+      "primary": false
     },
     {
       "label": "Choose yearly Workflow",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "workflow_yearly"
+      "primary": false
     }
   ],
   "sections": [
