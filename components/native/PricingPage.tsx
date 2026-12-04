@@ -21,7 +21,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <div className="container">
               {section.id === "plans" ? (
                 <div className="plan-board">
-                  <div className="billing-toggle">
+                  <div className="billing-toggle" role="radiogroup" aria-label="Billing period">
                     <input type="radio" name="billing" id="billing-month" value="month" defaultChecked />
                     <label htmlFor="billing-month">Monthly</label>
                     <input type="radio" name="billing" id="billing-year" value="year" />
@@ -41,7 +41,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       <p className="plan-coming-soon">Coming soon</p>
                     </article>
                     <article className="plan-card plan-card-paid billing-year" data-billing="yearly">
-                      <h2>Workflow</h2>
+                      <h2>Workflow yearly</h2>
                       <p className="plan-price"><span>$2.49</span> /month</p>
                       <p>Save 17% against twelve monthly payments. Billed once a year.</p>
                       <p className="plan-coming-soon">Coming soon</p>
@@ -49,9 +49,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   </div>
                 </div>
               ) : null}
-              <h2>{section.title}</h2>
+              {section.id === "plans" ? null : <h2>{section.title}</h2>}
               <SectionBody section={section} />
-              {section.table?.lastCheckedAt ? <p className="checked-at">Checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt.slice(0, 10)}</time></p> : null}
             </div>
           </section>
         ))}
