@@ -26,7 +26,6 @@ export default function HomePage({ content: home, config }: NativeRouteProps) {
           <header className="section-heading"><h2>{section.title}</h2></header>
           <SectionBody section={section} />
           {section.video ? <figure className="section-video"><video src={section.video.src} controls playsInline preload="none" aria-label={section.video.title} /><figcaption>{section.video.title}</figcaption></figure> : null}
-          {section.id === home.sections[home.sections.length - 1]?.id ? <a className="button button-primary closing-tool-link" href="#tool">{strings.start}</a> : null}
         </div>
       </section>)}
       {home.faq?.length ? <section className="home-section home-faq" aria-labelledby="faq-title"><div className="container reading-column"><h2 id="faq-title">Common questions</h2><div className="faq-list">{home.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><div><CopyText text={item.answer} /></div></details>)}</div></div></section> : null}

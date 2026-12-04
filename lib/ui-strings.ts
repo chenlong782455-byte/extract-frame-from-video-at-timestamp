@@ -52,7 +52,7 @@ const en: UiStrings = {
   fileReady: "Video ready. Duration",
   staleNote: "Timestamp changed. This is the previous frame; save is disabled until the new frame is ready.",
   readyToExtract: "Video ready. Set a time, then extract its frame.",
-  start: "Extract a frame",
+  start: "Choose video",
   loadingSample: "Loading tutorial recording…",
   sampleTitle: "MediaWiki Translate Extenstion Tutorial 1",
   sampleCreator: "Seth Deegan",
