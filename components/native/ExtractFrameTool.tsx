@@ -411,10 +411,9 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <span className="step-number">1</span>
               <div className="upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 22V4m0 0-6 6m6-6 6 6M5 20v7h22v-7" /></svg></div>
               <h2>{strings.chooseFile}</h2>
-              <p>{fileName || strings.dropHint}</p>
-              <label htmlFor="video-file" className="button button-secondary">{strings.chooseVideo}</label>
+              {fileName ? <p>{fileName}</p> : null}
+              <label htmlFor="video-file" className="button button-primary">{strings.chooseVideo}</label>
               <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
-              {!fileName && !exampleActive ? <SampleCredit strings={strings} /> : null}
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -477,7 +476,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
         </div>
       </div>
-      <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}<span>{strings.noUpload}</span></div>
+      <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}</div>
     </div>
   );
 }

@@ -30,6 +30,12 @@ export default function HomePage({ content: home, config }: NativeRouteProps) {
         </div>
       </section>)}
       {home.faq?.length ? <section className="home-section home-faq" aria-labelledby="faq-title"><div className="container reading-column"><h2 id="faq-title">Common questions</h2><div className="faq-list">{home.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><div><CopyText text={item.answer} /></div></details>)}</div></div></section> : null}
+      <section className="home-section home-close" aria-label="Back to the tool">
+        <div className="container reading-column">
+          <p>Ready when you are. Open a video and pick the frame.</p>
+          <a className="button button-primary" href="#tool">Choose video</a>
+        </div>
+      </section>
     </main>
     <SiteFooter config={config} />
   </>;
