@@ -44,6 +44,21 @@ export type LocaleRoute = {
 /** A secondary language served under the `/{code}/` subpath. The primary
  * language keeps its unprefixed routes; `routes` here are the pages this
  * market has demand for, never a mirror of every primary page. */
+export type AnalyticsTags = {
+  ga4?: string;
+  gtm?: string;
+  clarity?: string;
+  cloudflare?: { token?: string };
+  plausible?: { domain?: string };
+};
+
+export type RuntimePrivacy = {
+  anonymousEvents?: boolean;
+  telemetryPrivacy?: "aggregate_only" | "event_scoped";
+  serverKeys?: string[];
+  signedWebhook?: string;
+};
+
 export type SiteLocale = {
   code: string;
   label: string;
@@ -199,6 +214,8 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Owner analytics ids (GA4, GTM, Plausible, Clarity, Cloudflare). Empty until the owner adds them. */
+  analyticsTags?: AnalyticsTags;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

@@ -151,6 +151,55 @@ async function storeContact(request, env) {
   return json({ ok: true, id });
 }
 
+const eventRateLimits = new Map();
+
+async function recordPublicEvent(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_event" }, 400);
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const path = typeof body.path === "string" ? body.path.trim() : "";
+  // Purchase records are written only by a verified payment webhook. This
+  // public endpoint accepts page and task telemetry, never payment claims.
+  const allowed = new Set([
+    "page_view", "task_start", "task_complete", "task_error", "task_failure", "tool_job", "export", "checkout",
+  ]);
+  if (!allowed.has(name)) return json({ error: "invalid_event_name" }, 400);
+  if (!path.startsWith("/") || path.startsWith("//") || path.length > 2048) return json({ error: "invalid_event_path" }, 400);
+  if (!body.props || typeof body.props !== "object" || Array.isArray(body.props)) return json({ error: "invalid_event_props" }, 400);
+  const props = JSON.stringify(body.props);
+  if (props.length > 8192) return json({ error: "event_props_too_large" }, 400);
+  if (!env.DB) return json({ error: "events_unavailable" }, 503);
+
+  const visitor = request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "anonymous";
+  const now = Date.now();
+  const recent = (eventRateLimits.get(visitor) || []).filter((time) => now - time < 60_000);
+  if (recent.length >= 120) return json({ error: "event_rate_limited" }, 429);
+  recent.push(now);
+  eventRateLimits.set(visitor, recent);
+  if (eventRateLimits.size > 1000) {
+    for (const [key, times] of eventRateLimits) {
+      if (!times.some((time) => now - time < 60_000)) eventRateLimits.delete(key);
+    }
+  }
+
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = `evt_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  const occurredAt = new Date(now).toISOString();
+  const retentionCutoff = new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString();
+  const sid = env.SHIPSITE_EVENT_MODE === "session" && typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  try {
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(retentionCutoff).run();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(id, name, path, props, occurredAt, sid).run();
+  } catch (error) {
+    console.error("event_storage_failed", error);
+    return json({ error: "event_storage_failed" }, 500);
+  }
+  return json({ ok: true, id });
+}
+
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -187,6 +236,9 @@ async function handleApi(request, env) {
     return json({ error: "payment_not_connected" }, 503);
   }
   if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payment_not_connected" }, 503);
+  if (path === "/api/_site/events" && method === "POST") {
+    return recordPublicEvent(request, env);
+  }
   if (path === "/api/_site/contact" && method === "POST") {
     return storeContact(request, env);
   }
