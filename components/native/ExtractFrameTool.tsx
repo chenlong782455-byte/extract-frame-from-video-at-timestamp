@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CanvasSink, Input } from "mediabunny";
 import type { UiStrings } from "@/lib/ui-strings";
+import { beginAttempt, recordSiteEvent, type SiteEventName } from "@/lib/site-events";
 
 type Phase = "idle" | "reading" | "seeking" | "ready" | "error";
 type Decoded = { input: Input; sink: CanvasSink; duration: number; trackDuration: number };
@@ -60,8 +61,54 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   previewUrlRef.current = preview;
   const pendingExtractRef = useRef<number | null>(null);
   const [extractQueued, setExtractQueued] = useState(false);
+  const [waitOffer, setWaitOffer] = useState(false);
+  const [waitDismissed, setWaitDismissed] = useState(false);
+  const attemptRef = useRef("");
+  const jobStartedRef = useRef(0);
+  const jobPendingRef = useRef(false);
+  const jobPropsRef = useRef<Record<string, string | number | boolean>>({});
+  const jobActedRef = useRef(false);
 
   const busy = phase === "reading" || phase === "seeking";
+
+  useEffect(() => {
+    if (!busy || waitDismissed) {
+      setWaitOffer(false);
+      return;
+    }
+    const elapsed = Date.now() - jobStartedRef.current;
+    const remaining = Math.max(0, 15000 - elapsed);
+    const timer = window.setTimeout(() => {
+      setWaitOffer(true);
+      recordSiteEvent("paywall_shown", { where: "processing", reason: "wait", moment: "wait" });
+    }, remaining);
+    return () => window.clearTimeout(timer);
+  }, [busy, waitDismissed]);
+
+  const reportToolJob = (next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
+    if (!jobPendingRef.current || !jobStartedRef.current || jobActedRef.current) return;
+    jobActedRef.current = true;
+    jobPendingRef.current = false;
+    const outcome = phase === "error" ? "failed" : hasResult ? "completed" : "abandoned";
+    const reason = outcome === "failed" ? "decode" : outcome === "abandoned" ? "left" : "shown";
+    const props = {
+      next,
+      outcome,
+      reason,
+      ms: Date.now() - jobStartedRef.current,
+      lane: "local",
+      dur_s: Number(jobPropsRef.current.dur_s ?? 0),
+      fmt: "video",
+      kbps: Number(jobPropsRef.current.kbps ?? 0),
+      width: Number(jobPropsRef.current.width ?? 0),
+      height: Number(jobPropsRef.current.height ?? 0),
+    };
+    if (next === "leave" && typeof navigator !== "undefined" && navigator.sendBeacon) {
+      navigator.sendBeacon("/api/_site/events", new Blob([JSON.stringify({ name: "tool_job", path: window.location.pathname, props })], { type: "application/json" }));
+      return;
+    }
+    recordSiteEvent("tool_job", props);
+  };
   const hasResult = Boolean(preview && png && actual !== null && !busy);
   const canSave = hasResult && !dirty;
 
@@ -113,12 +160,26 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     setError("");
     setStatus(strings.reading);
     setPhase("reading");
+    const attempt = beginAttempt();
+    attemptRef.current = attempt;
+    jobStartedRef.current = Date.now();
+    jobPendingRef.current = true;
+    jobActedRef.current = false;
+    jobPropsRef.current = { lane: "local", fmt: "video", dur_s: 0, kbps: 0, width: 0, height: 0 };
+    setWaitOffer(false);
+    setWaitDismissed(false);
+    recordSiteEvent("task_start", { tool: "frame-extractor", attempt_id: attempt });
     try {
       decodedRef.current?.input.dispose();
       const decoded = await readFile(file, token);
       if (token !== abortRef.current) { decoded.input.dispose(); return; }
       decodedRef.current = decoded;
       setDuration(decoded.duration);
+      jobPropsRef.current = {
+        ...jobPropsRef.current,
+        dur_s: Math.round(decoded.duration),
+        kbps: decoded.duration > 0 ? Math.round((file.size * 8) / decoded.duration / 1000) : 0,
+      };
       // The probe writes the timestamp into the field while the file is still opening, before React
       // state updates. Prefer that field, then a click that arrived during the read.
       const typed = parseTimestamp(timeRef.current?.value ?? "");
@@ -138,6 +199,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setPhase("error");
       setError(`${strings.unreadable} ${strings.decodeFailed}`);
       setStatus(strings.decodeFailed);
+      recordSiteEvent("task_failure", { tool: "frame-extractor", attempt_id: attempt, error_code: "decode", reason: "unsupported_format" });
+      recordSiteEvent("task_error", { tool: "frame-extractor", attempt_id: attempt, reason: "unsupported_format" });
     }
   }, [clearResult, readFile, strings]);
 
@@ -205,10 +268,18 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setDownloadName(`${base}-frame-${formatTimestamp(measured).replace(/:/g, "-")}.png`);
       setPhase("ready");
       setStatus(strings.ready);
+      jobPropsRef.current = {
+        ...jobPropsRef.current,
+        width: frame.canvas.width,
+        height: frame.canvas.height,
+      };
+      recordSiteEvent("task_complete", { tool: "frame-extractor", attempt_id: attemptRef.current || beginAttempt() });
     } catch {
       if (token !== abortRef.current) return;
       setPhase("error");
       setError(`${strings.unreadable} ${strings.decodeFailed}`);
+      recordSiteEvent("task_failure", { tool: "frame-extractor", attempt_id: attemptRef.current || beginAttempt(), error_code: "seek", reason: "timeout" });
+      recordSiteEvent("task_error", { tool: "frame-extractor", attempt_id: attemptRef.current || beginAttempt(), reason: "timeout" });
     }
   }, [actual, clearResult, fileName, frameDuration, strings]);
 
@@ -341,9 +412,9 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <div className="upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 22V4m0 0-6 6m6-6 6 6M5 20v7h22v-7" /></svg></div>
               <h2>{strings.chooseFile}</h2>
               <p>{fileName || strings.dropHint}</p>
-              <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
+              <label htmlFor="video-file" className="button button-secondary">{strings.chooseVideo}</label>
               <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
-              {exampleActive || !fileName ? <SampleCredit strings={strings} /> : null}
+              {!fileName && !exampleActive ? <SampleCredit strings={strings} /> : null}
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -351,7 +422,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <img src={preview} alt={`${strings.selectedFrame} ${formatTimestamp(actual ?? 0)}`} />
             </figure>
           )}
-          {exampleActive ? <SampleCredit strings={strings} /> : null}
+          {/* The empty-zone credit is unmounted with the upload zone. Keep one credit beside the result. */}
+          {exampleActive ? <SampleCredit strings={strings} className="sample-credit sample-credit-live" /> : null}
         </div>
 
         <div className="extract-controls">
@@ -371,6 +443,17 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
             <div className="working-state">
               <div className="working-line"><span>{status}</span><button id="cancel" type="button" className="button button-secondary" onClick={cancel}>{strings.cancel}</button></div>
               <div className="progress-track" role="progressbar" aria-label={status}><span /></div>
+              {waitOffer ? (
+                <div className="wait-offer" data-shipsite-wait-offer role="region" aria-label="Faster extraction coming soon">
+                  <p className="wait-offer__title">Faster extraction is coming soon</p>
+                  <p>A later plan will keep this job moving while you wait. No purchase is available yet.</p>
+                  <form className="wait-offer__note" onSubmit={(event) => event.preventDefault()}>
+                    <label htmlFor="wait-email">Email for the waitlist (optional)</label>
+                    <input id="wait-email" type="email" name="email" autoComplete="email" />
+                  </form>
+                  <button type="button" className="wait-offer__dismiss" onClick={() => { setWaitDismissed(true); setWaitOffer(false); }}>Dismiss</button>
+                </div>
+              ) : null}
             </div>
           )}
           {hasResult ? (
@@ -382,10 +465,10 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
                 <div><dt>{strings.dimensionsLabel}</dt><dd>{width && height ? `${width} × ${height}` : strings.unknown}</dd></div>
               </dl>
               <div className="frame-stepper" role="group" aria-label={strings.fineTune}>
-                <button id="prev-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, -1)} aria-label={strings.previousFrame}>← {strings.previousFrame}</button>
-                <button id="next-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, 1)} aria-label={strings.nextFrame}>{strings.nextFrame} →</button>
+                <button id="prev-frame" type="button" className="button button-secondary" onClick={() => { reportToolJob("adjust"); void extract(actual ?? 0, -1); }} aria-label={strings.previousFrame}>← {strings.previousFrame}</button>
+                <button id="next-frame" type="button" className="button button-secondary" onClick={() => { reportToolJob("adjust"); void extract(actual ?? 0, 1); }} aria-label={strings.nextFrame}>{strings.nextFrame} →</button>
               </div>
-              {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png">{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
+              {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png" onClick={() => { reportToolJob("download"); recordSiteEvent("export", { tool: "frame-extractor", format: "png" }); }}>{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
               {dirty ? <p className="native-note" role="status">{strings.frameStale} {strings.staleNote}</p> : null}
               <p className="native-note">{strings.nativeNote}</p>
             </div>

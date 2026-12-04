@@ -651,6 +651,10 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
+  "analyticsTags": {},
+  "measurement": {
+    "mode": "first_party"
+  },
   "demandSelectionHash": "b408274c9304a5fd0984dae1650c3059e8816120f0c991279efd565d5af7787f",
   "assetPlan": [
     {
