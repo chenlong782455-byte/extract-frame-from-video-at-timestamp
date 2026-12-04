@@ -37,6 +37,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const abortRef = useRef(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
+  // Source selection, not preview availability. A local file suppresses the tutorial
+  // credit immediately, including while the file is still opening and when no frame exists.
   const [exampleActive, setExampleActive] = useState(false);
   const [time, setTime] = useState("0.000");
   const [duration, setDuration] = useState<number | null>(null);
@@ -103,6 +105,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const openFile = useCallback(async (file: File, fromExample = false) => {
     const token = ++abortRef.current;
     clearResult();
+    // A local file is a source choice, not a preview. Hide the tutorial credit on this
+    // tick, before the first await, so loading, a missing frame, and errors stay uncredited.
     setExampleActive(fromExample);
     setFileName(file.name);
     setDirty(false);
@@ -339,6 +343,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <p>{fileName || strings.dropHint}</p>
               <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
               <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
+              {exampleActive || !fileName ? <SampleCredit strings={strings} /> : null}
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -346,7 +351,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <img src={preview} alt={`${strings.selectedFrame} ${formatTimestamp(actual ?? 0)}`} />
             </figure>
           )}
-          {!preview || exampleActive ? <SampleCredit strings={strings} /> : null}
+          {exampleActive ? <SampleCredit strings={strings} /> : null}
         </div>
 
         <div className="extract-controls">
