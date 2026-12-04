@@ -165,11 +165,11 @@ async function handleApi(request, env) {
   if (path === "/api/auth/logout" && method === "POST") return json({ ok: true });
   if ((path === "/api/auth/google/start" || path === "/api/auth/google/callback") && method === "GET") {
     if (!googleConnected(env)) {
-      const body = { error: "google_not_connected" };
+      const body = { error: "google_auth_not_configured" };
       if (request.headers.get("accept")?.includes("text/html")) {
         return new Response(null, { status: 302, headers: { Location: "/contact/?auth=not_connected", "Cache-Control": "private, no-store" } });
       }
-      return json(body, 503);
+      return json(body, 409);
     }
     return json({ error: "google_not_connected" }, 503);
   }
