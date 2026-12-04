@@ -101,13 +101,6 @@ const en: UiStrings = {
   presetName: "Naming preset",
   noProjects: "No saved projects yet.",
   noPresets: "No naming presets yet.",
-  waitTitle: "Need to organize frames with your team?",
-  waitDescription: "Join the Workflow early-access list. Your video stays on this device.",
-  waitEmail: "Email for early access",
-  waitSubmit: "Join early access",
-  waitSubmitting: "Joining…",
-  waitSuccess: "You’re on the early-access list.",
-  waitError: "We could not save your request. Check the address and try again.",
   genericError: "Something went wrong. Try again.",
 };
 

@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CanvasSink, Input } from "mediabunny";
 import type { UiStrings } from "@/lib/ui-strings";
-import { reportSiteEvent } from "@/lib/site-events";
-import WaitOffer from "./WaitOffer";
 
 type Phase = "idle" | "reading" | "seeking" | "ready" | "error";
 type Decoded = { input: Input; sink: CanvasSink; duration: number; trackDuration: number };
@@ -39,68 +37,9 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const abortRef = useRef(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
+  // Source selection, not preview availability. A local file suppresses the tutorial
+  // credit immediately, including while the file is still opening and when no frame exists.
   const [exampleActive, setExampleActive] = useState(false);
-  const attemptRef = useRef(0);
-  const errorAttemptRef = useRef(-1);
-  const jobStartedAtRef = useRef<number | null>(null);
-  const jobSettledRef = useRef(false);
-  const jobMsRef = useRef(0);
-  const jobOutcomeRef = useRef<"ok" | "error" | "stopped">("ok");
-  const jobReasonRef = useRef<string | undefined>(undefined);
-  const jobDurationRef = useRef<number | null>(null);
-  const jobFormatRef = useRef<string | null>(null);
-
-  const reportJob = useCallback((next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
-    if (!jobSettledRef.current || jobStartedAtRef.current === null) return;
-    jobSettledRef.current = false;
-    jobStartedAtRef.current = null;
-    const fmt = jobFormatRef.current;
-    const dur_s = jobDurationRef.current;
-    reportSiteEvent("tool_job", {
-      next,
-      outcome: jobOutcomeRef.current,
-      ms: Math.round(jobMsRef.current),
-      lane: "device",
-      ...(dur_s !== null ? { dur_s: Math.round(dur_s * 1000) / 1000 } : {}),
-      ...(fmt ? { fmt } : {}),
-      ...(jobReasonRef.current ? { reason: jobReasonRef.current } : {}),
-    });
-  }, []);
-
-  const beginJob = useCallback((file: File | null) => {
-    jobStartedAtRef.current = Date.now();
-    jobSettledRef.current = false;
-    jobOutcomeRef.current = "ok";
-    jobReasonRef.current = undefined;
-    jobDurationRef.current = null;
-    if (file) {
-      const parts = file.name.split(".");
-      jobFormatRef.current = parts.length > 1 ? parts.pop()?.toLowerCase() ?? null : null;
-    }
-  }, []);
-
-  const settleJob = useCallback((outcome: "ok" | "error" | "stopped", reason?: string) => {
-    if (jobStartedAtRef.current === null || jobSettledRef.current) return;
-    jobMsRef.current = Date.now() - jobStartedAtRef.current;
-    jobOutcomeRef.current = outcome;
-    jobReasonRef.current = reason;
-    jobSettledRef.current = true;
-  }, []);
-
-  const failTask = useCallback((stage: string, reason: string) => {
-    if (errorAttemptRef.current !== attemptRef.current) {
-      errorAttemptRef.current = attemptRef.current;
-      reportSiteEvent("task_error", { attempt_id: attemptRef.current, stage, reason });
-      reportSiteEvent("task_failure", { attempt_id: attemptRef.current, stage, reason });
-    }
-    settleJob("error", reason);
-  }, [settleJob]);
-
-  useEffect(() => {
-    const onPageHide = () => reportJob("leave");
-    window.addEventListener("pagehide", onPageHide);
-    return () => window.removeEventListener("pagehide", onPageHide);
-  }, [reportJob]);
   const [time, setTime] = useState("0.000");
   const [duration, setDuration] = useState<number | null>(null);
   const [requested, setRequested] = useState<number | null>(null);
@@ -166,23 +105,20 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const openFile = useCallback(async (file: File, fromExample = false) => {
     const token = ++abortRef.current;
     clearResult();
+    // A local file is a source choice, not a preview. Hide the tutorial credit on this
+    // tick, before the first await, so loading, a missing frame, and errors stay uncredited.
     setExampleActive(fromExample);
     setFileName(file.name);
     setDirty(false);
     setError("");
     setStatus(strings.reading);
     setPhase("reading");
-    const attemptId = ++attemptRef.current;
-    reportJob(file ? "another" : "retry");
-    beginJob(file);
-    reportSiteEvent("task_start", { attempt_id: attemptId, retry: attemptId > 1, source: fromExample ? "sample" : "own" });
     try {
       decodedRef.current?.input.dispose();
       const decoded = await readFile(file, token);
       if (token !== abortRef.current) { decoded.input.dispose(); return; }
       decodedRef.current = decoded;
       setDuration(decoded.duration);
-      jobDurationRef.current = decoded.duration;
       // The probe writes the timestamp into the field while the file is still opening, before React
       // state updates. Prefer that field, then a click that arrived during the read.
       const typed = parseTimestamp(timeRef.current?.value ?? "");
@@ -202,9 +138,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setPhase("error");
       setError(`${strings.unreadable} ${strings.decodeFailed}`);
       setStatus(strings.decodeFailed);
-      failTask("open", "decode");
     }
-  }, [beginJob, clearResult, failTask, readFile, reportJob, strings]);
+  }, [clearResult, readFile, strings]);
 
   const extract = useCallback(async (seconds: number, direction = 0) => {
     if (!decodedRef.current) {
@@ -212,24 +147,17 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
       setPhase("error");
       setStatus(fileName ? strings.decodeFailed : "");
-      failTask("open", fileName ? "decode" : "no_file");
       if (!fileName) fileRef.current?.focus();
       return;
     }
     const token = ++abortRef.current;
     if (direction === 0) {
-      reportJob("adjust");
-      beginJob(null);
       clearResult();
       setRequested(seconds);
     }
     setError("");
     setStatus(direction < 0 ? strings.stepPrevious : direction > 0 ? strings.stepNext : strings.seeking);
     setPhase("seeking");
-    if (direction === 0) {
-      attemptRef.current += 1;
-      reportSiteEvent("task_start", { attempt_id: attemptRef.current, retry: attemptRef.current > 1, source: "seek" });
-    }
     let target = seconds;
     if (direction < 0 && actual !== null) {
       if (actual <= 0.000001) { setStatus(strings.firstFrame); setPhase("ready"); return; }
@@ -264,7 +192,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setDirty(false);
       const measured = frame.timestamp;
       setActual(measured);
-      reportSiteEvent("task_complete", { attempt_id: attemptRef.current, actual_time_known: Number.isFinite(measured) });
       setFrameDuration(frame.duration);
       setRequested(direction === 0 ? seconds : measured);
       setWidth(frame.canvas.width);
@@ -277,15 +204,13 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       const base = fileName.replace(/\.[^.]+$/, "") || "video";
       setDownloadName(`${base}-frame-${formatTimestamp(measured).replace(/:/g, "-")}.png`);
       setPhase("ready");
-      settleJob("ok");
       setStatus(strings.ready);
     } catch {
       if (token !== abortRef.current) return;
       setPhase("error");
       setError(`${strings.unreadable} ${strings.decodeFailed}`);
-      failTask("encode", "encode");
     }
-  }, [actual, beginJob, clearResult, failTask, fileName, frameDuration, reportJob, settleJob, strings]);
+  }, [actual, clearResult, fileName, frameDuration, strings]);
 
   extractRef.current = (seconds: number) => {
     void extract(seconds);
@@ -309,7 +234,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   }, [actual, busy, duration, preview, strings.outsideDuration, strings.staleNote, time]);
 
   const onTimeChange = (value: string) => {
-    reportJob("adjust");
     setTime(value);
     if (timeEchoRef.current) {
       timeEchoRef.current = false;
@@ -333,8 +257,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     const raw = timeRef.current?.value ?? time;
     if (raw !== time) setTime(raw);
     const seconds = parseTimestamp(raw);
-    if (seconds === null) { setError(strings.invalidTime); setPhase("error"); failTask("seek", "time"); timeRef.current?.focus(); return; }
-    if (duration !== null && seconds > duration) { setError(strings.outsideDuration); setPhase("error"); failTask("seek", "time"); timeRef.current?.focus(); return; }
+    if (seconds === null) { setError(strings.invalidTime); setPhase("error"); timeRef.current?.focus(); return; }
+    if (duration !== null && seconds > duration) { setError(strings.outsideDuration); setPhase("error"); timeRef.current?.focus(); return; }
     if (!decodedRef.current) {
       if (phase === "reading") {
         pendingExtractRef.current = seconds;
@@ -345,7 +269,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       }
       setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
       setPhase("error");
-      failTask("open", fileName ? "decode" : "no_file");
       if (!fileName) fileRef.current?.focus();
       return;
     }
@@ -420,6 +343,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <p>{fileName || strings.dropHint}</p>
               <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
               <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
+              {exampleActive || !fileName ? <SampleCredit strings={strings} /> : null}
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -427,7 +351,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <img src={preview} alt={`${strings.selectedFrame} ${formatTimestamp(actual ?? 0)}`} />
             </figure>
           )}
-          {exampleActive ? <SampleCredit strings={strings} className="sample-credit sample-credit-result" /> : null}
+          {exampleActive ? <SampleCredit strings={strings} /> : null}
         </div>
 
         <div className="extract-controls">
@@ -461,7 +385,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
                 <button id="prev-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, -1)} aria-label={strings.previousFrame}>← {strings.previousFrame}</button>
                 <button id="next-frame" type="button" className="button button-secondary" onClick={() => void extract(actual ?? 0, 1)} aria-label={strings.nextFrame}>{strings.nextFrame} →</button>
               </div>
-              {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png" onClick={() => { reportJob("download"); reportSiteEvent("export", { attempt_id: attemptRef.current, kind: "image" }); }}>{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
+              {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png">{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
               {dirty ? <p className="native-note" role="status">{strings.frameStale} {strings.staleNote}</p> : null}
               <p className="native-note">{strings.nativeNote}</p>
             </div>
@@ -470,7 +394,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
         </div>
       </div>
-      {phase === "error" ? <WaitOffer strings={strings} /> : null}
       <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}<span>{strings.noUpload}</span></div>
     </div>
   );
