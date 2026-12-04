@@ -651,7 +651,6 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "analyticsTags": {},
   "measurement": {
     "mode": "first_party"
   },
