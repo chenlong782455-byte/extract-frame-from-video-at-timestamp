@@ -37,6 +37,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const abortRef = useRef(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
+  const [exampleActive, setExampleActive] = useState(false);
   const [time, setTime] = useState("0.000");
   const [duration, setDuration] = useState<number | null>(null);
   const [requested, setRequested] = useState<number | null>(null);
@@ -99,9 +100,10 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
 
   const extractRef = useRef<(seconds: number) => void>(() => {});
 
-  const openFile = useCallback(async (file: File) => {
+  const openFile = useCallback(async (file: File, fromExample = false) => {
     const token = ++abortRef.current;
     clearResult();
+    setExampleActive(fromExample);
     setFileName(file.name);
     setDirty(false);
     setError("");
@@ -305,7 +307,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       const blob = await response.blob();
       if (token !== abortRef.current) return;
       const file = new File([blob], "frame-extractor-tutorial.webm", { type: "video/webm" });
-      await openFile(file);
+      await openFile(file, true);
     } catch {
       if (token !== abortRef.current) return;
       pendingExtractRef.current = null;
@@ -337,7 +339,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <p>{fileName || strings.dropHint}</p>
               <label htmlFor="video-file" className="button button-secondary">{strings.chooseFile}</label>
               <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
-              <p className="sample-credit" data-shipsite-example-credit>{strings.sampleAttribution}</p>
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -345,6 +346,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <img src={preview} alt={`${strings.selectedFrame} ${formatTimestamp(actual ?? 0)}`} />
             </figure>
           )}
+          {!preview || exampleActive ? <SampleCredit strings={strings} /> : null}
         </div>
 
         <div className="extract-controls">
@@ -389,5 +391,14 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       </div>
       <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}<span>{strings.noUpload}</span></div>
     </div>
+  );
+}
+
+function SampleCredit({ strings, className = "sample-credit" }: { strings: UiStrings; className?: string }) {
+  return (
+    <p className={className} data-shipsite-example-credit>
+      Sample: “{strings.sampleTitle}” by {strings.sampleCreator}. {strings.sampleLicence}.{" "}
+      <a href={strings.sampleSource} rel="license noopener noreferrer" target="_blank">{strings.sampleSourceLabel}</a>
+    </p>
   );
 }
