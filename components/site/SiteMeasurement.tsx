@@ -42,7 +42,7 @@ function installConfiguredTags(tags: AnalyticsTags): void {
       loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`, "site-ga4");
     }
     if (gtmId) {
-      loadScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`, "site-gtm");
+      loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gtmId)}`, "site-gtm");
     }
   }
   if (plausibleDomain) {
