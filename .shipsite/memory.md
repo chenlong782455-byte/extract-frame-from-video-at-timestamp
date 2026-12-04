@@ -14,6 +14,8 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-04 · Maker chose build: Two frontend defects, one checklist. 1. Home tool: timestamp-edit re-extraction must complete (D19 launch blocker). On /, after a successful extraction (the cre — why: The plan already decided this behavior: done-criteria D19 requires marking the old preview stale on a timestamp edit AND completing a new preview+PNG from the same decoded frame, and the PRD requires the result zone to show the new requeste (from run_48535034-dce-infra-qa)
+- 2026-12-04 · While the Google keys are not configured, /api/auth/google/start and /api/auth/google/callback answer a script call (Accept: application/json) with HTTP 409 {"error":"google_auth_not_configured"} and a browser navigation — why: QA's sign-in-readiness:not-ready-script check measures the 409 deterministically; the contradicting 503 sample in backend-contract.md already misled one build into the wrong shape. (from run_48535034-dce-infra-qa)
 - 2026-12-03 · Maker chose build: The home tool must do the promised frame job, and the two platform blockers that are code defects must be fixed without waiting on the owner’s keys. 1. GET /api — why: Every blocker is a built-page or route defect against a plan that already decided the product. The PRD requires local seek, adjacent-frame step, separate requested and actual times, same-frame preview and PNG, a result zone with size and fi (from run_9d3243f1-a3d-infra-qa)
 - 2026-12-03 · The sample is the credited Wikimedia tutorial recording (CC0), not a site-made clip. Mark the control data-shipsite-example and the credit data-shipsite-example-credit with title, creator, and source link. — why: QA found id sample-video only, zero data-shipsite-example, and a plain “Pexels · Pixabay License” line; the sample README said the site’s own copyright. (from run_9d3243f1-a3d-infra-qa)
 - 2026-12-03 · Changing the requested timestamp must immediately mark the old preview stale and disable Save PNG until a new extract of that same decoded frame finishes. Preview and download always come from that one frame. — why: QA set 00:01:23.450 after a successful extract and Save PNG still downloaded the previous blob while status stayed ready. The design memory already required this. (from run_9d3243f1-a3d-infra-qa)
@@ -21,7 +23,7 @@ _(none yet)_
 - 2026-12-03 · 修改请求时间就撤销旧图的保存资格；预览与下载必须取自同一已解码画面。 — why: 竞品实测出现过预览仍停在旧位置而下载已取新时刻的情况；就绪读数本身不能证明图片正确。 (from run_f30f8098-8ab-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-04 · QA keeps finding [page.home.job]: qa-agent:/: [launch tool] [done D13] The home does not do its job: the example is unmarked, a changed timestamp still downloads the old frame, and Save PNG is cut off on a 1440×900 scree — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_48535034-dce-infra-qa)
 
 ## Lessons
-_(none yet)_
+- 2026-12-04 · D19 has two halves and both must ship together: on a timestamp edit, mark the old result stale AND run the new extraction to completion. The 2026-12-03 repair shipped only the first half; QA's replay (load credited examp — why: page.home.job blocked two QA rounds; the second block was caused by the half-fix, and the rebuild must be verified against QA's replay, not assumed. (from run_48535034-dce-infra-qa)

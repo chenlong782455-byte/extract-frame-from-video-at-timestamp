@@ -194,7 +194,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         timeEchoRef.current = true;
         setTime(formatTimestamp(measured));
       }
-      savedTimeRef.current = direction !== 0 ? formatTimestamp(measured) : time;
+      savedTimeRef.current = direction !== 0 ? formatTimestamp(measured) : (timeRef.current?.value ?? formatTimestamp(seconds));
       const base = fileName.replace(/\.[^.]+$/, "") || "video";
       setDownloadName(`${base}-frame-${formatTimestamp(measured).replace(/:/g, "-")}.png`);
       setPhase("ready");
@@ -210,8 +210,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     void extract(seconds);
   };
 
-  // A changed timestamp marks the previous frame stale immediately. It never starts a new extract:
-  // a value set through the input (not only a keystroke) must disable Save PNG until the visitor extracts.
+  // Mark an edited timestamp stale immediately, then decode that new point after
+  // a short typing pause. Extraction clears the old result and disables Save PNG.
   useEffect(() => {
     if (!preview || actual === null || busy) return;
     if (timeEchoRef.current) { timeEchoRef.current = false; return; }
@@ -219,7 +219,12 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     setDirty(true);
     setStatus(strings.staleNote);
     const next = parseTimestamp(time);
-    if (next !== null && duration !== null && next > duration) setError(strings.outsideDuration);
+    if (next === null || !decodedRef.current) return;
+    if (duration !== null && next > duration) { setError(strings.outsideDuration); return; }
+    const timer = window.setTimeout(() => {
+      if (timeRef.current?.value === time) void extractRef.current(next);
+    }, 300);
+    return () => window.clearTimeout(timer);
   }, [actual, busy, duration, preview, strings.outsideDuration, strings.staleNote, time]);
 
   const onTimeChange = (value: string) => {
