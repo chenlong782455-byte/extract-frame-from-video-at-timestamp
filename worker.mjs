@@ -133,6 +133,83 @@ const FREE_LIMITS = {
   checklist_exports_per_month: 0,
 };
 
+const EVENT_NAMES = new Set([
+  "task_start",
+  "task_complete",
+  "export",
+  "checkout",
+  "task_failure",
+  "task_error",
+  "page_view",
+  "tool_job",
+  "paywall_shown",
+  "upgrade_clicked",
+]);
+// purchase, refund and the checkout aliases are written by the Worker from a
+// verified webhook, never accepted from the page.
+const WORKER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "checkout_started",
+  "checkout_completed",
+]);
+const eventRates = new Map();
+
+function eventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return `evt_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function storeEvent(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  const name = String(body.name ?? "").trim();
+  const path = String(body.path ?? "").trim();
+  if (WORKER_ONLY_EVENTS.has(name)) {
+    return json({ error: "invalid_event" }, 400);
+  }
+  if (!EVENT_NAMES.has(name) || !path.startsWith("/") || path.length > 200) {
+    return json({ error: "invalid_event" }, 400);
+  }
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  // Aggregate mode: the page sends no visitor id, and none is stored.
+  const sid = "";
+  if (!env.DB) return json({ error: "events_unavailable" }, 503);
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const window = Math.floor(Date.now() / 60000);
+  const limited = eventRates.get(ip);
+  if (limited && limited.window === window && limited.count >= 60) {
+    return json({ error: "rate_limited" }, 429);
+  }
+  eventRates.set(ip, { window, count: limited && limited.window === window ? limited.count + 1 : 1 });
+  if (eventRates.size > 5000) eventRates.clear();
+  const id = eventId();
+  const occurred = new Date().toISOString();
+  const insert = () => env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  ).bind(id, name, path, JSON.stringify(props), occurred, sid).run();
+  try {
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(
+      new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString(),
+    ).run();
+    await insert();
+  } catch (error) {
+    const message = String(error?.message ?? error);
+    if (!/no such table|no column named sid|has no column named sid/i.test(message)) throw error;
+    // Local smoke D1 never applies migrations/. Remote preview and production
+    // already have this table from migrations/0002_events.sql.
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
+    ).run();
+    try {
+      await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN sid TEXT NOT NULL DEFAULT ''").run();
+    } catch { /* column already present */ }
+    await insert();
+  }
+  return json({ ok: true, id });
+}
+
 async function storeContact(request, env) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
@@ -189,6 +266,9 @@ async function handleApi(request, env) {
   if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payment_not_connected" }, 503);
   if (path === "/api/_site/contact" && method === "POST") {
     return storeContact(request, env);
+  }
+  if (path === "/api/_site/events" && method === "POST") {
+    return storeEvent(request, env);
   }
   if (path.startsWith("/api/workflow/")) {
     return json({ error: "sign_in_required" }, 401);

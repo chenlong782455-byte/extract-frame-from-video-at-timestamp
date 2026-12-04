@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { recordSiteEvent } from "@/lib/site-events";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
 type HeaderProps = { config: SiteConfig; currentPath?: string; strings?: UiStrings };
@@ -10,6 +11,9 @@ type HeaderProps = { config: SiteConfig; currentPath?: string; strings?: UiStrin
 export function SiteHeader({ config, currentPath, strings = uiStringsFor("en") }: HeaderProps) {
   const pathname = usePathname() || currentPath || "/";
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    recordSiteEvent("page_view", { path: pathname });
+  }, [pathname]);
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (
     <>
@@ -30,13 +34,11 @@ export function SiteHeader({ config, currentPath, strings = uiStringsFor("en") }
             {open ? strings.menuClose : strings.menuOpen}
           </button>
         </div>
-        {open ? (
-          <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
-            {config.nav.map((link) => (
-              <a key={link.href} href={link.href} aria-current={active(link.href) ? "page" : undefined} onClick={() => setOpen(false)}>{link.label}</a>
-            ))}
-          </nav>
-        ) : null}
+        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
+          {config.nav.map((link) => (
+            <a key={link.href} href={link.href} aria-current={active(link.href) ? "page" : undefined} onClick={() => setOpen(false)}>{link.label}</a>
+          ))}
+        </nav>
       </header>
     </>
   );
@@ -59,7 +61,8 @@ export function SiteFooter({ config, strings = uiStringsFor("en") }: { config: S
           </div>
         ))}
       </div>
-      <div className="container footer-smallprint"><span>{strings.localOnly}</span></div>
+      <div className="container footer-smallprint"><span>{strings.localOnly}</span>
+          <a href="https://shipsite.ai" target="_blank" rel="noreferrer">Made with ShipSite.ai</a></div>
     </footer>
   );
 }
