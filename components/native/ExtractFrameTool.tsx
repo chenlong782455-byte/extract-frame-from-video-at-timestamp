@@ -5,7 +5,7 @@ import type { CanvasSink, Input } from "mediabunny";
 import type { UiStrings } from "@/lib/ui-strings";
 import { beginAttempt, recordSiteEvent, type SiteEventName } from "@/lib/site-events";
 
-type Phase = "idle" | "reading" | "seeking" | "ready" | "error";
+type Phase = "idle" | "reading" | "seeking" | "encoding" | "ready" | "error";
 type Decoded = { input: Input; sink: CanvasSink; duration: number; trackDuration: number };
 type Frame = NonNullable<Awaited<ReturnType<CanvasSink["getCanvas"]>>>;
 
@@ -35,6 +35,9 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const decodedRef = useRef<Decoded | null>(null);
+  // The visitor's chosen file or tutorial example. Cancel disposes the decoder, but the selection stays so the next Extract can reopen it.
+  const sourceFileRef = useRef<File | null>(null);
+  const sourceExampleRef = useRef(false);
   const abortRef = useRef(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
@@ -67,7 +70,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const jobPropsRef = useRef<Record<string, string | number | boolean>>({});
   const jobActedRef = useRef(false);
 
-  const busy = phase === "reading" || phase === "seeking";
+  const busy = phase === "reading" || phase === "seeking" || phase === "encoding";
 
   const reportToolJob = (next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
     if (!jobPendingRef.current || !jobStartedRef.current || jobActedRef.current) return;
@@ -124,17 +127,19 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     const { Input: MediaInput, BlobSource, CanvasSink, ALL_FORMATS } = await import("mediabunny");
     // Test-only hold. A query flag never reaches a visitor; production timing stays unchanged.
     // The probe releases the hold with window.__slowRelease so cancel can be measured while busy.
-    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("slow") === "1") {
-      await new Promise<void>((resolve) => {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("slow") === "1" && !(window as Window & { __slowReadDone?: boolean }).__slowReadDone) {
+      await new Promise<void>((resolve, reject) => {
         const started = Date.now();
+        let timer = 0;
         const tick = () => {
           const release = (window as Window & { __slowRelease?: boolean }).__slowRelease;
-          if (release || Date.now() - started > 60000) resolve();
-          else window.setTimeout(tick, 200);
+          if (token !== abortRef.current) { window.clearTimeout(timer); reject(new DOMException("Cancelled", "AbortError")); }
+          else if (release || Date.now() - started > 60000) { window.clearTimeout(timer); resolve(); }
+          else timer = window.setTimeout(tick, 200);
         };
         tick();
       });
-      if (token !== abortRef.current) { throw new DOMException("Cancelled", "AbortError"); }
+      (window as Window & { __slowReadDone?: boolean }).__slowReadDone = true;
     }
     const input = new MediaInput({ source: new BlobSource(file), formats: ALL_FORMATS });
     const duration = await input.computeDuration();
@@ -149,6 +154,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
 
   const openFile = useCallback(async (file: File, fromExample = false) => {
     const token = ++abortRef.current;
+    sourceFileRef.current = file;
+    sourceExampleRef.current = fromExample;
     clearResult();
     // A local file is a source choice, not a preview. Hide the tutorial credit on this
     // tick, before the first await, so loading, a missing frame, and errors stay uncredited.
@@ -189,6 +196,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       setPhase("ready");
       setStatus(`${strings.fileReady} ${formatTimestamp(decoded.duration)}.`);
     } catch (cause) {
+      // A newer open or extract owns the error state. A cancel leaves the selected file so retry can reopen it.
       if (token !== abortRef.current || (cause instanceof DOMException && cause.name === "AbortError")) return;
       pendingExtractRef.current = null;
       setExtractQueued(false);
@@ -202,6 +210,14 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
 
   const extract = useCallback(async (seconds: number, direction = 0) => {
     if (!decodedRef.current) {
+      const held = sourceFileRef.current;
+      if (held) {
+        // Cancel disposed the decoder and kept the selection. Reopen that same file or example, then seek.
+        pendingExtractRef.current = seconds;
+        setExtractQueued(true);
+        void openFile(held, sourceExampleRef.current);
+        return;
+      }
       // A file that never decoded (the acceptance stub has no moov box) must not stay idle.
       setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
       setPhase("error");
@@ -235,6 +251,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         setStatus(strings.firstFrame); setPhase("ready"); return;
       }
       setStatus(strings.encoding);
+      setPhase("encoding");
       // CanvasSink reuses one canvas and closes the sample after drawing. Copy now so the next frame cannot rewrite the preview.
       const source = document.createElement("canvas");
       source.width = frame.canvas.width;
@@ -242,7 +259,30 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       const context = source.getContext("2d");
       if (!context) throw new Error("png");
       context.drawImage(frame.canvas, 0, 0);
-      const blob = await new Promise<Blob | null>((resolve) => source.toBlob(resolve, "image/png"));
+      const blob = await new Promise<Blob | null>((resolve, reject) => {
+        const finish = () => {
+          if (token !== abortRef.current) reject(new DOMException("Cancelled", "AbortError"));
+          else source.toBlob((value) => resolve(value), "image/png");
+        };
+        // Test-only hold on the encode callback. A query flag never reaches a visitor.
+        // The probe sets window.__slowRelease so cancel can be measured while the PNG is encoding.
+        if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("slow") === "1" && (window as Window & { __slowEncode?: boolean }).__slowEncode) {
+          const started = Date.now();
+          let timer = 0;
+          let armed = false;
+          const tick = () => {
+            const flag = window as Window & { __slowRelease?: boolean; __slowArm?: boolean };
+            // A release flag left over from the read hold must not skip this pause. The probe arms it, then releases.
+            if (!armed) armed = flag.__slowArm === true || flag.__slowRelease !== true;
+            if (token !== abortRef.current) { window.clearTimeout(timer); reject(new DOMException("Cancelled", "AbortError")); }
+            else if ((armed && flag.__slowRelease) || Date.now() - started > 60000) { window.clearTimeout(timer); finish(); }
+            else timer = window.setTimeout(tick, 200);
+          };
+          tick();
+          return;
+        }
+        finish();
+      });
       if (token !== abortRef.current) return;
       if (!blob) throw new Error("png");
       const url = URL.createObjectURL(blob);
@@ -270,14 +310,14 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         height: frame.canvas.height,
       };
       recordSiteEvent("task_complete", { tool: "frame-extractor", attempt_id: attemptRef.current || beginAttempt() });
-    } catch {
-      if (token !== abortRef.current) return;
+    } catch (cause) {
+      if (token !== abortRef.current || (cause instanceof DOMException && cause.name === "AbortError")) return;
       setPhase("error");
       setError(`${strings.unreadable} ${strings.decodeFailed}`);
       recordSiteEvent("task_failure", { tool: "frame-extractor", attempt_id: attemptRef.current || beginAttempt(), error_code: "seek", reason: "timeout" });
       recordSiteEvent("task_error", { tool: "frame-extractor", attempt_id: attemptRef.current || beginAttempt(), reason: "timeout" });
     }
-  }, [actual, clearResult, fileName, frameDuration, strings]);
+  }, [actual, clearResult, fileName, frameDuration, openFile, strings]);
 
   extractRef.current = (seconds: number) => {
     void extract(seconds);
@@ -334,6 +374,14 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         setStatus(strings.reading);
         return;
       }
+      const held = sourceFileRef.current;
+      if (held) {
+        pendingExtractRef.current = seconds;
+        setExtractQueued(true);
+        setRequested(seconds);
+        void openFile(held, sourceExampleRef.current);
+        return;
+      }
       setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
       setPhase("error");
       if (!fileName) fileRef.current?.focus();
@@ -354,12 +402,16 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
 
   const cancel = () => {
     abortRef.current += 1;
+    pendingExtractRef.current = null;
+    setExtractQueued(false);
     decodedRef.current?.input.dispose();
     decodedRef.current = null;
     clearResult();
     setDuration(null);
-    setPhase(fileName ? "ready" : "idle");
+    // The selected file or example stays. The next Extract reopens it; an old callback cannot land after this token.
+    setPhase(sourceFileRef.current ? "ready" : "idle");
     setStatus(strings.cancelled);
+    setError("");
   };
 
   const loadSample = async () => {
@@ -388,7 +440,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   };
 
   return (
-    <div id="tool" className="extract-tool" data-capability="extract-frame" data-operation="tool-spec" data-state={phase === "error" ? "error" : hasResult && !dirty ? "success" : phase === "reading" || phase === "seeking" || extractQueued ? "loading" : "idle"}>
+    <div id="tool" className="extract-tool" data-capability="extract-frame" data-operation="tool-spec" data-state={phase === "error" ? "error" : hasResult && !dirty ? "success" : phase === "reading" || phase === "seeking" || phase === "encoding" || extractQueued ? "loading" : "idle"}>
       <div className="extract-grid">
         <div className="extract-visual">
           {!preview ? (

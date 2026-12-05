@@ -801,12 +801,12 @@
     }
   ],
   "footerNote": "An independent site run by its owner.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "attribution": false
+  }
 }
