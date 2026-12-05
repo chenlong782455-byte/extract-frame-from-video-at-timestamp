@@ -15,13 +15,14 @@ type Field = {
   label: string;
   hint: string;
   cap: number;
+  unit: "a month" | "saved";
 };
 
 const FIELDS: Field[] = [
-  { id: "records", label: "Delivery records", hint: "New stills you hand over", cap: WORKFLOW.records },
-  { id: "exports", label: "Checklist exports", hint: "CSV handoff sheets", cap: WORKFLOW.exports },
-  { id: "projects", label: "Projects you keep", hint: "Related deliveries grouped", cap: WORKFLOW.projects },
-  { id: "presets", label: "Naming presets you keep", hint: "Reusable filename patterns", cap: WORKFLOW.presets },
+  { id: "records", label: "Delivery records", hint: "New stills you hand over", cap: WORKFLOW.records, unit: "a month" },
+  { id: "exports", label: "Checklist exports", hint: "CSV handoff sheets", cap: WORKFLOW.exports, unit: "a month" },
+  { id: "projects", label: "Projects you keep", hint: "Related deliveries grouped", cap: WORKFLOW.projects, unit: "saved" },
+  { id: "presets", label: "Naming presets you keep", hint: "Reusable filename patterns", cap: WORKFLOW.presets, unit: "saved" },
 ];
 
 function readCount(value: string): number {
@@ -51,10 +52,10 @@ export default function VolumeCheck() {
   const any = counts.records + counts.exports + counts.projects + counts.presets > 0;
   const over = FIELDS.filter((field) => counts[field.id] > field.cap);
   const verdict = !any
-    ? "Enter a typical month. Free already saves the still; this only checks the organizing caps."
+    ? "Enter your volume. Free already saves the still; this only checks the organizing caps."
     : over.length === 0
       ? "Workflow covers this volume. Free still saves every still; Workflow is only the organizing layer."
-      : `This month is over Workflow’s cap for ${over.map((field) => `${field.label.toLowerCase()} (${field.cap} a month)`).join(" and ")}. Workflow is $2.99 a month, or $29.90 a year. Purchase is Coming soon.`;
+      : `This volume is over Workflow’s cap for ${over.map((field) => `${field.label.toLowerCase()} (${field.cap} ${field.unit})`).join(" and ")}. Workflow is $2.99 a month, or $29.90 a year. Purchase is Coming soon.`;
 
   return (
     <form
@@ -64,7 +65,7 @@ export default function VolumeCheck() {
     >
       <div className="volume-check-copy">
         <h3 id={`${baseId}-title`}>Is this volume worth Workflow?</h3>
-        <p>Count a typical month. Free includes none of these organizing tools. Workflow caps are 200 delivery records, 20 checklist exports, 10 projects, and 10 naming presets.</p>
+        <p>Count new records and exports for a month, plus the projects and presets you keep. Free includes none of these organizing tools. Workflow caps are 200 delivery records a month, 20 checklist exports a month, 10 saved projects, and 10 saved naming presets.</p>
       </div>
       <div className="volume-fields">
         {FIELDS.map((field) => (
@@ -83,7 +84,7 @@ export default function VolumeCheck() {
                 setValues((current) => ({ ...current, [field.id]: next }));
               }}
             />
-            <small>{field.hint}. Cap {field.cap} a month.</small>
+            <small>{field.hint}. Cap {field.cap} {field.unit}.</small>
           </label>
         ))}
       </div>
