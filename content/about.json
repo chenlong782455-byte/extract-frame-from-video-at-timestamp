@@ -2,42 +2,85 @@
   "title": "About Extract Frame From Video At Timestamp",
   "description": "See how the tool finds a frame in your recording, why its time can differ from the one you entered, and who runs the site.",
   "h1": "About the frame extractor",
-  "heroText": "Made for people who need a still from a screen recording for a tutorial or handoff, without opening a video editor.",
-  "ctas": [],
+  "heroText": "Extract a frame from a video at a timestamp on your own device. The tool seeks to the time you enter, shows the decoded picture, and lets you save that picture as a full-size PNG.",
+  "ctas": [
+    {
+      "label": "Extract a frame",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "method",
-      "title": "Where the image comes from",
-      "body": "Your browser reads the video file on your device and saves the selected picture at its original size. The file must use a video codec, or way of encoding the picture, that your browser can decode.",
-      "items": [
+      "title": "How a timestamp becomes a still",
+      "body": "A timestamp is a point on the recording's own timeline, counted from the start of the file you open. The tool does not upload the video. Your browser reads it, seeks to the time you typed, and draws the picture that is on screen at that point.\n\nThe picture is not invented for the exact millisecond you typed. Video is a sequence of stills, and the still that is showing may have started a little earlier. The tool keeps your requested time and the displayed frame's own start time as two separate readings, so you can see which one you are looking at before you save.",
+      "steps": [
         {
-          "title": "Two different times",
-          "body": "The requested timestamp is where you want to look. The time shown for the selected frame, when available, tells you where that picture actually appears in the recording."
+          "title": "Open the same recording the note refers to",
+          "body": "Choose the local file your time note was written against. A trimmed export, a re-encode, or a clip that starts later will move every later moment, so a note of 01:23 no longer points at the same shot."
         },
         {
-          "title": "Nearby pictures",
-          "body": "When a menu opens or a cursor moves, [inspect the recording frame by frame](/) to choose the picture just before or after the change."
+          "title": "Enter the timestamp",
+          "body": "Type elapsed time as mm:ss.mmm, such as 01:23.450 for 1 minute, 23 seconds and 450 milliseconds. The field also accepts seconds, such as 83.450. That number is time from the start of this file, not a clock time."
+        },
+        {
+          "title": "Seek, then step if the shot is off",
+          "body": "The tool seeks to that time and shows the decoded picture. Previous frame and Next frame move to the adjacent decoded images when you need the confirmation, the cursor, or the menu state just before or just after the typed time."
+        },
+        {
+          "title": "Save the picture you are looking at",
+          "body": "Save PNG writes one image at the video's own pixel size. The file name uses the source file's base name and the measured frame time when that time is known. The first version saves PNG only."
         }
       ]
     },
     {
       "id": "scope",
-      "title": "One still at a time",
-      "body": "The tool does not edit the source recording or generate new pictures between the frames it contains."
+      "title": "What the two times mean",
+      "body": "The requested time is the timestamp you entered. The frame time is when the displayed picture starts in the file. They match only when a picture happens to begin on the millisecond you typed. Otherwise the frame time is earlier, because that picture was already on screen.",
+      "items": [
+        {
+          "title": "A gap between pictures",
+          "body": "If one picture starts at 12.400 seconds and the next starts at 12.433 seconds, a request for 12.420 seconds still shows the earlier picture. The frame time reads 12.400, not 12.420. See the [decoded sample documentation](https://mediabunny.dev/api/VideoSampleSink) for how a time selects a sample."
+        },
+        {
+          "title": "Unknown means unmeasured",
+          "body": "When the browser cannot report when the displayed picture starts, the tool marks the frame time unknown. It does not fill that reading with the time you typed or with the playhead position. A file saved in that state is named from the requested time and marked as a request, not as a measured frame."
+        },
+        {
+          "title": "Variable frame rate",
+          "body": "Screen recordings often change the gap between pictures. Multiplying seconds by a nominal frame rate, such as 30, does not reliably name the next picture. Step with the frame controls instead of calculating an index."
+        },
+        {
+          "title": "What this page does not promise",
+          "body": "The tool does not claim that every file can be pinned to the exact millisecond you typed. It shows the picture the decoder returns for that time, and it shows the measured start of that picture when the measurement is available. A file the browser cannot decode stays on your device and is reported as a decode failure, with a prompt to try another browser or a fresh export of the same timeline."
+        }
+      ]
     },
     {
       "id": "operator",
-      "title": "Who runs this site",
-      "body": "This is an independent site run by its owner. Use the [contact form for the frame extractor](/contact/) to get in touch."
+      "title": "Who runs this",
+      "body": "Extract Frame From Video At Timestamp is an independent site for people who write software tutorials from their own screen recordings. It is not affiliated with a browser vendor, a video editor, or the libraries it uses to read a file in the page.\n\nThe free tool runs in your browser. Opening a video, seeking, stepping, and saving do not send the recording or the still to the site. Usage counts are aggregate visit and task counts, with no account required for the free save. Questions about a preview, a download, or this method go to the [contact form](/contact/).",
+      "items": [
+        {
+          "title": "Free, on this device",
+          "body": "You can open a local video, check the frame, and save one original-size PNG without an account. The recording is not uploaded for that save."
+        },
+        {
+          "title": "A paid plan is not required to extract",
+          "body": "Workflow, when it is offered, is for people who deliver many stills and want a checklist of requested and measured times. It is not required to extract or save a frame. See [pricing](/pricing/) for what that plan is for."
+        },
+        {
+          "title": "Libraries named on this site",
+          "body": "Reading a file in the page uses MediaBunny. The [media reading guide](https://mediabunny.dev/guide/reading-media-files) describes what a browser can and cannot decode. The PNG itself is the image your browser writes from the decoded picture."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "About the frame extractor",
-    "author": {
-      "@type": "Organization",
-      "name": "Extract Frame From Video At Timestamp"
-    }
+    "description": "See how the tool finds a frame in your recording, why its time can differ from the one you entered, and who runs the site."
   }
 }
