@@ -53,7 +53,7 @@ export default function VolumeCheck() {
   const verdict = !any
     ? "Enter a typical month. Free already saves the still; this only checks the organizing caps."
     : over.length === 0
-      ? "This month fits Free. You can save the still now. Workflow is optional organizing, and purchase is Coming soon."
+      ? "Workflow covers this volume. Free still saves every still; Workflow is only the organizing layer."
       : `This month is over Workflow’s cap for ${over.map((field) => `${field.label.toLowerCase()} (${field.cap} a month)`).join(" and ")}. Workflow is $2.99 a month, or $29.90 a year. Purchase is Coming soon.`;
 
   return (
