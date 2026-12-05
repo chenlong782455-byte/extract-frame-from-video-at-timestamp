@@ -8,6 +8,12 @@ import { beginAttempt, recordSiteEvent, type SiteEventName } from "@/lib/site-ev
 type Phase = "idle" | "reading" | "seeking" | "encoding" | "ready" | "error";
 type Decoded = { input: Input; sink: CanvasSink; duration: number; trackDuration: number };
 type Frame = NonNullable<Awaited<ReturnType<CanvasSink["getCanvas"]>>>;
+type ChosenSource =
+  | { kind: "example"; url: string; name: string }
+  | { kind: "file"; file: File };
+
+const SAMPLE_URL = "/samples/frame-extractor-tutorial.webm";
+const SAMPLE_NAME = "frame-extractor-tutorial.webm";
 
 export function parseTimestamp(value: string): number | null {
   const text = value.trim();
@@ -35,10 +41,12 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const decodedRef = useRef<Decoded | null>(null);
-  // The visitor's chosen file or tutorial example. Cancel disposes the decoder, but the selection stays so the next Extract can reopen it.
-  const sourceFileRef = useRef<File | null>(null);
-  const sourceExampleRef = useRef(false);
+  // The visitor's chosen source, recorded before any download. A tutorial example is a URL until its bytes arrive; a local file is the File itself. Cancel keeps this choice so Extract can reopen it.
+  const chosenRef = useRef<ChosenSource | null>(null);
+  // Bytes already downloaded for the current choice. A late response must not write this after a newer choice or a cancel.
+  const downloadedRef = useRef<File | null>(null);
   const abortRef = useRef(0);
+  const sampleAbortRef = useRef<AbortController | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
   // Source selection, not preview availability. A local file suppresses the tutorial
@@ -153,10 +161,18 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
 
   const extractRef = useRef<(seconds: number) => void>(() => {});
 
-  const openFile = useCallback(async (file: File, fromExample = false) => {
-    const token = ++abortRef.current;
-    sourceFileRef.current = file;
-    sourceExampleRef.current = fromExample;
+  const openFile = useCallback(async (file: File, fromExample = false, token = ++abortRef.current) => {
+    // A local pick replaces any tutorial choice. An example open only lands when that example is still the current choice.
+    if (!fromExample) {
+      sampleAbortRef.current?.abort();
+      sampleAbortRef.current = null;
+      chosenRef.current = { kind: "file", file };
+      downloadedRef.current = file;
+    } else if (chosenRef.current?.kind !== "example") {
+      return;
+    } else {
+      downloadedRef.current = file;
+    }
     clearResult();
     // A local file is a source choice, not a preview. Hide the tutorial credit on this
     // tick, before the first await, so loading, a missing frame, and errors stay uncredited.
@@ -212,12 +228,21 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
 
   const extract = useCallback(async (seconds: number, direction = 0) => {
     if (!decodedRef.current) {
-      const held = sourceFileRef.current;
-      if (held) {
-        // Cancel disposed the decoder and kept the selection. Reopen that same file or example, then seek.
+      const held = downloadedRef.current;
+      const chosen = chosenRef.current;
+      if (held && chosen && (chosen.kind === "file" || chosen.name === held.name)) {
+        // Cancel disposed the decoder and kept the downloaded bytes. Reopen that same file, then seek.
         pendingExtractRef.current = seconds;
         setExtractQueued(true);
-        void openFile(held, sourceExampleRef.current);
+        void openFile(held, chosen.kind === "example");
+        return;
+      }
+      if (chosen?.kind === "example") {
+        // The example was chosen and the download was cancelled or never finished. Fetch it again at the field's current time.
+        pendingExtractRef.current = seconds;
+        setExtractQueued(true);
+        setRequested(seconds);
+        void loadExample(false);
         return;
       }
       // A file that never decoded (the acceptance stub has no moov box) must not stay idle.
@@ -321,6 +346,8 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     }
   }, [actual, clearResult, fileName, frameDuration, openFile, strings]);
 
+  const loadExampleRef = useRef<(resetTime: boolean) => void>(() => {});
+
   extractRef.current = (seconds: number) => {
     void extract(seconds);
   };
@@ -376,12 +403,20 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
         setStatus(strings.reading);
         return;
       }
-      const held = sourceFileRef.current;
-      if (held) {
+      const held = downloadedRef.current;
+      const chosen = chosenRef.current;
+      if (held && chosen && (chosen.kind === "file" || chosen.name === held.name)) {
         pendingExtractRef.current = seconds;
         setExtractQueued(true);
         setRequested(seconds);
-        void openFile(held, sourceExampleRef.current);
+        void openFile(held, chosen.kind === "example");
+        return;
+      }
+      if (chosen?.kind === "example") {
+        pendingExtractRef.current = seconds;
+        setExtractQueued(true);
+        setRequested(seconds);
+        loadExampleRef.current(false);
         return;
       }
       setError(fileName ? `${strings.unreadable} ${strings.decodeFailed}` : strings.noFile);
@@ -410,41 +445,65 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     decodedRef.current = null;
     clearResult();
     setDuration(null);
-    // The selected file or example stays. The next Extract reopens it; an old callback cannot land after this token.
-    setPhase(sourceFileRef.current ? "ready" : "idle");
+    // The chosen source stays. Downloaded bytes stay too, so a finished file reopens without another fetch.
+    // A cancelled download does not: Extract fetches the same example again at whatever time the field holds.
+    sampleAbortRef.current?.abort();
+    sampleAbortRef.current = null;
+    setPhase(chosenRef.current ? "ready" : "idle");
     setStatus(strings.cancelled);
     setError("");
   };
 
-  const loadSample = async () => {
+  const loadExample = async (resetTime: boolean) => {
     const token = ++abortRef.current;
-    setError(""); setStatus(strings.sampleLoading); setPhase("reading");
-    // The sample contract seeks 0.540 and expects a saved frame. Queue it before the file opens
-    // so a probe that presses Extract during the fetch still gets this one decode.
-    pendingExtractRef.current = 0.54;
-    setExtractQueued(true);
-    timeEchoRef.current = true;
-    setTime("0.540");
-    savedTimeRef.current = "0.540";
+    sampleAbortRef.current?.abort();
+    const controller = new AbortController();
+    sampleAbortRef.current = controller;
+    // Record the example before the first byte. Cancel and a later Extract both read this choice.
+    chosenRef.current = { kind: "example", url: SAMPLE_URL, name: SAMPLE_NAME };
+    downloadedRef.current = null;
+    setExampleActive(true);
+    setFileName(SAMPLE_NAME);
+    setError("");
+    setStatus(strings.sampleLoading);
+    setPhase("reading");
+    if (resetTime) {
+      // First press of the tutorial button seeks the sample contract's 0.540. A retry keeps the field as the visitor left it.
+      pendingExtractRef.current = 0.54;
+      setExtractQueued(true);
+      timeEchoRef.current = true;
+      setTime("0.540");
+      savedTimeRef.current = "0.540";
+    }
     try {
-      const response = await fetch("/samples/frame-extractor-tutorial.webm");
+      const response = await fetch(SAMPLE_URL, { signal: controller.signal });
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
-      if (token !== abortRef.current) return;
-      const file = new File([blob], "frame-extractor-tutorial.webm", { type: "video/webm" });
-      await openFile(file, true);
-    } catch {
-      if (token !== abortRef.current) return;
+      // A cancel, a local file, or a newer example press owns the page. This response cannot rewrite any of them.
+      if (token !== abortRef.current || controller.signal.aborted || chosenRef.current?.kind !== "example") return;
+      const file = new File([blob], SAMPLE_NAME, { type: "video/webm" });
+      await openFile(file, true, token);
+    } catch (cause) {
+      if (token !== abortRef.current || controller.signal.aborted || (cause instanceof DOMException && cause.name === "AbortError")) return;
+      if (chosenRef.current?.kind !== "example") return;
       pendingExtractRef.current = null;
       setExtractQueued(false);
-      setPhase("error"); setError(strings.sampleFailed); setStatus("");
+      setPhase("error");
+      setError(strings.sampleFailed);
+      setStatus("");
     }
   };
+  loadExampleRef.current = (resetTime: boolean) => { void loadExample(resetTime); };
 
   return (
     <div id="tool" className="extract-tool" data-capability="extract-frame" data-operation="tool-spec" data-state={phase === "error" ? "error" : hasResult && !dirty ? "success" : phase === "reading" || phase === "seeking" || phase === "encoding" || extractQueued ? "loading" : "idle"}>
       <div className="extract-grid">
         <div className="extract-visual">
+          <input
+            ref={fileRef} id="video-file" className="sr-only" type="file" accept="video/mp4,video/webm,video/*"
+            data-capability="extract-frame" data-tool-input="video" aria-label={strings.chooseFile} disabled={busy}
+            onChange={(event) => { const file = event.target.files?.[0]; if (file) void openFile(file); event.target.value = ""; }}
+          />
           {!preview ? (
             <div
               className={`upload-zone${dragActive ? " is-dragging" : ""}`}
@@ -453,17 +512,12 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragActive(false); }}
               onDrop={(event) => { event.preventDefault(); setDragActive(false); const file = event.dataTransfer.files[0]; if (file) void openFile(file); }}
             >
-              <input
-                ref={fileRef} id="video-file" className="sr-only" type="file" accept="video/mp4,video/webm,video/*"
-                data-capability="extract-frame" data-tool-input="video" aria-label={strings.chooseFile} disabled={busy}
-                onChange={(event) => { const file = event.target.files?.[0]; if (file) void openFile(file); event.target.value = ""; }}
-              />
               <span className="step-number">1</span>
               <div className="upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 22V4m0 0-6 6m6-6 6 6M5 20v7h22v-7" /></svg></div>
               <h2>{strings.chooseFile}</h2>
               {fileName ? <p>{fileName}</p> : null}
               <label htmlFor="video-file" className="button button-primary">{strings.chooseFile}</label>
-              <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
+              <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadExample(true)} disabled={busy}>{strings.sampleLoad}</button>
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -471,6 +525,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <img src={preview} alt={`${strings.selectedFrame} ${formatTimestamp(actual ?? 0)}`} />
             </figure>
           )}
+          {preview ? <label htmlFor="video-file" className="text-link replace-video">{strings.replaceVideo}</label> : null}
           {/* The empty-zone credit is unmounted with the upload zone. Keep one credit beside the result. */}
           {exampleActive ? <SampleCredit strings={strings} className="sample-credit sample-credit-live" /> : null}
         </div>
@@ -514,40 +569,12 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
             </div>
           ) : null}
           {error ? <div className="tool-error" role="alert">{error}</div> : null}
-          <WaitOffer phase={busy ? "running" : phase === "error" ? "error" : hasResult ? "done" : "idle"} attempt={attempt} track={recordSiteEvent} />
+          {/* A long read is still this tab's own decode. It is not a paid wait, and an unreleased plan is not offered here. */}
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
         </div>
       </div>
       <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}</div>
     </div>
-  );
-}
-
-function WaitOffer({ phase, attempt, track }: { phase: "idle" | "running" | "done" | "error"; attempt: number; track: typeof recordSiteEvent }) {
-  const [open, setOpen] = useState(false);
-  const shownFor = useRef<number | null>(null);
-  const dismissedFor = useRef<number | null>(null);
-  useEffect(() => {
-    if (phase !== "running") { setOpen(false); return; }
-    if (shownFor.current === attempt) return;
-    const timer = window.setTimeout(() => {
-      shownFor.current = attempt;
-      setOpen(true);
-      track("paywall_shown", { where: "processing", reason: "wait", moment: "wait" });
-    }, 15000);
-    return () => window.clearTimeout(timer);
-  }, [phase, attempt, track]);
-  if (!open || phase !== "running" || dismissedFor.current === attempt) return null;
-  return (
-    <aside data-shipsite-wait-offer="waitlist" aria-live="polite" className="wait-offer">
-      <p className="wait-offer-title">Workflow organizing is coming soon</p>
-      <ul>
-        <li>Projects, naming presets, delivery records and checklist exports are planned for a later plan.</li>
-        <li>This frame keeps decoding here, in this tab, at no charge.</li>
-      </ul>
-      <p className="wait-offer-note">Your video keeps processing here.</p>
-      <button type="button" className="text-link" onClick={() => { dismissedFor.current = attempt; setOpen(false); }}>Not now</button>
-    </aside>
   );
 }
 
