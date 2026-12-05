@@ -76,8 +76,8 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Video frame extractor privacy — Extract Frame From Video At Timestamp",
-      "description": "See what stays on your device and how hosting, Workflow and support handle information.",
+      "title": "Video frame extractor privacy: Is my video uploaded?",
+      "description": "Your video stays in your browser when you select a timestamp and save a frame. Learn what closing the tab clears, what stays on your device, and what the site measures.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -99,7 +99,7 @@
       "copyContractRef": "copy:38d2bb9ebc29867d016e0ecc2342c6a7293f6d7ac289dd45d534448c7b5e6e6d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/terms/",
@@ -807,5 +807,6 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false
 }

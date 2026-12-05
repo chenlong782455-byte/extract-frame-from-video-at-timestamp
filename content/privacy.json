@@ -1,9 +1,14 @@
 {
-  "title": "Video frame extractor privacy — Extract Frame From Video At Timestamp",
-  "description": "See what stays on your device and how hosting, Workflow and support handle information.",
-  "h1": "Privacy",
-  "heroText": "Extract Frame From Video At Timestamp is an independent site run by its owner. This notice explains what the tool handles on your device and what the site and its service providers process.",
-  "ctas": [],
+  "title": "Video frame extractor privacy: Is my video uploaded?",
+  "description": "Your video stays in your browser when you select a timestamp and save a frame. Learn what closing the tab clears, what stays on your device, and what the site measures.",
+  "h1": "Video frame extractor privacy: Is my video uploaded?",
+  "heroText": "No. When you open a local video in the free frame extractor, your browser reads the file and creates the still image on your device. Neither the video nor the frame is uploaded. Closing the tab releases the tool’s reference to the video; it does not delete the original or any image you downloaded.",
+  "ctas": [
+    {
+      "label": "Extract a frame from a local video",
+      "href": "/"
+    }
+  ],
   "sections": [
     {
       "id": "on-your-device",
