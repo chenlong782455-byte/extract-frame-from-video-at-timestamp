@@ -118,6 +118,11 @@ h3 { font-size: 24px; }
 .video-duration { font-variant-numeric: tabular-nums; }
 .extract-action { width: 100%; margin-top: 12px; min-height: 44px; }
 .working-state { margin-top: 12px; min-height: 44px; }
+.wait-offer { margin-top: 12px; padding: 12px 14px; border: 1px solid #537586; border-radius: var(--radius); background: #eef4f3; color: #102b3b; }
+.wait-offer-title { font-weight: 700; }
+.wait-offer ul { margin: 8px 0; padding-left: 18px; }
+.wait-offer li + li { margin-top: 4px; }
+.wait-offer-note { margin: 0 0 6px; }
 .working-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .working-line > span { color: var(--ink); }
 .working-line .button { flex: 0 0 auto; }

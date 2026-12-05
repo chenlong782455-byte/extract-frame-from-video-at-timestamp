@@ -66,6 +66,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const [extractQueued, setExtractQueued] = useState(false);
   const attemptRef = useRef("");
   const jobStartedRef = useRef(0);
+  const [attempt, setAttempt] = useState(0);
   const jobPendingRef = useRef(false);
   const jobPropsRef = useRef<Record<string, string | number | boolean>>({});
   const jobActedRef = useRef(false);
@@ -167,6 +168,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     setPhase("reading");
     const attempt = beginAttempt();
     attemptRef.current = attempt;
+    setAttempt((current) => current + 1);
     jobStartedRef.current = Date.now();
     jobPendingRef.current = true;
     jobActedRef.current = false;
@@ -512,11 +514,40 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
             </div>
           ) : null}
           {error ? <div className="tool-error" role="alert">{error}</div> : null}
+          <WaitOffer phase={busy ? "running" : phase === "error" ? "error" : hasResult ? "done" : "idle"} attempt={attempt} track={recordSiteEvent} />
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
         </div>
       </div>
       <div className="tool-footer"><span className="status-dot" aria-hidden="true" />{strings.localFree}</div>
     </div>
+  );
+}
+
+function WaitOffer({ phase, attempt, track }: { phase: "idle" | "running" | "done" | "error"; attempt: number; track: typeof recordSiteEvent }) {
+  const [open, setOpen] = useState(false);
+  const shownFor = useRef<number | null>(null);
+  const dismissedFor = useRef<number | null>(null);
+  useEffect(() => {
+    if (phase !== "running") { setOpen(false); return; }
+    if (shownFor.current === attempt) return;
+    const timer = window.setTimeout(() => {
+      shownFor.current = attempt;
+      setOpen(true);
+      track("paywall_shown", { where: "processing", reason: "wait", moment: "wait" });
+    }, 15000);
+    return () => window.clearTimeout(timer);
+  }, [phase, attempt, track]);
+  if (!open || phase !== "running" || dismissedFor.current === attempt) return null;
+  return (
+    <aside data-shipsite-wait-offer="waitlist" aria-live="polite" className="wait-offer">
+      <p className="wait-offer-title">Workflow organizing is coming soon</p>
+      <ul>
+        <li>Projects, naming presets, delivery records and checklist exports are planned for a later plan.</li>
+        <li>This frame keeps decoding here, in this tab, at no charge.</li>
+      </ul>
+      <p className="wait-offer-note">Your video keeps processing here.</p>
+      <button type="button" className="text-link" onClick={() => { dismissedFor.current = attempt; setOpen(false); }}>Not now</button>
+    </aside>
   );
 }
 
