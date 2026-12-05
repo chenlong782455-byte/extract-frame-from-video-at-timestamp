@@ -61,8 +61,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   previewUrlRef.current = preview;
   const pendingExtractRef = useRef<number | null>(null);
   const [extractQueued, setExtractQueued] = useState(false);
-  const [waitOffer, setWaitOffer] = useState(false);
-  const [waitDismissed, setWaitDismissed] = useState(false);
   const attemptRef = useRef("");
   const jobStartedRef = useRef(0);
   const jobPendingRef = useRef(false);
@@ -70,20 +68,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   const jobActedRef = useRef(false);
 
   const busy = phase === "reading" || phase === "seeking";
-
-  useEffect(() => {
-    if (!busy || waitDismissed) {
-      setWaitOffer(false);
-      return;
-    }
-    const elapsed = Date.now() - jobStartedRef.current;
-    const remaining = Math.max(0, 15000 - elapsed);
-    const timer = window.setTimeout(() => {
-      setWaitOffer(true);
-      recordSiteEvent("paywall_shown", { where: "processing", reason: "wait", moment: "wait" });
-    }, remaining);
-    return () => window.clearTimeout(timer);
-  }, [busy, waitDismissed]);
 
   const reportToolJob = (next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
     if (!jobPendingRef.current || !jobStartedRef.current || jobActedRef.current) return;
@@ -137,7 +121,21 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   }, []);
 
   const readFile = useCallback(async (file: File, token: number): Promise<Decoded> => {
-    const { Input: MediaInput, BlobSource, VideoSampleSink, CanvasSink, ALL_FORMATS } = await import("mediabunny");
+    const { Input: MediaInput, BlobSource, CanvasSink, ALL_FORMATS } = await import("mediabunny");
+    // Test-only hold. A query flag never reaches a visitor; production timing stays unchanged.
+    // The probe releases the hold with window.__slowRelease so cancel can be measured while busy.
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("slow") === "1") {
+      await new Promise<void>((resolve) => {
+        const started = Date.now();
+        const tick = () => {
+          const release = (window as Window & { __slowRelease?: boolean }).__slowRelease;
+          if (release || Date.now() - started > 60000) resolve();
+          else window.setTimeout(tick, 200);
+        };
+        tick();
+      });
+      if (token !== abortRef.current) { throw new DOMException("Cancelled", "AbortError"); }
+    }
     const input = new MediaInput({ source: new BlobSource(file), formats: ALL_FORMATS });
     const duration = await input.computeDuration();
     if (token !== abortRef.current) { input.dispose(); throw new DOMException("Cancelled", "AbortError"); }
@@ -166,8 +164,6 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     jobPendingRef.current = true;
     jobActedRef.current = false;
     jobPropsRef.current = { lane: "local", fmt: "video", dur_s: 0, kbps: 0, width: 0, height: 0 };
-    setWaitOffer(false);
-    setWaitDismissed(false);
     recordSiteEvent("task_start", { tool: "frame-extractor", attempt_id: attempt });
     try {
       decodedRef.current?.input.dispose();
@@ -434,27 +430,18 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
           />
           <p id="timestamp-hint" className="field-hint">{strings.timestampHint}</p>
           {duration !== null ? <p className="video-duration">{strings.videoDuration}: {formatTimestamp(duration)}</p> : null}
-          {!busy ? (
-            <button id="extract" type="button" className="button button-primary extract-action" data-jtbd-action onClick={validateAndExtract} aria-disabled={!fileName}>
-              {fileName ? strings.extractFrame : strings.chooseVideo}
-            </button>
-          ) : (
-            <div className="working-state">
-              <div className="working-line"><span>{status}</span><button id="cancel" type="button" className="button button-secondary" onClick={cancel}>{strings.cancel}</button></div>
-              <div className="progress-track" role="progressbar" aria-label={status}><span /></div>
-              {waitOffer ? (
-                <div className="wait-offer" data-shipsite-wait-offer role="region" aria-label="Faster extraction coming soon">
-                  <p className="wait-offer__title">Faster extraction is coming soon</p>
-                  <p>A later plan will keep this job moving while you wait. No purchase is available yet.</p>
-                  <form className="wait-offer__note" onSubmit={(event) => event.preventDefault()}>
-                    <label htmlFor="wait-email">Email for the waitlist (optional)</label>
-                    <input id="wait-email" type="email" name="email" autoComplete="email" />
-                  </form>
-                  <button type="button" className="wait-offer__dismiss" onClick={() => { setWaitDismissed(true); setWaitOffer(false); }}>Dismiss</button>
-                </div>
-              ) : null}
-            </div>
-          )}
+          <div className="working-state" role="status" aria-live="polite" aria-busy={busy} data-processing={busy ? "active" : "idle"}>
+            {busy ? (
+              <>
+                <div className="working-line"><span>{status}</span><button id="cancel" type="button" className="button button-secondary" onClick={cancel}>{strings.cancel}</button></div>
+                <div className="progress-track" role="progressbar" aria-label={status}><span /></div>
+              </>
+            ) : (
+              <button id="extract" type="button" className="button button-primary extract-action" data-jtbd-action onClick={validateAndExtract} aria-disabled={!fileName}>
+                {fileName ? strings.extractFrame : strings.chooseVideo}
+              </button>
+            )}
+          </div>
           {hasResult ? (
             <div className="frame-result" data-tool-output data-state={dirty ? "stale" : "ready"}>
               <h2>{strings.selectedFrame}</h2>
