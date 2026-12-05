@@ -412,7 +412,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <div className="upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 22V4m0 0-6 6m6-6 6 6M5 20v7h22v-7" /></svg></div>
               <h2>{strings.chooseFile}</h2>
               {fileName ? <p>{fileName}</p> : null}
-              <label htmlFor="video-file" className="button button-primary">{strings.chooseVideo}</label>
+              <label htmlFor="video-file" className="button button-primary">{strings.chooseFile}</label>
               <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadSample()} disabled={busy}>{strings.sampleLoad}</button>
             </div>
           ) : (
