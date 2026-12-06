@@ -104,7 +104,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact support",
+    "headline": "Video frame extractor support",
     "author": {
       "@type": "Organization",
       "name": "Extract Frame From Video At Timestamp"
