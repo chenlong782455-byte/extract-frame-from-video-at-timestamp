@@ -141,6 +141,7 @@ const EVENT_NAMES = new Set([
   "task_failure",
   "task_error",
   "page_view",
+  "price_view",
   "tool_job",
   "paywall_shown",
   "upgrade_clicked",

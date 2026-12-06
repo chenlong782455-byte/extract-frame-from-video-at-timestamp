@@ -31,6 +31,7 @@ export type SiteEventName =
   | "task_failure"
   | "task_error"
   | "page_view"
+  | "price_view"
   | "tool_job"
   | "paywall_shown"
   | "upgrade_clicked";
@@ -57,6 +58,7 @@ const REQUIRED: readonly SiteEventName[] = [
   "task_failure",
   "task_error",
   "page_view",
+  "price_view",
   "tool_job",
   "paywall_shown",
   "upgrade_clicked",
@@ -71,6 +73,7 @@ const PAGE_NAMES = new Set<SiteEventName>([
   "task_failure",
   "task_error",
   "page_view",
+  "price_view",
   "tool_job",
   "paywall_shown",
   "upgrade_clicked",
@@ -147,8 +150,9 @@ function loadAnalyticsTags(): void {
  * Record one key action at the moment it happens. Never file names, frame
  * data, emails or payment ids. mode "none" records nothing.
  * page_view fires when the visitor opens a page or moves to another one
- * (the header's pathname effect), not from a module import. A reload or a
- * visit from an external referrer marks the opening view as an entrance.
+ * (the header's pathname effect), not from a module import. The first
+ * recorded view of the browser session — a typed URL, a bookmark, an
+ * external link or a reload — is marked as the entrance.
  * A second call for the same path is ignored.
  */
 export function recordSiteEvent(name: SiteEventName, props: EventProps = {}): void {
@@ -162,12 +166,9 @@ export function recordSiteEvent(name: SiteEventName, props: EventProps = {}): vo
   const sent: EventProps = { ...props };
   if (name === "page_view") {
     if (lastViewedPath === path) return;
-    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    let externalReferrer = false;
-    try {
-      externalReferrer = Boolean(document.referrer) && new URL(document.referrer).origin !== location.origin;
-    } catch { /* an unreadable referrer is not an entrance */ }
-    const entrance = lastViewedPath === "" && (navigation?.type === "reload" || externalReferrer);
+    // First recorded view of the session: the visitor arrived here directly
+    // (typed URL, bookmark, external link or reload), so it is the entrance.
+    const entrance = lastViewedPath === "";
     lastViewedPath = path;
     if (entrance) sent.entrance = "true";
     else delete sent.entrance;
