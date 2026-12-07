@@ -37,7 +37,7 @@
     {
       "id": "scope",
       "title": "What this version does",
-      "body": "The free tool is for one clear job: find a known moment in a local recording and keep the still.",
+      "body": "The free tool is for one clear job: find a known moment in a local recording and keep the still. If the browser cannot open the file, the [FFmpeg guide](/ffmpeg-extract-frame/) is the local fallback for the same timestamp.",
       "items": [
         {
           "title": "Runs in the browser",

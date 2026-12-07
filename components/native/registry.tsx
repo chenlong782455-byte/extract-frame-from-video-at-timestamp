@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
+import FfmpegExtractFramePage from "./FfmpegExtractFramePage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -25,6 +26,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
+  "/ffmpeg-extract-frame/": FfmpegExtractFramePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,

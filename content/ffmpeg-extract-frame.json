@@ -1,0 +1,70 @@
+{
+  "title": "FFmpeg Extract Frame at Timestamp",
+  "description": "Run two FFmpeg commands on your own computer to save one frame at a timestamp. See why fast and accurate seek can differ, or use the local extractor instead.",
+  "h1": "Save one video frame at a timestamp with FFmpeg",
+  "heroText": "Save one frame at a timestamp with the two FFmpeg seeks below, then check that still against your video.",
+  "ctas": [
+    {
+      "label": "Extract a frame",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "static-how-to",
+      "title": "A static how-to",
+      "body": "You run FFmpeg on your own computer. This page adds no tool, upload, command runner, or change to the existing extractor."
+    },
+    {
+      "id": "two-seeks",
+      "title": "The two seeks",
+      "body": "They can land on different frames because fast seek can stop at a nearby keyframe.",
+      "items": [
+        {
+          "title": "Fast seek",
+          "body": "Put -ss before -i: ffmpeg -ss 00:01:23.500 -i input.mp4 -frames:v 1 frame.png"
+        },
+        {
+          "title": "Frame-accurate seek",
+          "body": "Put -ss after -i: ffmpeg -i input.mp4 -ss 00:01:23.500 -frames:v 1 frame.png"
+        }
+      ]
+    },
+    {
+      "id": "same-moment",
+      "title": "Write the timestamp",
+      "body": "83.5, 00:01:23, and 00:01:23.500 are the same moment. That does not mean every millisecond has its own frame."
+    },
+    {
+      "id": "png-or-jpg",
+      "title": "PNG versus JPG",
+      "body": "The saved time can differ from the requested timestamp because of keyframes or variable frame rate.",
+      "items": [
+        {
+          "title": "PNG",
+          "body": "A .png name saves a lossless still of the decoded frame."
+        },
+        {
+          "title": "JPG",
+          "body": "A .jpg name saves a lossy still. Add -q:v 2 on that command."
+        }
+      ]
+    },
+    {
+      "id": "verify-the-still",
+      "title": "Verify on the local video",
+      "body": "Compare the requested timestamp with the actual frame time."
+    },
+    {
+      "id": "when-it-fails",
+      "title": "A bad file or an off time",
+      "body": "An undecodable file should fail clearly. A readable file whose frame time is off is explained so you can decide."
+    },
+    {
+      "id": "without-ffmpeg",
+      "title": "If you will not install FFmpeg",
+      "body": "For extract frame from video ffmpeg or ffmpeg extract one frame without an install, open the [local extractor](/). Type a timestamp, fine-tune frame by frame, and save an original-size PNG with the time in the filename. The video stays on your device. See [About](/about/)."
+    }
+  ]
+}

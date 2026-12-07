@@ -38,7 +38,7 @@
     {
       "id": "timestamp-and-frame",
       "title": "Read the two times",
-      "body": "The requested timestamp is your target; the actual frame time is when the displayed image starts. The tool shows them separately when available and marks the frame time unknown rather than substituting the playback position.",
+      "body": "The requested timestamp is your target; the actual frame time is when the displayed image starts. The tool shows them separately when available and marks the frame time unknown rather than substituting the playback position. To save the same moment from the command line, follow [Save one video frame at a timestamp with FFmpeg](/ffmpeg-extract-frame/).",
       "items": [
         {
           "title": "Use elapsed time",

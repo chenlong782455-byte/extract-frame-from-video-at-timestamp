@@ -184,6 +184,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/ffmpeg-extract-frame/",
+      "contentKey": "ffmpeg-extract-frame",
+      "role": "guide",
+      "title": "FFmpeg Extract Frame at Timestamp",
+      "description": "Run two FFmpeg commands on your own computer to save one frame at a timestamp. See why fast and accurate seek can differ, or use the local extractor instead.",
+      "index": true,
+      "navLabel": "FFmpeg guide",
+      "lastModified": "2026-12-07",
+      "canonical": "/ffmpeg-extract-frame/"
     }
   ],
   "nav": [
@@ -194,6 +205,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "FFmpeg guide",
+      "href": "/ffmpeg-extract-frame/"
     }
   ],
   "navGroups": [],
@@ -775,6 +790,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "FFmpeg guide",
+          "href": "/ffmpeg-extract-frame/"
         }
       ]
     },
