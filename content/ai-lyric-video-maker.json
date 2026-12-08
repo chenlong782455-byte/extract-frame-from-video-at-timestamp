@@ -1,0 +1,73 @@
+{
+  "title": "AI Lyric Video Maker Free Online — Sync Song to Frames",
+  "description": "Make lyric-style video frames free in your browser: pick frames at exact song timestamps, export PNG/JPG at original resolution. No upload, runs locally.",
+  "h1": "AI Lyric Video Maker Free Online",
+  "heroText": "Make lyric-style videos from your own footage, free in the browser. The extractor on this page is preset for lyric videos: load your song's screen recording or footage, type the timestamp where a lyric lands, and save that exact frame.",
+  "ctas": [
+    {
+      "label": "See the FFmpeg route",
+      "href": "/ffmpeg-extract-frame/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What this tool actually makes",
+      "body": "A lyric video is footage that changes in time with the song. The hard part is landing each change on the right beat. This tool does that part: it gives you the frames your song calls for, as still images, free, with nothing to install. You supply the footage — a screen recording, a visualizer capture, any video file of the visuals you want behind your lyrics."
+    },
+    {
+      "id": "sync",
+      "title": "Sync frames to your song's timestamps",
+      "body": "Every frame is picked by time, so it lands where your lyrics land. Your lyrics sheet says a line starts at 00:01:23.500 — type that exact timestamp and the tool decodes the frame at that moment, then lets you step frame by frame in case the action completes a frame later. The saved filename carries the time, so each image in your project folder already says which lyric it belongs to."
+    },
+    {
+      "id": "export",
+      "title": "Export PNG or JPG at original resolution",
+      "body": "Frames save as PNG (lossless, clean text and flat colors) or JPG (smaller, fine for photographic footage), always at the video's original resolution — no resizing, no watermark. Drop them straight into your lyric video editor as keyframe stills."
+    },
+    {
+      "id": "local",
+      "title": "Nothing leaves your device",
+      "body": "There is no upload. The file is decoded locally in your browser, so your song's footage never touches a server and there is no account or quota in the way."
+    },
+    {
+      "id": "scope",
+      "title": "What it does not do",
+      "body": "This tool gives you the synced, timestamped frames for your lyric video. It does not write lyrics, animate text, or render the finished video — you add the lyrics and assemble the clips in your own editor. Treating it as a frame supplier keeps it fast: one still, verified against the time you asked for."
+    },
+    {
+      "id": "workflow",
+      "title": "The workflow, preset for lyric videos",
+      "body": "Same three steps as the home tool, with the lyric-video job already set up. Open the tool above and it speaks lyric-video: the placeholder and sample point you at song footage, not tutorial clips.",
+      "items": [
+        {
+          "title": "Open your footage",
+          "body": "Load your song's screen recording or visualizer capture. Files the browser cannot decode fail clearly instead of giving you a wrong frame."
+        },
+        {
+          "title": "Seek to the lyric's timestamp",
+          "body": "Type the time from your lyrics sheet. The tool shows the requested time next to the actual frame time, so you can confirm the frame you keep is the frame you asked for."
+        },
+        {
+          "title": "Save the frame",
+          "body": "Export as PNG or JPG at original resolution and drop it into your editor next to the lyric it matches."
+        }
+      ]
+    },
+    {
+      "id": "export-your-frames",
+      "title": "Export your first frame",
+      "body": "Your footage is ready when you are — scroll back to the tool on this page, open your song file, type the first lyric's timestamp, and export that frame."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can it pull frames from a song video on YouTube or Spotify?",
+      "answer": "No. The tool works on a video file you open from your own device; it does not download online videos."
+    },
+    {
+      "question": "Do exported frames carry a watermark or logo?",
+      "answer": "No. The output is a plain still of your frame, with nothing added."
+    }
+  ]
+}

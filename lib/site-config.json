@@ -195,6 +195,17 @@
       "navLabel": "FFmpeg guide",
       "lastModified": "2026-12-07",
       "canonical": "/ffmpeg-extract-frame/"
+    },
+    {
+      "path": "/ai-lyric-video-maker/",
+      "contentKey": "ai-lyric-video-maker",
+      "role": "tool_variant",
+      "title": "AI Lyric Video Maker Free Online — Sync Song to Frames",
+      "description": "Make lyric-style video frames free in your browser: pick frames at exact song timestamps, export PNG/JPG at original resolution. No upload, runs locally.",
+      "index": true,
+      "navLabel": "Lyric video frames",
+      "lastModified": "2026-12-08",
+      "canonical": "/ai-lyric-video-maker/"
     }
   ],
   "nav": [
@@ -209,6 +220,10 @@
     {
       "label": "FFmpeg guide",
       "href": "/ffmpeg-extract-frame/"
+    },
+    {
+      "label": "Lyric video frames",
+      "href": "/ai-lyric-video-maker/"
     }
   ],
   "navGroups": [],
@@ -792,6 +807,10 @@
           "href": "/pricing/"
         },
         {
+          "label": "Lyric video frames",
+          "href": "/ai-lyric-video-maker/"
+        },
+        {
           "label": "FFmpeg guide",
           "href": "/ffmpeg-extract-frame/"
         }
@@ -822,9 +841,8 @@
   "footerNote": "An independent site run by its owner.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
     ]

@@ -142,6 +142,7 @@ export default function FfmpegExtractFramePage({ content, config }: NativeRouteP
                 <h2 id="guide-without-heading">{without.title}</h2>
                 {without.body ? <p><CopyText text={without.body} /></p> : null}
                 <a className="button button-primary" href="/">Extract a frame</a>
+                <p className="close-note">Making a lyric video? The same extractor has a <a href="/ai-lyric-video-maker/">lyric-video preset</a> that points its sample and wording at song footage.</p>
               </div>
             </section>
           ) : null}

@@ -33,6 +33,7 @@ export default function HomePage({ content: home, config }: NativeRouteProps) {
         <div className="container reading-column">
           <p>Ready when you are. Open a video and pick the frame.</p>
           <a className="button button-primary" href="#tool">Choose video</a>
+          <p className="close-note">Turning a song into a lyric video? The same extractor has a <a href="/ai-lyric-video-maker/">lyric-video preset</a>.</p>
         </div>
       </section>
     </main>

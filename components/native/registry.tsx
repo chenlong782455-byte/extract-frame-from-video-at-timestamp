@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import FfmpegExtractFramePage from "./FfmpegExtractFramePage";
+import AiLyricVideoMakerPage from "./AiLyricVideoMakerPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/ffmpeg-extract-frame/": FfmpegExtractFramePage,
+  "/ai-lyric-video-maker/": AiLyricVideoMakerPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,

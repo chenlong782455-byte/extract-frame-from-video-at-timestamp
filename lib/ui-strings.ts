@@ -32,6 +32,7 @@ const en: UiStrings = {
   stepPrevious: "Locating the previous frame…",
   stepNext: "Locating the next frame…",
   savePng: "Save PNG",
+  saveJpg: "Save JPG",
   savingPng: "Preparing download…",
   resultTitle: "Selected frame",
   selectedFrame: "Selected frame",

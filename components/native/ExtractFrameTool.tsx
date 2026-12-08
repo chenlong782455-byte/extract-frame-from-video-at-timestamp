@@ -37,7 +37,12 @@ export function formatTimestamp(value: number): string {
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${String(ms % 1000).padStart(3, "0")}`;
 }
 
-export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
+export type ExtractSample = { url: string; name: string; tag: string };
+
+export default function ExtractFrameTool({ strings, sample, jpg = false }: { strings: UiStrings; sample?: ExtractSample; jpg?: boolean }) {
+  const sampleUrl = sample?.url ?? SAMPLE_URL;
+  const sampleName = sample?.name ?? SAMPLE_NAME;
+  const sampleTag = sample?.tag ?? "frame-extractor-tutorial";
   const fileRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const decodedRef = useRef<Decoded | null>(null);
@@ -113,6 +118,36 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     setDirty(true);
     setStatus(strings.staleNote);
   }, [preview, actual, strings.staleNote]);
+
+  // Preset-only second format: the page copy promises PNG or JPG, so a preset that says so encodes
+  // the same decoded frame as a real JPEG at save time. The default tool keeps PNG alone.
+  const saveJpg = async () => {
+    if (!png || !canSave) return;
+    reportToolJob("download");
+    try {
+      const bitmap = await createImageBitmap(png);
+      const canvas = document.createElement("canvas");
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const context = canvas.getContext("2d");
+      if (!context) { bitmap.close(); return; }
+      context.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((value) => resolve(value), "image/jpeg", 0.92));
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = downloadName.replace(/\.png$/, ".jpg");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+      recordSiteEvent("export", { tool: "frame-extractor", format: "jpg" });
+    } catch {
+      // The PNG stays the saved artifact; a failed JPG re-encode hides nothing.
+    }
+  };
 
   const clearResult = useCallback(() => {
     setPreview((old) => { if (old) URL.revokeObjectURL(old); return ""; });
@@ -460,10 +495,10 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
     const controller = new AbortController();
     sampleAbortRef.current = controller;
     // Record the example before the first byte. Cancel and a later Extract both read this choice.
-    chosenRef.current = { kind: "example", url: SAMPLE_URL, name: SAMPLE_NAME };
+    chosenRef.current = { kind: "example", url: sampleUrl, name: sampleName };
     downloadedRef.current = null;
     setExampleActive(true);
-    setFileName(SAMPLE_NAME);
+    setFileName(sampleName);
     setError("");
     setStatus(strings.sampleLoading);
     setPhase("reading");
@@ -476,12 +511,12 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
       savedTimeRef.current = "0.540";
     }
     try {
-      const response = await fetch(SAMPLE_URL, { signal: controller.signal });
+      const response = await fetch(sampleUrl, { signal: controller.signal });
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
       // A cancel, a local file, or a newer example press owns the page. This response cannot rewrite any of them.
       if (token !== abortRef.current || controller.signal.aborted || chosenRef.current?.kind !== "example") return;
-      const file = new File([blob], SAMPLE_NAME, { type: "video/webm" });
+      const file = new File([blob], sampleName, { type: "video/webm" });
       await openFile(file, true, token);
     } catch (cause) {
       if (token !== abortRef.current || controller.signal.aborted || (cause instanceof DOMException && cause.name === "AbortError")) return;
@@ -517,7 +552,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               <h2>{strings.chooseFile}</h2>
               {fileName ? <p>{fileName}</p> : null}
               <label htmlFor="video-file" className="button button-primary">{strings.chooseFile}</label>
-              <button id="sample-video" type="button" className="text-link" data-shipsite-example="frame-extractor-tutorial" onClick={() => void loadExample(true)} disabled={busy}>{strings.sampleLoad}</button>
+              <button id="sample-video" type="button" className="text-link" data-shipsite-example={sampleTag} onClick={() => void loadExample(true)} disabled={busy}>{strings.sampleLoad}</button>
             </div>
           ) : (
             <figure className={`result-figure${dirty ? " is-stale" : ""}`} data-state={dirty ? "stale" : "ready"} data-capability="frame-preview">
@@ -564,6 +599,7 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
                 <button id="next-frame" type="button" className="button button-secondary" onClick={() => { reportToolJob("adjust"); void extract(actual ?? 0, 1); }} aria-label={strings.nextFrame}>{strings.nextFrame} →</button>
               </div>
               {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png" onClick={() => { reportToolJob("download"); recordSiteEvent("export", { tool: "frame-extractor", format: "png" }); }}>{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
+              {jpg && canSave ? <a id="save-jpg" className="button button-secondary save-action" href="#tool" onClick={(event) => { event.preventDefault(); void saveJpg(); }}>{strings.saveJpg}</a> : null}
               {dirty ? <p className="native-note" role="status">{strings.frameStale} {strings.staleNote}</p> : null}
               <p className="native-note">{strings.nativeNote}</p>
             </div>
