@@ -11,6 +11,7 @@ import siteConfig from "./site-config.json";
 export type AnalyticsTags = {
   ga4?: string;
   ga4MeasurementId?: string;
+  gtm?: string;
   plausible?: string | { src?: string; domain?: string };
   plausibleDomain?: string;
   clarity?: string;
@@ -97,56 +98,11 @@ export function currentAttempt(): string {
   return attemptId;
 }
 
-function isPreviewHost(): boolean {
-  if (typeof window === "undefined") return true;
-  const host = window.location.hostname;
-  return host.endsWith(".workers.dev") || host.includes("shipsite-preview") || host === "localhost" || host === "127.0.0.1";
-}
-
-function loadAnalyticsTags(): void {
-  if (typeof document === "undefined") return;
-  if (document.documentElement.dataset.analyticsTagsLoaded === "1") return;
-  document.documentElement.dataset.analyticsTagsLoaded = "1";
-  const tags = analyticsTags;
-  const ga4 = tags.ga4MeasurementId || tags.ga4;
-  const plausible = typeof tags.plausible === "object" ? tags.plausible.domain : tags.plausible || tags.plausibleDomain;
-  const plausibleSrc = typeof tags.plausible === "object" && tags.plausible.src
-    ? tags.plausible.src
-    : "https://plausible.io/js/script.js";
-  const clarity = tags.clarityProjectId || tags.clarity;
-  const cloudflare = tags.cloudflareBeacon || tags.cloudflare;
-  // Production tags never load on a preview host. Empty analyticsTags loads nothing.
-  if (isPreviewHost()) return;
-  if (ga4) {
-    window.dataLayer ??= [];
-    window.gtag ??= (...args: unknown[]) => { window.dataLayer?.push(args); };
-    window.gtag("js", new Date());
-    window.gtag("config", ga4, { send_page_view: false });
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`;
-    document.head.appendChild(script);
-  }
-  if (plausible) {
-    const script = document.createElement("script");
-    script.defer = true;
-    script.dataset.domain = plausible;
-    script.src = plausibleSrc;
-    document.head.appendChild(script);
-  }
-  if (clarity) {
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.clarity.ms/tag/${encodeURIComponent(clarity)}`;
-    document.head.appendChild(script);
-  }
-  if (cloudflare) {
-    const script = document.createElement("script");
-    script.defer = true;
-    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    script.dataset.cfBeacon = JSON.stringify({ token: cloudflare });
-    document.head.appendChild(script);
-  }
+export function loadAnalyticsTags(): void {
+  // Site measurement (GA4, Clarity, GTM, Cloudflare, Plausible) lives in
+  // components/Analytics.tsx: it reads lib/site-config.json analyticsTags and
+  // appends the vendor scripts there, on the production build only.
+  void analyticsTags;
 }
 
 /**
@@ -162,7 +118,6 @@ export function recordSiteEvent(name: SiteEventName, props: EventProps = {}): vo
   if (typeof window === "undefined") return;
   if (!REQUIRED.includes(name) || !PAGE_NAMES.has(name)) return;
   if ((siteConfig as { measurement?: { mode?: string } }).measurement?.mode === "none") return;
-  loadAnalyticsTags();
   const path = typeof props.path === "string" && props.path.startsWith("/")
     ? props.path
     : `${window.location.pathname}${window.location.search}`;
