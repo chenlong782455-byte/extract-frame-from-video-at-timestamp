@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CopyText, SectionBody } from "./ContentBits";
+import VolumeCheck from "./VolumeCheck";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
@@ -47,6 +48,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                       <p className="plan-coming-soon">Coming soon</p>
                     </article>
                   </div>
+                  <VolumeCheck />
                 </div>
               ) : null}
               {section.id === "plans" ? null : <h2>{section.title}</h2>}

@@ -13,6 +13,9 @@ export function SiteHeader({ config, currentPath, strings = uiStringsFor("en") }
   const [open, setOpen] = useState(false);
   useEffect(() => {
     recordSiteEvent("page_view", { path: pathname });
+    if (pathname === "/pricing" || pathname.startsWith("/pricing/")) {
+      recordSiteEvent("price_view", { path: pathname });
+    }
   }, [pathname]);
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (

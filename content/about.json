@@ -1,43 +1,74 @@
 {
   "title": "About Extract Frame From Video At Timestamp",
-  "description": "See how the tool finds a frame in your recording, why its time can differ from the one you entered, and who runs the site.",
+  "description": "Learn what Extract Frame From Video At Timestamp does, how local frame extraction works, and how to contact the operator.",
   "h1": "About the frame extractor",
-  "heroText": "Made for people who need a still from a screen recording for a tutorial or handoff, without opening a video editor.",
-  "ctas": [],
+  "heroText": "Extract Frame From Video At Timestamp is a free browser tool for people who already know the moment they need. Open your own screen recording, check the frame, and save the original-size PNG without uploading the video.",
+  "ctas": [
+    {
+      "label": "Extract a frame",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "method",
-      "title": "Where the image comes from",
-      "body": "Your browser reads the video file on your device and saves the selected picture at its original size. The file must use a video codec, or way of encoding the picture, that your browser can decode.",
-      "items": [
+      "title": "How a timestamp becomes a still",
+      "body": "Your browser reads the video locally and seeks to the timestamp you enter. The preview and the saved PNG come from the same decoded picture, at the video’s own pixel size. The tool does not invent a picture for the exact millisecond you typed: video is a sequence of stills, and the still on screen may have started a little earlier.\n\nThe requested time is the timestamp you entered. The frame time is when the displayed picture starts in the file. They are kept as two readings, so you can see which one you are looking at before you save. If one picture starts at 12.400 seconds and the next at 12.433, a request for 12.420 still shows the earlier picture, and the frame time reads 12.400. See the [decoded sample documentation](https://mediabunny.dev/api/VideoSampleSink) for how a time selects a sample.\n\nWhen the browser cannot report when that picture starts, the tool marks the frame time unknown. It does not fill that reading with the time you typed. A file saved in that state is named from the requested time and marked as a request, not as a measured frame. Previous frame and Next frame move to the adjacent decoded images when the shot is just off. Save PNG writes one image at the video’s own pixel size. The file name uses the source file’s base name and the measured frame time when that time is known. The first version saves PNG only, not JPG.",
+      "steps": [
         {
-          "title": "Two different times",
-          "body": "The requested timestamp is where you want to look. The time shown for the selected frame, when available, tells you where that picture actually appears in the recording."
+          "title": "Open the same recording the note refers to",
+          "body": "Choose the local file your time note was written against. A trimmed export or a clip that starts later moves every later moment, so a note of 01:23 no longer points at the same shot."
         },
         {
-          "title": "Nearby pictures",
-          "body": "When a menu opens or a cursor moves, [inspect the recording frame by frame](/) to choose the picture just before or after the change."
+          "title": "Enter the timestamp",
+          "body": "Type elapsed time as mm:ss.mmm, such as 01:23.450, or as seconds, such as 83.450. That number is time from the start of this file, not a clock time."
+        },
+        {
+          "title": "Seek, then step if the shot is off",
+          "body": "The tool seeks to that time and shows the decoded picture. Step to the previous or next frame when you need the confirmation, the cursor, or the menu state just beside the typed time."
+        },
+        {
+          "title": "Save the picture you are looking at",
+          "body": "Save PNG writes the original-size still. The name uses the source base name and the measured frame time when that time is known, and the request time only when the frame time is unknown."
         }
       ]
     },
     {
       "id": "scope",
-      "title": "One still at a time",
-      "body": "The tool does not edit the source recording or generate new pictures between the frames it contains."
+      "title": "What this version does",
+      "body": "The free tool is for one clear job: find a known moment in a local recording and keep the still. If the browser cannot open the file, the [FFmpeg guide](/ffmpeg-extract-frame/) is the local fallback for the same timestamp.",
+      "items": [
+        {
+          "title": "Runs in the browser",
+          "body": "Supported recordings are read on your device. The site does not receive the video file for a free extraction."
+        },
+        {
+          "title": "Shows the frame before saving",
+          "body": "You can compare the requested time with the displayed frame time, then step to an adjacent frame if the picture is not the one you meant."
+        },
+        {
+          "title": "Saves one PNG",
+          "body": "The first version saves the original pixel dimensions as PNG. It does not offer JPG, batch extraction, or editing tools."
+        }
+      ]
     },
     {
       "id": "operator",
-      "title": "Who runs this site",
-      "body": "This is an independent site run by its owner. Use the [contact form for the frame extractor](/contact/) to get in touch."
+      "title": "Who runs this",
+      "body": "Extract Frame From Video At Timestamp is an independent site for tutorial writers and reviewers who work from their own recordings. It is not affiliated with a browser vendor or video-editor company.\n\nQuestions about a preview, a download, or site content can be sent through the [contact form](/contact/). The form stores the message so it can be answered; it does not ask for your video.",
+      "items": [
+        {
+          "title": "Libraries named on this site",
+          "body": "Reading a file in the page uses MediaBunny. The [media reading guide](https://mediabunny.dev/guide/reading-media-files) describes what a browser can and cannot decode. The PNG itself is the image your browser writes from the decoded picture."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "About the frame extractor",
-    "author": {
-      "@type": "Organization",
-      "name": "Extract Frame From Video At Timestamp"
-    }
+    "description": "Learn what Extract Frame From Video At Timestamp does, how local frame extraction works, and how to contact the operator."
   }
 }
