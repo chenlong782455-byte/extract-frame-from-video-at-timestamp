@@ -93,13 +93,16 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
-// - Release rule: a request to any *.workers.dev host (production's own
-//   workers.dev address included) answers with a 301 to the owner's domain,
-//   same path and query, so the workers.dev address never competes with the
-//   domain in search results or a visitor's history. The domain is written
-//   here rather than read from NEXT_PUBLIC_SITE_URL so the redirect exists
-//   in code even before that var is set.
-export function workersDevRedirectFor(requestUrl) {
+// - Release rule, production only: a request to any *.workers.dev host
+//   (production's own workers.dev address included) answers with a 301 to
+//   the owner's domain, same path and query, so the workers.dev address
+//   never competes with the domain in search results or a visitor's
+//   history. Preview deployments live on *.workers.dev too, so this rule
+//   must never fire there: a preview answers only its own address. The
+//   domain is written here rather than read from NEXT_PUBLIC_SITE_URL so
+//   the redirect exists in code even before that var is set.
+export function workersDevRedirectFor(requestUrl, environment) {
+  if (environment === "preview") return null;
   let url;
   try { url = new URL(requestUrl); } catch { return null; }
   const host = url.hostname.toLowerCase();
@@ -297,9 +300,10 @@ async function handleApi(request, env) {
 
 export default {
   async fetch(request, env) {
-    // *.workers.dev moves to the owner's domain before anything else, so no
-    // workers.dev URL ever serves a page, over http or https.
-    const domainUrl = workersDevRedirectFor(request.url);
+    // In production *.workers.dev moves to the owner's domain before
+    // anything else, so no production workers.dev URL ever serves a page,
+    // over http or https; the preview stays on its own address.
+    const domainUrl = workersDevRedirectFor(request.url, env.SHIPSITE_ENVIRONMENT);
     if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
