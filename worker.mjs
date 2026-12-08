@@ -93,6 +93,22 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - Release rule: a request to any *.workers.dev host (production's own
+//   workers.dev address included) answers with a 301 to the owner's domain,
+//   same path and query, so the workers.dev address never competes with the
+//   domain in search results or a visitor's history. The domain is written
+//   here rather than read from NEXT_PUBLIC_SITE_URL so the redirect exists
+//   in code even before that var is set.
+export function workersDevRedirectFor(requestUrl) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  url.protocol = "https:";
+  url.hostname = "framefromvideo.com";
+  return url.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -145,6 +161,7 @@ const EVENT_NAMES = new Set([
   "tool_job",
   "paywall_shown",
   "upgrade_clicked",
+  "cta_click",
 ]);
 // purchase, refund and the checkout aliases are written by the Worker from a
 // verified webhook, never accepted from the page.
@@ -280,6 +297,10 @@ async function handleApi(request, env) {
 
 export default {
   async fetch(request, env) {
+    // *.workers.dev moves to the owner's domain before anything else, so no
+    // workers.dev URL ever serves a page, over http or https.
+    const domainUrl = workersDevRedirectFor(request.url);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const api = await handleApi(request, env);

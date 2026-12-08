@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CanvasSink, Input } from "mediabunny";
 import type { UiStrings } from "@/lib/ui-strings";
 import { beginAttempt, recordSiteEvent, type SiteEventName } from "@/lib/site-events";
+import siteConfig from "@/lib/site-config.json";
 
 type Phase = "idle" | "reading" | "seeking" | "encoding" | "ready" | "error";
 type Decoded = { input: Input; sink: CanvasSink; duration: number; trackDuration: number };
@@ -107,6 +108,17 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
   };
   const hasResult = Boolean(preview && png && actual !== null && !busy);
   const canSave = hasResult && !dirty;
+  // Result-moment offer, wired for the Workflow entry offer. It renders only
+  // while sales are live (publicSalesAllowed), so this free-first launch
+  // shows no checkout control; the wiring turns on with the resume.
+  const salesOpen = siteConfig.publicSalesAllowed === true;
+  const showResultPaywall = salesOpen && hasResult;
+  const paywallShownRef = useRef(false);
+  useEffect(() => {
+    if (!showResultPaywall || paywallShownRef.current) return;
+    paywallShownRef.current = true;
+    recordSiteEvent("paywall_shown", { moment: "result", offer_id: "workflow" });
+  }, [showResultPaywall]);
 
   const markStale = useCallback(() => {
     if (!preview || actual === null) return;
@@ -566,6 +578,30 @@ export default function ExtractFrameTool({ strings }: { strings: UiStrings }) {
               {canSave ? <a id="save-png" className="button button-primary save-action" href={preview} download={downloadName} data-capability="save-png" onClick={() => { reportToolJob("download"); recordSiteEvent("export", { tool: "frame-extractor", format: "png" }); }}>{strings.savePng}</a> : <button id="save-png" type="button" className="button button-primary save-action" aria-disabled="true" disabled tabIndex={-1}>{strings.savePng}</button>}
               {dirty ? <p className="native-note" role="status">{strings.frameStale} {strings.staleNote}</p> : null}
               <p className="native-note">{strings.nativeNote}</p>
+            </div>
+          ) : null}
+          {/* Result-moment paid card: one choice, shown only with a ready result
+              and only while sales are live. It never appears next to a wait or
+              long-read state (the tool is busy-free here), so exactly one paid
+              surface is visible in any tool state. */}
+          {showResultPaywall ? (
+            <div className="result-paywall" data-shipsite-paywall data-shipsite-moment="result">
+              <p className="result-paywall-title">{strings.paywallResultTitle}</p>
+              <ul className="result-paywall-list">
+                <li>{strings.paywallBulletProjects}</li>
+                <li>{strings.paywallBulletCsv}</li>
+                <li>{strings.paywallBulletCaps}</li>
+              </ul>
+              <a
+                id="paywall-cta-result"
+                className="button button-primary result-paywall-cta"
+                href="/api/pay/checkout?plan=workflow"
+                data-shipsite-cta
+                data-shipsite-moment="result"
+                data-shipsite-offer="workflow"
+                onClick={() => recordSiteEvent("cta_click", { moment: "result", offer_id: "workflow" })}
+              >{strings.paywallCta}</a>
+              <p className="result-paywall-terms">{strings.paywallTerms}</p>
             </div>
           ) : null}
           {error ? <div className="tool-error" role="alert">{error}</div> : null}

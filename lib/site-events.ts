@@ -34,7 +34,8 @@ export type SiteEventName =
   | "price_view"
   | "tool_job"
   | "paywall_shown"
-  | "upgrade_clicked";
+  | "upgrade_clicked"
+  | "cta_click";
 
 type EventProps = Record<string, string | number | boolean | null>;
 
@@ -62,6 +63,7 @@ const REQUIRED: readonly SiteEventName[] = [
   "tool_job",
   "paywall_shown",
   "upgrade_clicked",
+  "cta_click",
 ];
 
 /** Names the page may report. purchase, refund and checkout aliases stay on the Worker. */
@@ -77,6 +79,7 @@ const PAGE_NAMES = new Set<SiteEventName>([
   "tool_job",
   "paywall_shown",
   "upgrade_clicked",
+  "cta_click",
 ]);
 
 let attemptId = "";
