@@ -821,6 +821,7 @@
   ],
   "footerNote": "An independent site run by its owner.",
   "attribution": false,
+  "contactEmail": "hello@framefromvideo.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -828,5 +829,14 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-Z489LYEQ6L",
+    "clarity": "zpmjxbqqcg",
+    "gtm": "GTM-53DCMJWL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "framefromvideo.com"
+    }
   }
 }
