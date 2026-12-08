@@ -828,5 +828,14 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-Z489LYEQ6L",
+    "clarity": "zpmjxbqqcg",
+    "gtm": "GTM-53DCMJWL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "framefromvideo.com"
+    }
   }
 }
