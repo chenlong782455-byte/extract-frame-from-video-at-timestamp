@@ -98,13 +98,6 @@ export function currentAttempt(): string {
   return attemptId;
 }
 
-export function loadAnalyticsTags(): void {
-  // Site measurement (GA4, Clarity, GTM, Cloudflare, Plausible) lives in
-  // components/Analytics.tsx: it reads lib/site-config.json analyticsTags and
-  // appends the vendor scripts there, on the production build only.
-  void analyticsTags;
-}
-
 /**
  * Record one key action at the moment it happens. Never file names, frame
  * data, emails or payment ids. mode "none" records nothing.
