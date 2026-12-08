@@ -2,7 +2,7 @@
   "title": "Extract Frame From Video At Timestamp",
   "description": "Open a local video, check the selected frame time, and save an original-size PNG without uploading your recording.",
   "brandName": "Extract Frame From Video At Timestamp",
-  "domain": "extract-frame-from-video-at-timestamp.shipsite-preview.dev",
+  "domain": "framefromvideo.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -822,11 +822,16 @@
   "footerNote": "An independent site run by its owner.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "framefromvideo.com"
+    }
   }
 }
