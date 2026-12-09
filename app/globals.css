@@ -39,6 +39,10 @@ img, svg, video { max-width: 100%; }
 code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
 .wrap { max-width: var(--container); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+/* Pages hold their whole tree (chrome included) in one outer .wrap; a nested
+   .wrap (header/footer) must add nothing, or the chrome sits a padding-width
+   right of the sections' shared edge. */
+.wrap .wrap { max-width: none; margin: 0; padding: 0; }
 
 /* ---------- header ---------- */
 .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
