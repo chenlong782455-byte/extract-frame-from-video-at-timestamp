@@ -65,6 +65,9 @@ code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-varian
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: var(--rs); font-weight: 700; text-decoration: none; }
 .skip:focus { left: 8px; }
 
+/* visually hidden but measured in place (clip, not off-screen) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
 /* ---------- buttons ---------- */
 button, .btn {
   font: 600 16px "Hanken Grotesk", sans-serif;

@@ -65,7 +65,7 @@ export default function LyricVideoMakerPage({
         </div>
 
         <section id="lyric-tool" aria-labelledby="lyric-tool-h" style={{ padding: "8px 0 clamp(32px, 5vw, 56px)" }}>
-          <h2 id="lyric-tool-h" className="skip" style={{ position: "absolute", left: -9999 }}>Lyric video maker</h2>
+          <h2 id="lyric-tool-h" className="sr-only">Lyric video maker</h2>
           <LyricVideoTool t={t} />
         </section>
 

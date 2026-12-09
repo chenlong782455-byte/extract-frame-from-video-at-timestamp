@@ -146,6 +146,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
   const songUrlRef = useRef("");
   const fileRef = useRef<HTMLInputElement | null>(null);
   const bufferRef = useRef<AudioBuffer | null>(null);
+  const decodeRef = useRef<Promise<AudioBuffer> | null>(null);
   const blobUrlRef = useRef("");
 
   const lyricCount = useMemo(() => splitLines(lyrics).length, [lyrics]);
@@ -200,12 +201,16 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
       reset();
       setState("reading");
       setProgressLine(formatMessage(t.lyricReading, { name: file.name }));
-      decodeSong(file)
+      const decodePromise = decodeSong(file);
+      decodeRef.current = decodePromise;
+      decodePromise
         .then((buf) => {
           bufferRef.current = buf;
+          decodeRef.current = null;
           setState((s) => (s === "reading" ? "idle" : s));
         })
         .catch(() => {
+          decodeRef.current = null;
           setErrLine(t.lyricDecodeError);
           setState("error");
         });
@@ -379,16 +384,27 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         data-render-button
         data-jtbd-action
         aria-busy={state === "encoding" || undefined}
-        onClick={() => {
+        onClick={async () => {
           if (!lyricCount) {
             setErrLine(t.lyricMissing);
             setState("error");
             return;
           }
           if (!bufferRef.current) {
-            setErrLine(t.lyricNoSong);
-            setState("error");
-            return;
+            // The song is set but still decoding: wait for it instead of erroring.
+            if (decodeRef.current) {
+              try {
+                bufferRef.current = await decodeRef.current;
+              } catch {
+                setErrLine(t.lyricDecodeError);
+                setState("error");
+                return;
+              }
+            } else {
+              setErrLine(t.lyricNoSong);
+              setState("error");
+              return;
+            }
           }
           void render();
         }}

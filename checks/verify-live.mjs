@@ -5,7 +5,8 @@
 import { chromium, webkit } from "playwright";
 import { readFile } from "node:fs/promises";
 
-const URL = process.env.SHIPSITE_URL || "http://localhost:4173/";
+const RAW_URL = process.env.SHIPSITE_URL || "http://localhost:4173/";
+const URL = RAW_URL.endsWith("/") ? RAW_URL : RAW_URL + "/";
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
 let FIX = null;
 try {
