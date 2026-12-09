@@ -1183,12 +1183,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1478,5 +1472,21 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner. Your videos are processed in your browser and never uploaded; the frame extractor and lyric video maker are free."
+  "footerNote": "An independent site run by its owner. Your videos are processed in your browser and never uploaded; the frame extractor and lyric video maker are free.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-Z489LYEQ6L",
+    "clarity": "zpmjxbqqcg",
+    "cloudflare": "539277a339ee4367af04f83897b0f1f8",
+    "gtm": "GTM-53DCMJWL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "framefromvideo.com"
+    }
+  }
 }

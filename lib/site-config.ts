@@ -191,6 +191,15 @@ export type SiteConfig = {
      *  sites keep every runtime action (login, checkout) on the platform. */
     backendMode?: "STATIC_ONLY" | "WORKER_REQUIRED";
   };
+  /** The owner's measurement ids, kept current by Shipsite. Each vendor tag
+   *  loads only when its key is present, on the production build only. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   fontLinks?: string[];
   ogImage?: string | null;
   brandLogo?: string | null;
