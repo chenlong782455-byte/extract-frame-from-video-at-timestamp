@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
+import { beginAttempt, recordSiteEvent } from "@/lib/site-events";
 
 // The credited sample: a real, freely licensed recording, chosen so the
 // result shows what the tool is for. data-shipsite-example on the control,
@@ -71,6 +72,8 @@ export default function FrameTool({ t }: { t: UiStrings }) {
   const tsRef = useRef(tsValue);
   tsRef.current = tsValue;
   const toolRef = useRef<HTMLDivElement | null>(null);
+  const attemptRef = useRef<string | null>(null);
+  const completedRef = useRef(false);
 
   const setStateAll = useCallback((s: State) => {
     setState(s);
@@ -90,6 +93,10 @@ export default function FrameTool({ t }: { t: UiStrings }) {
     const actualSec = Math.min(Math.round(v.currentTime / grid) * grid, Math.max(v.duration - grid, 0));
     setActual(formatTime(actualSec));
     setFrameSize(`${v.videoWidth} × ${v.videoHeight}`);
+    if (!completedRef.current) {
+      completedRef.current = true;
+      recordSiteEvent("task_complete", { attempt_id: attemptRef.current, tool: "extract-frame" });
+    }
     if ("requestVideoFrameCallback" in v) {
       (v as unknown as {
         requestVideoFrameCallback: (cb: (now: number, meta: { mediaTime: number }) => void) => number;
@@ -160,12 +167,17 @@ export default function FrameTool({ t }: { t: UiStrings }) {
     const onMeta = () => {
       setStateAll("ready");
       setFrameSize(`${v.videoWidth} × ${v.videoHeight}`);
+      const attempt = beginAttempt();
+      attemptRef.current = attempt;
+      completedRef.current = false;
+      recordSiteEvent("task_start", { attempt_id: attempt, tool: "extract-frame" });
       seekTo(tsRef.current);
     };
     const onErr = () => {
       if (!v.src) return;
       setErrLine("");
       setStateAll("error");
+      recordSiteEvent("task_failure", { attempt_id: attemptRef.current, tool: "extract-frame" });
     };
     v.addEventListener("loadedmetadata", onMeta);
     v.addEventListener("error", onErr);
@@ -219,6 +231,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
         a.download = frameFileName(v.currentTime);
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        recordSiteEvent("export", { attempt_id: attemptRef.current, tool: "extract-frame" });
       }, "image/png");
     } catch {
       setSaving(false);

@@ -16,6 +16,7 @@ import {
 } from "mediabunny";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
+import { beginAttempt, recordSiteEvent } from "@/lib/site-events";
 
 type State = "idle" | "reading" | "encoding" | "ready" | "error";
 
@@ -148,6 +149,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
   const bufferRef = useRef<AudioBuffer | null>(null);
   const decodeRef = useRef<Promise<AudioBuffer> | null>(null);
   const blobUrlRef = useRef("");
+  const attemptRef = useRef<string | null>(null);
 
   const lyricCount = useMemo(() => splitLines(lyrics).length, [lyrics]);
   const hasSong = songName.length > 0;
@@ -207,12 +209,15 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         .then((buf) => {
           bufferRef.current = buf;
           decodeRef.current = null;
+          attemptRef.current = beginAttempt();
+          recordSiteEvent("task_start", { attempt_id: attemptRef.current, tool: "lyric-video-maker" });
           setState((s) => (s === "reading" ? "idle" : s));
         })
         .catch(() => {
           decodeRef.current = null;
           setErrLine(t.lyricDecodeError);
           setState("error");
+          recordSiteEvent("task_failure", { attempt_id: attemptRef.current, tool: "lyric-video-maker" });
         });
     },
     [reset, t.lyricDecodeError, t.lyricReading],
@@ -289,9 +294,11 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
       setProgress(100);
       setProgressLine("");
       setState("ready");
+      recordSiteEvent("task_complete", { attempt_id: attemptRef.current, tool: "lyric-video-maker" });
     } catch {
       setErrLine(t.lyricEncodeError);
       setState("error");
+      recordSiteEvent("task_error", { attempt_id: attemptRef.current, tool: "lyric-video-maker" });
     }
   }, [lyrics, t]);
 
@@ -304,6 +311,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
     a.download = `${base}-lyric-video.mp4`;
     a.click();
     setTimeout(() => setDownloading(false), 600);
+    recordSiteEvent("export", { attempt_id: attemptRef.current, tool: "lyric-video-maker" });
   };
 
   useEffect(() => revoke, []);
