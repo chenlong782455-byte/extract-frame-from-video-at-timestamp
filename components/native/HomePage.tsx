@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import FrameTool from "./FrameTool";
+import LyricVideoTool from "./LyricVideoTool";
 
 type Inline = string;
 
@@ -82,6 +83,12 @@ export default function HomePage({ route, content, config }: import("@/component
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} body={s.body} items={s.items} />
         ))}
+
+        <section id="lyric-maker" aria-labelledby="lyric-maker-h">
+          <h2 id="lyric-maker-h">{t.lyricSectionTitle}</h2>
+          <p className="section-body">{t.lyricSectionLede}</p>
+          <LyricVideoTool t={t} />
+        </section>
       </main>
       <SiteFooter config={siteConfig} />
     </div>

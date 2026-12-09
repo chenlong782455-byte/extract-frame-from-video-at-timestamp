@@ -372,9 +372,10 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         </p>
       </div>
 
-      <button
-        type="button"
-        className={"btn btn-primary" + (canStart ? "" : " not-ready")}
+      <div className="capability-actions">
+        <button
+          type="button"
+          className={"btn btn-primary primary" + (canStart ? "" : " not-ready")}
         data-render-button
         data-jtbd-action
         aria-disabled={!canStart || undefined}
@@ -394,7 +395,8 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         }}
       >
         {state === "encoding" ? t.lyricRendering : canStart ? t.lyricMake : t.lyricMakeNotReady}
-      </button>
+        </button>
+      </div>
 
       {state === "encoding" ? (
         <div className="state s-encoding" role="status">

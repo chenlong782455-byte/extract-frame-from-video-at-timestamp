@@ -328,7 +328,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
             <span>{frameSize}</span>
           </div>
         </div>
-        <div className="actions">
+        <div className="actions capability-actions">
           <button type="button" onClick={() => stepFrame(-1)} aria-label={t.prevFrameLabel}>
             {t.previousFrame}
           </button>
@@ -337,7 +337,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary primary"
             data-download
             data-jtbd-action
             aria-label={t.savePngLabel}

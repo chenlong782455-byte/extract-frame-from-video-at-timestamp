@@ -69,6 +69,9 @@ const primary = {
   lyricDownloadMp4: "Download MP4",
   lyricSaving: "Preparing download…",
   lyricChangeSong: "Start over with another song",
+  lyricSectionTitle: "Also here: make a lyric video",
+  lyricSectionLede:
+    "The same audio job, one more step: drop a song and your lyrics, time each line if you like, and render a watermark-free MP4 with every line on its own screen.",
   lyricTimingTitle: "Time each line",
   lyricTimingHint:
     "Play the song and tap at the moment each line begins, or type the time in beside the line. A line left blank keeps its even share of the song.",
