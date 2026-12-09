@@ -31,6 +31,7 @@ const primary = {
   rulerCaption: "One tick = 1 second · playhead at the requested time",
   previousFrame: "◀ Previous frame",
   nextFrame: "Next frame ▶",
+  seekFrame: "Show this frame",
   savePng: "Save PNG",
   savePngWorking: "Saving…",
   errorTitle: "This file could not be decoded.",

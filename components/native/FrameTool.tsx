@@ -194,6 +194,12 @@ export default function FrameTool({ t }: { t: UiStrings }) {
   const savePng = () => {
     const v = videoRef.current;
     if (!v || !v.videoWidth) return;
+    if (parseTimestamp(tsValue) === null) {
+      setTsInvalid(true);
+      setErrLine(t.timestampInvalid);
+      setStateAll("error");
+      return;
+    }
     setSaving(true);
     try {
       const c = document.createElement("canvas");
@@ -314,6 +320,12 @@ export default function FrameTool({ t }: { t: UiStrings }) {
             {errLine}
           </p>
         ) : null}
+        {state === "error" && !errLine ? (
+          <p className="err-line" role="alert">
+            {t.errorTitle} {t.errorHint}{" "}
+            <a href="/ffmpeg-extract-frame/">{t.errorGuideLinkText}</a>
+          </p>
+        ) : null}
         <div className="times">
           <div className="readout">
             <b>{t.requestedTime}</b>
@@ -329,6 +341,15 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           </div>
         </div>
         <div className="actions capability-actions">
+          <button
+            type="button"
+            className="btn btn-primary primary"
+            data-jtbd-action
+            data-tool-primary
+            onClick={() => seekTo(tsValue)}
+          >
+            {t.seekFrame}
+          </button>
           <button type="button" onClick={() => stepFrame(-1)} aria-label={t.prevFrameLabel}>
             {t.previousFrame}
           </button>
@@ -337,10 +358,8 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           </button>
           <button
             type="button"
-            className="btn btn-primary primary"
+            className="btn btn-primary"
             data-download
-            data-jtbd-action
-            aria-label={t.savePngLabel}
             aria-busy={saving || undefined}
             onClick={savePng}
           >
@@ -358,18 +377,6 @@ export default function FrameTool({ t }: { t: UiStrings }) {
             </a>
           </span>
         </div>
-      </div>
-
-      <div className="state s-error" role="alert">
-        <h2 className="stage-title">{errLine ? errLine : t.errorTitle}</h2>
-        {errLine ? null : (
-          <p style={{ color: "var(--quiet)", marginBottom: 14 }}>
-            {t.errorHint} <a href="/ffmpeg-extract-frame/">{t.errorGuideLinkText}</a>
-          </p>
-        )}
-        <button type="button" onClick={() => setStateAll("idle")}>
-          {t.chooseAnother}
-        </button>
       </div>
 
       <p className="example-credit" data-shipsite-example-credit>

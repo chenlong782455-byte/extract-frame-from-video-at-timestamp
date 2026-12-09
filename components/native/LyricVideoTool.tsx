@@ -378,7 +378,6 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
           className={"btn btn-primary primary" + (canStart ? "" : " not-ready")}
         data-render-button
         data-jtbd-action
-        aria-disabled={!canStart || undefined}
         aria-busy={state === "encoding" || undefined}
         onClick={() => {
           if (!lyricCount) {
@@ -415,6 +414,9 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
       ) : null}
 
       <div className="state s-result" data-tool-output>
+        {state === "error" && errLine ? (
+          <p className="err-line" role="alert">{errLine}</p>
+        ) : null}
         {state === "ready" && videoUrl ? (
           <div className="lyric-result">
             <h2 className="stage-title">{t.lyricResultTitle}</h2>
