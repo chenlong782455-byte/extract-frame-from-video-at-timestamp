@@ -1,0 +1,384 @@
+"use client";
+
+// The frame extractor: the site's one tool on the home page.
+// Seeks a local video to the requested timestamp, steps frame by frame and
+// saves the exact frame as a native-size PNG. Nothing uploads.
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import { formatMessage } from "@/lib/ui-strings";
+
+// The credited sample: a real, freely licensed recording, chosen so the
+// result shows what the tool is for. data-shipsite-example on the control,
+// data-shipsite-example-credit beside it, persistent once it has run.
+const SAMPLE = {
+  url: "/samples/frame-extractor-tutorial.webm",
+  title: "MediaWiki Translate Extenstion Tutorial 1",
+  creator: "Seth Deegan",
+  license: "CC0",
+  source: "https://commons.wikimedia.org/wiki/File:MediaWiki_Translate_Extenstion_Tutorial_1.webm",
+};
+
+type State = "idle" | "reading" | "ready" | "error";
+
+function parseTimestamp(raw: string): number | null {
+  const s = raw.trim().replace(",", ".");
+  let m = s.match(/^(\d+):(\d{1,2}):(\d{1,2})(?:\.(\d{1,3}))?$/);
+  if (m) {
+    return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + (m[4] ? Number("0." + m[4].padEnd(3, "0")) : 0);
+  }
+  m = s.match(/^(\d+):(\d{1,2})(?:\.(\d{1,3}))?$/);
+  if (m) {
+    return Number(m[1]) * 60 + Number(m[2]) + (m[3] ? Number("0." + m[3].padEnd(3, "0")) : 0);
+  }
+  m = s.match(/^(\d+)(?:\.(\d{1,3}))?$/);
+  if (m) {
+    return Number(m[1]) + (m[2] ? Number("0." + m[2]) : 0);
+  }
+  return null;
+}
+
+function formatTime(t: number): string {
+  if (!isFinite(t) || t < 0) t = 0;
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const s = Math.floor(t % 60);
+  const ms = Math.round((t - Math.floor(t)) * 1000);
+  const pad = (n: number, w = 2) => String(n).padStart(w, "0");
+  return `${h > 0 ? pad(h) + ":" : ""}${pad(m)}:${pad(s)}.${pad(ms, 3)}`;
+}
+
+function frameFileName(t: number): string {
+  const m = Math.floor(t / 60);
+  const s = Math.floor(t % 60);
+  const ms = Math.round((t - Math.floor(t)) * 1000);
+  const pad = (n: number, w: number) => String(n).padStart(w, "0");
+  return `frame_${pad(m, 2)}m${pad(s, 2)}s${pad(ms, 3)}ms.png`;
+}
+
+export default function FrameTool({ t }: { t: UiStrings }) {
+  const [state, setState] = useState<State>("idle");
+  const [dragOver, setDragOver] = useState(false);
+  const [requested, setRequested] = useState("--");
+  const [actual, setActual] = useState("--");
+  const [frameSize, setFrameSize] = useState(t.frameSizeUnknown);
+  const [tsValue, setTsValue] = useState("0:01.000");
+  const [tsInvalid, setTsInvalid] = useState(false);
+  const [errLine, setErrLine] = useState("");
+  const [saving, setSaving] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const fpsRef = useRef(30);
+  const tsRef = useRef(tsValue);
+  tsRef.current = tsValue;
+  const toolRef = useRef<HTMLDivElement | null>(null);
+
+  const setStateAll = useCallback((s: State) => {
+    setState(s);
+    document.documentElement.dataset.state = s;
+    if (toolRef.current) toolRef.current.dataset.state = s;
+  }, []);
+
+  // Draw the current frame to a canvas and update the readouts.
+  const presentFrame = useCallback((requestedSec: number) => {
+    const v = videoRef.current;
+    if (!v || !v.videoWidth) return;
+    setRequested(formatTime(requestedSec));
+    // The frame the decoder actually returned: its own timestamp when the
+    // browser exposes one (requestVideoFrameCallback), the seeked time
+    // snapped to the frame grid otherwise.
+    const grid = 1 / fpsRef.current;
+    const actualSec = Math.min(Math.round(v.currentTime / grid) * grid, Math.max(v.duration - grid, 0));
+    setActual(formatTime(actualSec));
+    setFrameSize(`${v.videoWidth} × ${v.videoHeight}`);
+    if ("requestVideoFrameCallback" in v) {
+      (v as unknown as {
+        requestVideoFrameCallback: (cb: (now: number, meta: { mediaTime: number }) => void) => number;
+      }).requestVideoFrameCallback((_now, meta) => {
+        if (isFinite(meta.mediaTime)) setActual(formatTime(meta.mediaTime));
+      });
+    }
+  }, []);
+
+  const seekTo = useCallback(
+    (raw: string) => {
+      const v = videoRef.current;
+      if (!v) return;
+      const sec = parseTimestamp(raw);
+      if (sec === null) {
+        setTsInvalid(true);
+        setErrLine(t.timestampInvalid);
+        setStateAll("error");
+        return;
+      }
+      if (v.duration && sec > v.duration) {
+        setTsInvalid(true);
+        setErrLine(formatMessage(t.timestampOutside, { duration: formatTime(v.duration) }));
+        return;
+      }
+      setTsInvalid(false);
+      setErrLine("");
+      const clamped = Math.min(sec, Math.max((v.duration || sec) - 1 / fpsRef.current, 0));
+      v.currentTime = clamped;
+      const onSeeked = () => {
+        v.removeEventListener("seeked", onSeeked);
+        presentFrame(sec);
+      };
+      v.addEventListener("seeked", onSeeked);
+    },
+    [presentFrame, setStateAll, t.timestampInvalid, t.timestampOutside],
+  );
+
+  const loadFile = useCallback(
+    (file: File) => {
+      const v = videoRef.current;
+      if (!v) return;
+      setErrLine("");
+      setTsInvalid(false);
+      setStateAll("reading");
+      v.removeAttribute("crossorigin");
+      v.src = URL.createObjectURL(file);
+      v.load();
+    },
+    [setStateAll],
+  );
+
+  const loadSample = useCallback(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    setErrLine("");
+    setTsInvalid(false);
+    setStateAll("reading");
+    v.setAttribute("crossorigin", "anonymous");
+    v.src = SAMPLE.url;
+    v.load();
+  }, [setStateAll]);
+
+  // Wire the video element's lifecycle once.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const onMeta = () => {
+      setStateAll("ready");
+      setFrameSize(`${v.videoWidth} × ${v.videoHeight}`);
+      seekTo(tsRef.current);
+    };
+    const onErr = () => {
+      if (!v.src) return;
+      setErrLine("");
+      setStateAll("error");
+    };
+    v.addEventListener("loadedmetadata", onMeta);
+    v.addEventListener("error", onErr);
+    return () => {
+      v.removeEventListener("loadedmetadata", onMeta);
+      v.removeEventListener("error", onErr);
+    };
+  }, [seekTo, setStateAll]);
+
+  const stepFrame = (dir: number) => {
+    const v = videoRef.current;
+    if (!v || state !== "ready") return;
+    const next = Math.min(
+      Math.max(v.currentTime + dir / fpsRef.current, 0),
+      Math.max(v.duration - 1 / fpsRef.current, 0),
+    );
+    v.currentTime = next;
+    const onSeeked = () => {
+      v.removeEventListener("seeked", onSeeked);
+      setTsValue(formatTime(next));
+      presentFrame(next);
+    };
+    v.addEventListener("seeked", onSeeked);
+  };
+
+  const savePng = () => {
+    const v = videoRef.current;
+    if (!v || !v.videoWidth) return;
+    setSaving(true);
+    try {
+      const c = document.createElement("canvas");
+      c.width = v.videoWidth;
+      c.height = v.videoHeight;
+      const ctx = c.getContext("2d");
+      if (!ctx) throw new Error("no 2d context");
+      ctx.drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob((blob) => {
+        setSaving(false);
+        if (!blob) {
+          setErrLine(t.errorHint);
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = frameFileName(v.currentTime);
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }, "image/png");
+    } catch {
+      setSaving(false);
+      setErrLine(t.errorHint);
+    }
+  };
+
+  // One video element serves load, seek and the preview; the state rules in
+  // globals.css keep it visible only while a frame is on screen.
+  return (
+    <div className="tool" id="tool" ref={toolRef} data-tool data-state={state}>
+      <div className="preview-holder" aria-hidden={state !== "ready"}>
+        <video ref={videoRef} preload="auto" playsInline style={{ maxHeight: 320 }} />
+      </div>
+
+      <div
+        className={"zone" + (dragOver ? " drag-over" : "")}
+        onClick={() => state === "idle" && fileRef.current?.click()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          const f = e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) loadFile(f);
+        }}
+      >
+        <svg width="54" height="34" viewBox="0 0 54 34" aria-hidden="true">
+          <g fill="#F0A63C">
+            <rect x="2" y="8" width="3" height="18" />
+            <rect x="11" y="14" width="3" height="12" />
+            <rect x="20" y="8" width="3" height="18" />
+            <rect x="29" y="14" width="3" height="12" />
+            <path d="M24 2l14 9-14 9z" opacity=".9" />
+          </g>
+        </svg>
+        <h2>{t.toolZoneTitle}</h2>
+        <p>{t.toolZoneHint}</p>
+        <button type="button" className="btn btn-primary" data-jtbd-action onClick={() => fileRef.current?.click()}>
+          {t.chooseFile}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="video/*"
+          data-file-input
+          aria-label={t.openVideoLabel}
+          style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" }}
+          onChange={(e) => {
+            const f = e.target.files && e.target.files[0];
+            if (f) loadFile(f);
+          }}
+        />
+        <div className="quiet-row">
+          <span className="quiet-link">
+            <a href="#tool" data-shipsite-example onClick={(e) => { e.preventDefault(); loadSample(); }}>
+              {t.trySample}
+            </a>
+          </span>
+        </div>
+      </div>
+
+      <div className="state s-reading" role="status">
+        <h2 className="stage-title">{t.readingTitle}</h2>
+        <p style={{ color: "var(--quiet)", marginBottom: 12 }}>{t.readingHint}</p>
+        <progress aria-label={t.readingProgress} />
+      </div>
+
+      <div className="state s-ready" role="status" data-tool-output>
+        <div className="ruler" aria-hidden="true">
+          {Array.from({ length: 25 }).map((_, i) => (
+            <i key={i} className={i % 5 === 0 ? "maj" : "min"} />
+          ))}
+          <span className="ph" />
+        </div>
+        <p className="ruler-cap">{t.rulerCaption}</p>
+        <label htmlFor="ts">{t.timestampLabel}</label>
+        <input
+          id="ts"
+          type="text"
+          value={tsValue}
+          data-timestamp-input
+          aria-invalid={tsInvalid || undefined}
+          aria-describedby={errLine ? "ts-err" : undefined}
+          onChange={(e) => setTsValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") seekTo(tsValue);
+          }}
+          onBlur={() => state === "ready" && seekTo(tsValue)}
+          style={{ width: "min(240px,100%)" }}
+        />
+        {errLine ? (
+          <p className="err-line" id="ts-err" role="alert">
+            {errLine}
+          </p>
+        ) : null}
+        <div className="times">
+          <div className="readout">
+            <b>{t.requestedTime}</b>
+            <span>{requested}</span>
+          </div>
+          <div className="readout">
+            <b>{t.actualFrameTime}</b>
+            <span>{actual}</span>
+          </div>
+          <div className="readout">
+            <b>{t.frameSize}</b>
+            <span>{frameSize}</span>
+          </div>
+        </div>
+        <div className="actions">
+          <button type="button" onClick={() => stepFrame(-1)} aria-label={t.prevFrameLabel}>
+            {t.previousFrame}
+          </button>
+          <button type="button" onClick={() => stepFrame(1)} aria-label={t.nextFrameLabel}>
+            {t.nextFrame}
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-download
+            aria-label={t.savePngLabel}
+            aria-busy={saving || undefined}
+            onClick={savePng}
+          >
+            {saving ? t.savePngWorking : t.savePng}
+          </button>
+          <span className="quiet-link">
+            <a
+              href="#tool"
+              onClick={(e) => {
+                e.preventDefault();
+                setStateAll("idle");
+              }}
+            >
+              {t.changeVideo}
+            </a>
+          </span>
+        </div>
+      </div>
+
+      <div className="state s-error" role="alert">
+        <h2 className="stage-title">{errLine ? errLine : t.errorTitle}</h2>
+        {errLine ? null : (
+          <p style={{ color: "var(--quiet)", marginBottom: 14 }}>
+            {t.errorHint} <a href="/ffmpeg-extract-frame/">{t.errorGuideLinkText}</a>
+          </p>
+        )}
+        <button type="button" onClick={() => setStateAll("idle")}>
+          {t.chooseAnother}
+        </button>
+      </div>
+
+      <p className="example-credit" data-shipsite-example-credit>
+        {formatMessage(t.sampleCredit, {
+          title: SAMPLE.title,
+          creator: SAMPLE.creator,
+          license: SAMPLE.license,
+        })}{" "}
+        <a href={SAMPLE.source} rel="license">
+          Source
+        </a>
+      </p>
+    </div>
+  );
+}

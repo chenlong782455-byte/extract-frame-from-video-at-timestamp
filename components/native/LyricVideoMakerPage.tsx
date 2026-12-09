@@ -1,0 +1,113 @@
+import { siteConfig } from "@/lib/site-config";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import LyricVideoTool from "./LyricVideoTool";
+
+/** Renders the copy's [text](href) links and plain text, in order. */
+function InlineText({ text }: { text: string }): ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (m) {
+          const href = m[2];
+          return href.startsWith("/") ? (
+            <Link key={i} href={href}>{m[1]}</Link>
+          ) : (
+            <a key={i} href={href} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+          );
+        }
+        return <span key={i}>{part}</span>;
+      })}
+    </>
+  );
+}
+
+type Step = { title: string; body: string };
+type Faq = { question: string; answer: string };
+
+export default function LyricVideoMakerPage({
+  route,
+  content,
+  config,
+}: import("@/components/native/registry").NativeRouteProps) {
+  const c = content as unknown as {
+    title: string;
+    description: string;
+    h1: string;
+    heroText: string;
+    ctas?: { label: string; href: string; primary?: boolean }[];
+    sections: Array<{ id: string; title: string; body: string; items?: Step[]; steps?: Step[] }>;
+    faq: Faq[];
+  };
+  const t = uiStringsFor(config.language);
+  return (
+    <div className="wrap">
+      <SiteHeader config={siteConfig} currentPath={route.path} />
+      <main id="main">
+        {/* first screen: what it is, then the tool, on one screen */}
+        <div className="page-head">
+          <h1>{c.h1}</h1>
+          <p className="lede">{c.heroText}</p>
+          {c.ctas?.length ? (
+            <p className="quiet-row" style={{ marginTop: 14 }}>
+              {c.ctas.map((cta, i) => (
+                <span key={cta.href}>
+                  {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                  <Link href={cta.href}>{cta.label}</Link>
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </div>
+
+        <section id="lyric-tool" aria-labelledby="lyric-tool-h" style={{ padding: "8px 0 clamp(32px, 5vw, 56px)" }}>
+          <h2 id="lyric-tool-h" className="skip" style={{ position: "absolute", left: -9999 }}>Lyric video maker</h2>
+          <LyricVideoTool t={t} />
+        </section>
+
+        {c.sections.map((s) => {
+          const steps = s.steps ?? s.items;
+          return (
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+              <h2 id={`${s.id}-h`}>{s.title}</h2>
+              {s.body ? (
+                <p className="section-body prose" style={{ maxWidth: "65ch" }}>
+                  <InlineText text={s.body} />
+                </p>
+              ) : null}
+              {steps?.length ? (
+                <ol className="steps" style={{ listStyle: s.steps ? undefined : "none" }}>
+                  {steps.map((it) => (
+                    <li key={it.title}>
+                      <h3>{it.title}</h3>
+                      <p><InlineText text={it.body} /></p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </section>
+          );
+        })}
+
+        {c.faq?.length ? (
+          <section id="faq" aria-labelledby="faq-h">
+            <h2 id="faq-h">Frequently asked questions</h2>
+            <dl className="faq">
+              {c.faq.map((f) => (
+                <div key={f.question}>
+                  <dt>{f.question}</dt>
+                  <dd><InlineText text={f.answer} /></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter config={siteConfig} />
+    </div>
+  );
+}

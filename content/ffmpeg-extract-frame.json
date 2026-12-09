@@ -8,11 +8,6 @@
       "label": "Extract a frame in the browser",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See worked timestamp examples",
-      "href": "/timestamp-examples/",
-      "primary": false
     }
   ],
   "sections": [

@@ -1,18 +1,13 @@
 {
   "title": "Extract Frame From Video At Timestamp | Free PNG Tool",
   "description": "Extract a frame from your video at an exact timestamp in your browser. Step frame by frame, save a native-size PNG, no upload and no sign-up. Free.",
-  "h1": "Extract a frame from your video at any timestamp",
+  "h1": "Extract frame from video at timestamp — save the exact PNG",
   "heroText": "You know the moment — 1:23.450, the second the chart appears in your screen recording. This free tool opens your local video in the browser, seeks to the timestamp you type, lets you step frame by frame to the exact one, and saves it as a PNG at the video's native size. Nothing is uploaded: the video never leaves your device.",
   "ctas": [
     {
       "label": "Extract a frame now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See worked timestamp examples",
-      "href": "/timestamp-examples/",
-      "primary": false
     }
   ],
   "sections": [
@@ -126,7 +121,7 @@
     {
       "id": "who-this-is-for",
       "title": "Built for tutorial writers and anyone naming a moment",
-      "body": "If you write software tutorials from screen recordings, you already know the time each step happens. The workflow is: record once, then pull each documented step as a still you can check — the [worked timestamp examples](/timestamp-examples/) show sample times and the frames they land on.",
+      "body": "If you write software tutorials from screen recordings, you already know the time each step happens. The workflow is: record once, then pull each documented step as a still you can check — the [FFmpeg timestamp guide](/ffmpeg-extract-frame/) shows the exact commands for those times.",
       "items": [
         {
           "title": "Tutorial and documentation shots",

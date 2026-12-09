@@ -1,0 +1,150 @@
+import { siteConfig } from "@/lib/site-config";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+
+function InlineText({ text }: { text: string }): ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (m) {
+          const href = m[2];
+          return href.startsWith("/") ? (
+            <Link key={i} href={href}>{m[1]}</Link>
+          ) : (
+            <a key={i} href={href} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+          );
+        }
+        return <span key={i}>{part}</span>;
+      })}
+    </>
+  );
+}
+
+type Faq = { question: string; answer: string };
+
+export default function PricingPage({
+  route,
+  content,
+}: import("@/components/native/registry").NativeRouteProps) {
+  const c = content as unknown as {
+    h1: string;
+    heroText: string;
+    ctas?: { label: string; href: string; primary?: boolean }[];
+    sections: Array<{
+      id: string;
+      title: string;
+      body: string;
+      items?: { title: string; body: string }[];
+      table?: {
+        caption: string;
+        columns: string[];
+        rows: { cells: string[] }[];
+        lastCheckedAt?: string;
+      };
+    }>;
+    faq: Faq[];
+  };
+  const plans = c.sections.find((s) => s.id === "plans");
+  const compare = c.sections.find((s) => s.id === "compare");
+  const trust = c.sections.find((s) => s.id === "trust");
+  return (
+    <div className="wrap">
+      <SiteHeader config={siteConfig} currentPath={route.path} />
+      <main id="main">
+        <div className="page-head">
+          <h1>{c.h1}</h1>
+          <p className="lede">{c.heroText}</p>
+        </div>
+
+        {plans ? (
+          <section id="plans" aria-labelledby="plans-h" className="plans-section">
+            <h2 id="plans-h">{plans.title}</h2>
+            <p className="section-body prose" style={{ maxWidth: "65ch" }}>
+              <InlineText text={plans.body} />
+            </p>
+            <div className="plans" role="list">
+              {(plans.items ?? []).map((p) => {
+                const isWorkflow = p.title.startsWith("Workflow");
+                return (
+                  <article key={p.title} className="plan" role="listitem" data-plan={p.title}>
+                    <h3>{p.title}</h3>
+                    {isWorkflow ? (
+                      <p className="coming-soon">
+                        <span className="pill">Coming soon</span> Checkout is not open yet; the
+                        free tools need no account.
+                      </p>
+                    ) : null}
+                    <p className="prose plan-body"><InlineText text={p.body} /></p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
+
+        {compare?.table ? (
+          <section id="compare" aria-labelledby="compare-h">
+            <h2 id="compare-h">{compare.title}</h2>
+            <p className="section-body prose" style={{ maxWidth: "65ch" }}>
+              <InlineText text={compare.body} />
+            </p>
+            <div className="tablewrap">
+              <table>
+                <caption>{compare.table.caption}</caption>
+                <thead>
+                  <tr>
+                    {compare.table.columns.map((col) => (
+                      <th key={col} scope="col">{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {compare.table.rows.map((r) => (
+                    <tr key={r.cells[0]}>
+                      {r.cells.map((cell, i) =>
+                        i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {compare.table.lastCheckedAt ? (
+              <p className="smallprint">
+                Figures checked{" "}
+                <time dateTime={compare.table.lastCheckedAt}>{compare.table.lastCheckedAt}</time>.
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
+        {trust ? (
+          <section id="trust" aria-labelledby="trust-h">
+            <h2 id="trust-h">{trust.title}</h2>
+            <p className="section-body prose" style={{ maxWidth: "65ch" }}>
+              <InlineText text={trust.body} />
+            </p>
+          </section>
+        ) : null}
+
+        {c.faq?.length ? (
+          <section id="faq" aria-labelledby="faq-h">
+            <h2 id="faq-h">Frequently asked questions</h2>
+            <dl className="faq">
+              {c.faq.map((f) => (
+                <div key={f.question}>
+                  <dt>{f.question}</dt>
+                  <dd><InlineText text={f.answer} /></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter config={siteConfig} />
+    </div>
+  );
+}
