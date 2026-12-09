@@ -1,113 +1,57 @@
 {
-  "title": "Video frame extractor support — Extract Frame From Video At Timestamp",
-  "description": "Fix a video that won't load, blurry or wrong frames, and export problems with the frame extractor — or contact the team about features, billing or privacy.",
-  "h1": "Video frame extractor support",
-  "heroText": "Contact the team behind the frame extractor — or fix common problems yourself first. Leave out passwords, full card numbers and private recordings.",
-  "ctas": [],
-  "sections": [
+  "title": "Video frame extractor support – Extract Frame From Video At Timestamp",
+  "description": "Reach the site through the message form: report a wrong frame, a lyric video that misbehaves, a billing question, or a privacy request. Tell us what you sent in.",
+  "h1": "Support",
+  "heroText": "Write through the form on this page. A real person reads every message — usually the site's owner — and answers in a few days.",
+  "ctas": [
     {
-      "id": "wont-load",
-      "title": "Video won't load or the preview stays black",
-      "body": "Most loading problems come from the file or the browser. Work through these in order.",
-      "items": [
-        {
-          "title": "Check the format",
-          "body": "The extractor opens MP4, WebM and MOV — anything the browser can play. MKV/AVI/FLV often fail to decode; convert to MP4 once and load again."
-        },
-        {
-          "title": "Try another browser",
-          "body": "An out-of-date browser or a media extension can block decoding; the video is read on your device."
-        },
-        {
-          "title": "Give big recordings a moment",
-          "body": "The whole file is read locally, so long 4K recordings open slower than short 1080p clips. Reload and retry once before writing to us."
-        }
-      ]
-    },
-    {
-      "id": "frame-quality",
-      "title": "Blurry or wrong frames",
-      "body": "Exports always come from the original video at its original resolution — never from the on-screen preview. If the result still disappoints, it is usually one of these.",
-      "items": [
-        {
-          "title": "The frame looks soft",
-          "body": "Fast motion or heavy compression makes that moment itself blurry — step frame by frame around your timestamp before exporting."
-        },
-        {
-          "title": "You landed on the wrong moment",
-          "body": "Type the exact timestamp, fine-tune frame by frame until the preview shows the precise frame, then export."
-        },
-        {
-          "title": "Thin text looks soft in the export",
-          "body": "PNG is lossless, JPG compresses and can soften small text; both export at the video's own resolution."
-        }
-      ]
-    },
-    {
-      "id": "report",
-      "title": "What to include",
-      "body": "Tell us what happened and include the details that fit your message.",
-      "items": [
-        {
-          "title": "Video preview or PNG download",
-          "body": "Share your device, browser, file extension and the point in the recording involved. Tell us what you expected and what you saw instead."
-        },
-        {
-          "title": "Feature suggestion",
-          "body": "Describe what you were preparing and the step you could not finish with the [frame extractor](/)."
-        },
-        {
-          "title": "Billing question",
-          "body": "Include the account email, charge date and amount."
-        },
-        {
-          "title": "Privacy or deletion request",
-          "body": "Tell us which account or message the request concerns and what you want removed. See the [privacy policy](/privacy/) for how the site handles your information."
-        }
-      ]
-    },
-    {
-      "id": "export",
-      "title": "Export and download problems",
-      "body": "If the frame is right but the file is missing, these are the usual causes.",
-      "items": [
-        {
-          "title": "The download doesn't start",
-          "body": "Check whether your browser blocked the download and press export again."
-        },
-        {
-          "title": "Which file is which frame",
-          "body": "Every exported file's name keeps the time point of its frame, so a batch export stays matched to the second each picture came from."
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "title": "What we can help with",
-      "body": "We can look into problems with this tool and its subscriptions. We cannot repair a damaged source video or retrieve a recording from your device."
+      "label": "Use the free tools",
+      "href": "/",
+      "primary": false
     }
   ],
-  "faq": [
+  "sections": [
     {
-      "question": "Which video formats can I open?",
-      "answer": "MP4, WebM and MOV, plus anything else your browser can play. If a recording won't open, convert it to MP4 and try again."
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Four kinds of message are useful, each with the details that make it answerable.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you opened, the requested timestamp or line timing, and what you expected instead. A screenshot of the frame you got helps most."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say the job you were trying to finish. Feature requests are weighed against the site's promise of two small jobs done well."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the date and the amount of the charge. Questions about the [Workflow plan](/pricing/), cancelling or refunds all come here."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed. Files are never uploaded in the first place, so most requests concern a paid account."
+        }
+      ]
     },
     {
-      "question": "Why is my exported frame blurry?",
-      "answer": "The export comes from the original video, not the preview image. If that exact moment is blurry in the source, step to a neighbouring frame — the export resolution itself is never reduced."
-    },
-    {
-      "question": "Does my recording leave my device?",
-      "answer": "No. Frames are extracted locally in your browser and the video is never uploaded, so support can only see your footage if you attach a screenshot yourself."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "General video editing questions, FFmpeg installations on your machine, and copyright questions about material you do not own are outside what this site can answer. The [FFmpeg guide](/ffmpeg-extract-frame/) covers the command's own behaviour."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Video frame extractor support",
+    "headline": "Support",
     "author": {
       "@type": "Organization",
       "name": "Extract Frame From Video At Timestamp"
-    }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp"
+    },
+    "url": "https://framefromvideo.com/contact/"
   }
 }

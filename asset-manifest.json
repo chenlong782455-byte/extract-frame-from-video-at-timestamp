@@ -2,10 +2,18 @@
   "available": [
     "/images/handoff.png",
     "/images/vision-manifest.json",
-    "/images/entities/projects-for-grouping-related-deliveries.svg",
-    "/images/entities/naming-presets-for-consistent-filenames.svg",
-    "/images/entities/delivery-records-for-tracking-handoffs.svg",
-    "/images/entities/checklist-exports-for-sharing-handoff-details.svg"
+    "/images/entities/home-requested-time.svg",
+    "/images/entities/home-actual-frame-time.svg",
+    "/images/entities/home-frame-size.svg",
+    "/images/entities/projects.svg",
+    "/images/entities/naming-presets.svg",
+    "/images/entities/delivery-records-per-month.svg",
+    "/images/entities/checklist-exports-per-month.svg",
+    "/images/entities/monthly-price.svg",
+    "/images/entities/opt-ss.svg",
+    "/images/entities/opt-i.svg",
+    "/images/entities/opt-frames.svg",
+    "/images/entities/opt-out.svg"
   ],
   "missing": []
 }

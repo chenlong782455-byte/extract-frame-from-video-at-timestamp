@@ -1,85 +1,66 @@
 {
   "title": "Video frame extractor privacy: Is my video uploaded?",
-  "description": "Your video stays in your browser when you select a timestamp and save a frame. Learn what closing the tab clears, what stays on your device, and what the site measures.",
-  "h1": "Video frame extractor privacy: Is my video uploaded?",
-  "heroText": "No. When you open a local video in the free frame extractor, your browser reads the file and creates the still image on your device. Neither the video nor the frame is uploaded. Closing the tab releases the tool’s reference to the video; it does not delete the original or any image you downloaded.",
+  "description": "Your video stays on your device: frames are decoded in your browser, never uploaded. Read what this site does and does not record.",
+  "h1": "Privacy: your video never leaves your device",
+  "heroText": "Extract Frame From Video At Timestamp decodes your video in your own browser. Your video file, the frames you save and the timestamps you enter are not uploaded to the site.",
   "ctas": [
     {
-      "label": "Extract a frame from a local video",
-      "href": "/"
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "on-your-device",
-      "title": "Your recording and stills",
-      "body": "The [frame tool](/) opens, seeks, steps and saves in your browser. The video, filename, selected image and times used by the free tool are not uploaded or used for model training.",
+      "id": "what-stays-local",
+      "title": "What stays on your device",
+      "body": "The whole frame-extraction job runs locally: opening the file, seeking to your timestamp, stepping frame by frame and saving the PNG. Nothing about the picture content is transmitted.",
       "items": [
         {
-          "title": "Temporary browser data",
-          "body": "The tool releases its temporary file references when you replace the recording or leave the page. A downloaded image remains wherever you save it until you remove it yourself."
-        }
-      ]
-    },
-    {
-      "id": "site-visits",
-      "title": "Visits and hosting",
-      "body": "Site measurement keeps aggregate counts of visits and completed tasks, not individual histories or identifiers. These counts use no cookies or device storage.",
-      "items": [
-        {
-          "title": "Hosting requests",
-          "body": "The hosting provider may process request metadata to serve and protect the site. Hosting logs are separate from usage counts; use the contact form to ask about retention or a specific request."
+          "title": "Your video file",
+          "body": "Read from your disk by your browser and released from memory when you close the page or open a different file."
         },
         {
-          "title": "Advertising",
-          "body": "We do not sell personal information or share it for targeted advertising. We do not use advertising cookies."
+          "title": "Frames and timestamps",
+          "body": "Frame images and the times you request are used on the page and in your download. The site does not receive them."
         }
       ]
     },
     {
-      "id": "workflow-data",
-      "title": "Workflow and billing",
-      "body": "If you use Workflow, account information supports sign-in and plan access. The site stores the project and naming details you save, along with delivery records that include requested and actual frame times when available and pixel dimensions. Images stay on your device.",
+      "id": "what-the-site-records",
+      "title": "What the site records",
+      "body": "The site keeps anonymous aggregate counts, such as how often the tool is used. It does not log file names, file properties, the timestamps you choose or anything that identifies you.",
       "items": [
         {
-          "title": "Hosted checkout",
-          "body": "The payment provider processes the card details you supply at checkout. The site uses subscription status to manage access to Workflow."
-        }
-      ]
-    },
-    {
-      "id": "privacy-requests",
-      "title": "Privacy requests and support",
-      "body": "Use the [contact form](/contact/) to ask what information we hold or to request a correction or deletion. Include enough detail to locate the account or message, but do not send payment card numbers or private recordings.",
-      "items": [
-        {
-          "title": "Support messages",
-          "body": "We use your message and reply details to resolve your request. Replies may pass through our email service. Support correspondence is deleted 90 days after the issue is closed unless the law requires us to keep it."
+          "title": "Hosting logs",
+          "body": "Like any website, the hosting provider handles network request metadata while serving the pages. The site does not use it to build profiles."
         },
         {
-          "title": "Children",
-          "body": "The site is not directed to children under 13. If you believe a child has sent us personal information, tell us so we can stop further collection and handle the information as required by law."
+          "title": "Messages you send",
+          "body": "If you write through the contact form, the message is kept so the site can answer you, then deleted after the conversation is closed. Include what you were doing and what you expected so a reply can be useful."
         }
       ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You can ask for a message you sent to be deleted at any time.",
+      "items": [
+        {
+          "title": "Deletion requests",
+          "body": "Write through the contact form and say which messages to remove. The site's terms of use describe the service side of this in full."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Privacy",
-        "url": "https://site.example/privacy/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Extract Frame From Video At Timestamp"
-        }
-      }
-    ]
+    "@type": "Article",
+    "headline": "Privacy: your video never leaves your device",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp",
+      "url": "https://framefromvideo.com/"
+    }
   }
 }

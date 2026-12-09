@@ -1,11 +1,11 @@
 {
   "title": "Extract Frame From Video At Timestamp | Frame Extractor Pricing",
-  "description": "Compare free frame extraction with Workflow for organizing projects, reusing file names, and keeping delivery records.",
-  "h1": "Frame extractor pricing",
-  "heroText": "Use Free when you need a still for a document. Choose Workflow when you need to keep track of what you deliver across projects.",
+  "description": "The frame extractor and lyric video maker are free. One paid plan, Workflow, adds saved projects and naming presets. See the prices, limits and billing terms.",
+  "h1": "Pricing",
+  "heroText": "Everything on this site runs free in your browser: the frame extractor, and the lyric video maker. The one paid plan, Workflow, is for recurring work that benefits from saved projects and naming presets. The cards below carry each plan's price and limits in full.",
   "ctas": [
     {
-      "label": "Extract a frame",
+      "label": "Use the free tools",
       "href": "/",
       "primary": false
     }
@@ -13,121 +13,142 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Choose a plan",
-      "body": "All prices are in US dollars.",
+      "title": "Plans",
+      "body": "Choose by how often you come back, not by what a single job needs.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Save a still from your video without an account."
+          "body": "$0. The frame extractor and the lyric video maker, with no account, no watermark and nothing uploaded. Everything a one-off job needs."
         },
         {
-          "title": "Workflow",
-          "body": "$2.99 a month. Keep your handoffs organized as new jobs come in."
+          "title": "Workflow, monthly",
+          "body": "$2.99 a month. Adds 10 projects, 10 naming presets, 200 delivery records per month and 20 checklist exports per month."
         },
         {
-          "title": "Workflow (yearly)",
-          "body": "$2.49 a month equivalent. Save 17%; billed $29.90 yearly. For recordings you deliver throughout the year."
+          "title": "Workflow, yearly",
+          "body": "$2.49 a month, save 17%, billed $29.90 yearly. Same limits as the monthly plan: 10 projects, 10 naming presets, 200 delivery records and 20 checklist exports per month."
         }
       ]
     },
     {
-      "id": "comparison",
-      "title": "What Workflow adds",
-      "body": "Compare the tools available for organizing a handoff.",
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "One table, the four counts that differ.",
       "table": {
-        "caption": "Delivery organization by plan",
+        "caption": "Free versus Workflow",
         "columns": [
-          "Feature",
+          "What counts",
           "Free",
           "Workflow"
         ],
         "rows": [
           {
             "cells": [
-              "Projects for grouping related deliveries",
-              "Not included",
+              "Projects",
+              "–",
               "10"
-            ],
-            "recordKey": "projects-for-grouping-related-deliveries",
-            "observedAt": "2026-12-03T12:29:27.446Z"
+            ]
           },
           {
             "cells": [
-              "Naming presets for consistent filenames",
-              "Not included",
+              "Naming presets",
+              "–",
               "10"
-            ],
-            "recordKey": "naming-presets-for-consistent-filenames",
-            "observedAt": "2026-12-03T12:29:27.446Z"
+            ]
           },
           {
             "cells": [
-              "Delivery records for tracking handoffs",
-              "Not included",
-              "200 per month"
-            ],
-            "recordKey": "delivery-records-for-tracking-handoffs",
-            "observedAt": "2026-12-03T12:29:27.446Z"
+              "Delivery records per month",
+              "–",
+              "200"
+            ]
           },
           {
             "cells": [
-              "Checklist exports for sharing handoff details",
-              "Not included",
-              "20 per month"
-            ],
-            "recordKey": "checklist-exports-for-sharing-handoff-details",
-            "observedAt": "2026-12-03T12:29:27.446Z"
+              "Checklist exports per month",
+              "–",
+              "20"
+            ]
+          },
+          {
+            "cells": [
+              "Monthly price",
+              "$0",
+              "$2.99, or $29.90 billed yearly"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-03"
       }
     },
     {
-      "id": "purchase",
-      "title": "Before you pay",
-      "body": "Review the total and billing period at checkout."
+      "id": "trust",
+      "title": "Good to know",
+      "body": "Secure checkout through Stripe. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "Will switching billing periods change what Workflow includes?",
-      "answer": "No. The billing period changes when you pay, not what you can use."
+      "question": "How does the yearly plan bill?",
+      "answer": "Once a year, $29.90, which works out to $2.49 a month. The monthly plan bills $2.99 on the same day each month. Both plans carry the same limits."
     },
     {
-      "question": "Where do I cancel my subscription?",
-      "answer": "Use the [billing support form](/contact/) to cancel renewal."
+      "question": "How do I cancel?",
+      "answer": "Cancel any time and the plan stops renewing. You keep everything the plan includes until the end of the period you have already paid for, then the account returns to the free tools."
     },
     {
-      "question": "How do I ask about a refund?",
-      "answer": "Use the [billing support form](/contact/) for a specific charge. See the [terms for payments](/terms/) before purchasing."
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the terms on the Terms page. If a charge looks wrong, write through the contact page with the date and amount and it will be looked at."
+    },
+    {
+      "question": "Does paying change the frame extractor or lyric video maker?",
+      "answer": "No. Both tools are free as they are. Workflow adds saved projects, naming presets and the monthly delivery records and checklist exports, not changes to how the tools themselves run."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Will switching billing periods change what Workflow includes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The billing period changes when you pay, not what you can use."
-        }
+        "@type": "WebPage",
+        "name": "Pricing",
+        "url": "https://framefromvideo.com/pricing/"
       },
       {
-        "@type": "Question",
-        "name": "Where do I cancel my subscription?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Use the billing support form to cancel renewal."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I ask about a refund?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Use the billing support form for a specific charge. See the terms for payments before purchasing."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the yearly plan bill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a year, $29.90, which works out to $2.49 a month. The monthly plan bills $2.99 on the same day each month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time and the plan stops renewing. You keep everything the plan includes until the end of the period you have already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the terms on the Terms page. If a charge looks wrong, write through the contact page with the date and amount."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does paying change the frame extractor or lyric video maker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both tools are free as they are. Workflow adds saved projects, naming presets and the monthly delivery records and checklist exports."
+            }
+          }
+        ]
       }
     ]
   }

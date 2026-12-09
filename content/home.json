@@ -1,115 +1,177 @@
 {
   "title": "Extract Frame From Video At Timestamp | Free PNG Tool",
-  "description": "Extract Frame From Video At Timestamp for free. Check which frame you selected and save a full-size PNG from a video on your device.",
-  "h1": "Extract Frame From Video At Timestamp",
-  "heroText": "Turn a time note into a still, then save the frame as a PNG.",
+  "description": "Extract a frame from your video at an exact timestamp in your browser. Step frame by frame, save a native-size PNG, no upload and no sign-up. Free.",
+  "h1": "Extract a frame from your video at any timestamp",
+  "heroText": "You know the moment — 1:23.450, the second the chart appears in your screen recording. This free tool opens your local video in the browser, seeks to the timestamp you type, lets you step frame by frame to the exact one, and saves it as a PNG at the video's native size. Nothing is uploaded: the video never leaves your device.",
   "ctas": [
     {
-      "label": "Open a video",
-      "href": "/#tool",
+      "label": "Extract a frame now",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See how to pick a frame",
-      "href": "/#how-it-works",
+      "label": "See worked timestamp examples",
+      "href": "/timestamp-examples/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "From recording to still",
-      "body": "Start with the same version of the recording your time note refers to. If someone trimmed the opening after you made the note, use the original file or update the note before looking for the shot.",
+      "title": "How it works",
+      "body": "Four steps, all on this page, all on your machine. The video is decoded in your browser, so the frame you save is the frame the file actually contains.",
       "steps": [
         {
-          "title": "Open the recording",
-          "body": "Choose a local video and check its video duration before seeking. A mark at 08:12 cannot refer to a moment in a file that ends at 07:54; check whether you opened an excerpt instead of the full take."
+          "title": "Open your video",
+          "body": "Pick a file from your device. Common browser-playable formats such as MP4, MOV and WebM work. The tool reads the video duration and resolution as soon as the file opens."
         },
         {
-          "title": "Find the right screen state",
-          "body": "Seek to the requested timestamp, then move frame by frame through adjacent decoded images. For a tutorial about saving a document, look for the confirmation message in the video preview rather than stopping on the click that triggers it."
+          "title": "Type the timestamp",
+          "body": "Enter the moment you want in hours, minutes, seconds and milliseconds, or scrub to it. The player seeks straight to that time instead of you hunting through the timeline."
         },
         {
-          "title": "Save the selection",
-          "body": "Save one image per PNG download, at the original resolution. A timestamped filename uses the selected frame's time when known, so keep it attached to the image when passing the file to an editor."
+          "title": "Step frame by frame",
+          "body": "Move one frame forward or back until the picture is exactly right. A frame at 30 fps lasts about 33 milliseconds, so single-frame steps land where a slider cannot."
+        },
+        {
+          "title": "Save the PNG",
+          "body": "Download the selected frame as a PNG at the video's own pixel size — a 1080p source gives a 1920 × 1080 image, with no upscaling and no recompression."
         }
       ]
     },
     {
       "id": "timestamp-and-frame",
-      "title": "Read the two times",
-      "body": "The requested timestamp is your target; the actual frame time is when the displayed image starts. The tool shows them separately when available and marks the frame time unknown rather than substituting the playback position. To save the same moment from the command line, follow [Save one video frame at a timestamp with FFmpeg](/ffmpeg-extract-frame/).",
+      "title": "The timestamp you asked for, the frame you actually get",
+      "body": "Video frames are stored at fixed intervals, so the time you type rarely lands exactly on one. Each frame carries its own timestamp, so the tool can tell you which frame it really picked.",
       "items": [
         {
-          "title": "Use elapsed time",
-          "body": "A note of 01:23.450 means 1 minute, 23 seconds and 450 milliseconds from the start, or 83.450 seconds. It does not refer to the time of day; there is no time zone to convert."
+          "title": "Requested and actual, shown separately",
+          "body": "The result shows the time you asked for and the actual frame time side by side. When the browser cannot read a frame's real timestamp, it says so instead of guessing."
         },
         {
-          "title": "Work through a gap",
-          "body": "Suppose a dialog frame starts at 12.400 seconds and the next starts at 12.433 seconds. At 12.420 seconds the earlier image is still on screen. See the [decoded sample documentation](https://mediabunny.dev/api/VideoSampleSink) for how time-based selection works."
+          "title": "Timestamped filename",
+          "body": "The saved file's name includes the frame time, like frame_00m15s420ms.png, so frames from the same recording stay in order in your folder."
         },
         {
-          "title": "Allow for uneven spacing",
-          "body": "In a variable frame rate recording, the interval from one image to the next can change. Multiplying elapsed seconds by a nominal frame rate is not a reliable way to identify the adjacent image."
+          "title": "Frames carry their own clock",
+          "body": "Decoded frames come with a timestamp in microseconds, which is what makes exact seeking possible in the browser — see [the browser frame-timing documentation](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the tool reports for each frame",
+        "columns": [
+          "Field",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Requested time",
+              "The timestamp you typed"
+            ],
+            "status": "working",
+            "recordKey": "home-requested-time",
+            "evidenceRefs": [
+              "ev_165"
+            ],
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Actual frame time",
+              "The stored timestamp of the frame the decoder returned, when the browser exposes it"
+            ],
+            "status": "working",
+            "recordKey": "home-actual-frame-time",
+            "evidenceRefs": [
+              "ev_165"
+            ],
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Frame size",
+              "Native pixel size of the source video, unchanged"
+            ],
+            "status": "working",
+            "recordKey": "home-frame-size",
+            "evidenceRefs": [
+              "ev_165"
+            ],
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
     },
     {
       "id": "compatibility",
-      "title": "If the file won't open",
-      "body": "Supported long recordings can be opened untrimmed. Whether a particular file works depends on how its pictures are encoded, what your browser can decode and how much memory is available on your device.",
+      "title": "What it handles, and what it won't pretend to",
+      "body": "The tool works on videos your browser can decode, including long screen recordings opened as one local file — no trimming first. When a file cannot be decoded, it says so plainly.",
       "items": [
         {
-          "title": "Check what's inside",
-          "body": "The extension identifies the wrapper, not necessarily the video codec, which is the method used to encode the pictures. Two files with the same extension can behave differently. See the [media reading guide](https://mediabunny.dev/guide/reading-media-files)."
+          "title": "Long recordings, no trimming",
+          "body": "Open the full recording and seek anywhere in it. Some online extractors cap uploads at 20 MB and ask you to trim first ([AT USE's extractor page](https://at-use.com/tools/video-frame-extractor), read 2026-12-03); here the file stays on your device, so size limits like that do not apply."
         },
         {
-          "title": "Separate file and device issues",
-          "body": "Check whether the source plays in your usual player and try the original on another device if available. If one version consistently fails, export a fresh copy from your editor without shortening the timeline."
+          "title": "Codec decides, not the extension",
+          "body": "An MP4 extension does not guarantee the codec inside is playable. If your browser cannot decode the file, the tool tells you, and a command-line guide to extracting a frame at a timestamp is the fallback."
         },
         {
-          "title": "Describe the failure",
-          "body": "If you [report a file issue](/contact/), say whether it happened while opening, seeking or saving, and include your browser and operating system rather than attaching a recording with private material."
+          "title": "Honest limits",
+          "body": "No cloud rendering, no batch sweeps of every Nth frame, no enhancement of a soft source. A 720p recording gives you a 720p frame — the file sets the ceiling."
         }
       ]
     },
     {
-      "id": "delivery",
-      "title": "Hand off a usable image",
-      "body": "Before adding the still to a tutorial, reopen the saved file in an image viewer. Check the part the reader must recognize, such as the selected menu item or the state of a checkbox.",
+      "id": "who-this-is-for",
+      "title": "Built for tutorial writers and anyone naming a moment",
+      "body": "If you write software tutorials from screen recordings, you already know the time each step happens. The workflow is: record once, then pull each documented step as a still you can check — the [worked timestamp examples](/timestamp-examples/) show sample times and the frames they land on.",
       "items": [
         {
-          "title": "Check pixels, not zoom",
-          "body": "A 1920 × 1080 example has those pixel dimensions even if the preview fits into a narrow column. Check the image properties rather than measuring the window. The [browser image export documentation](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) describes the image file the browser creates."
+          "title": "Tutorial and documentation shots",
+          "body": "Grab the exact interface state a help article needs, with the timestamp in the filename to prove which frame it came from."
         },
         {
-          "title": "Match the step in the draft",
-          "body": "If the recording shows the same settings panel several times, note what distinguishes this visit. For instance, record that the checkbox is cleared after the reset, not merely that the settings panel is open."
+          "title": "Thumbnails and slides",
+          "body": "Pull one expression or title card from a webinar or keynote recording without scrubbing the timeline by eye."
         },
         {
-          "title": "Keep the timeline reference",
-          "body": "Identify the source take in your handoff note. Two files can show different screens at the same elapsed second, especially if one is a revised cut with a new intro. Use the filename of the source version your editor has."
-        },
-        {
-          "title": "File the next handoff",
-          "body": "If you hand off screenshots across several tutorials, see [Workflow pricing for delivery records and checklists](/pricing/). If you need to know what leaves the device during extraction, read the [privacy notice](/privacy/)."
+          "title": "Beyond stills",
+          "body": "The same line-by-line timing idea runs the site's [lyric video maker](/lyric-video-maker/), which renders a lyric video from your own timestamps."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Ready for your still?",
-      "body": "Pick the moment your reader needs."
+      "id": "grab-your-frame",
+      "title": "Grab your frame",
+      "body": "Open your video and pull the frame you came for."
     }
   ],
   "faq": [
     {
-      "question": "Will the mouse pointer appear in the picture?",
-      "answer": "Only if it was recorded as part of the video image. If your screen recorder hid the pointer during capture, taking a still won't put it back. Check for any tooltip the pointer may have left visible before using the image in your instructions."
+      "question": "Is my video uploaded anywhere?",
+      "answer": "No. The video is opened from your device and decoded in your browser; the frame is saved by your browser as a local download. No video file, frame image or frame time is sent to the site."
     },
     {
-      "question": "Which moment should I use for a menu that animates open?",
-      "answer": "Choose a moment after the menu has settled if the reader needs to see the options. A transition image is useful only if the motion itself is what you're documenting; it may show labels before they are fully visible."
+      "question": "Why is the saved frame not exactly at the time I typed?",
+      "answer": "Frames exist only at fixed intervals, so your timestamp usually falls between two of them. The tool shows the actual frame time of the frame it picked next to the time you requested, so you can verify the result."
+    },
+    {
+      "question": "How precise is frame-by-frame stepping?",
+      "answer": "One step moves exactly one decoded frame. At 30 frames per second that is about 33 milliseconds per step; at 60 fps, about 17. Precision is set by the video's frame rate, not by the tool."
+    },
+    {
+      "question": "Which file formats can I open?",
+      "answer": "Formats your browser can decode: typically MP4 with H.264, MOV and WebM. The codec inside the file decides, not the extension. If a file will not decode, the command-line guide is the fallback."
+    },
+    {
+      "question": "Is the tool free?",
+      "answer": "Frame extraction is free and needs no account. A paid plan adds a workflow for people who deliver screenshot sets from recordings regularly; see the [pricing page](/pricing/) for details."
+    },
+    {
+      "question": "Does it extract frames from long screen recordings?",
+      "answer": "Yes. Open the full recording as a local file and seek to any point in its duration. Because the video never leaves your device, there is no upload size cap to work around."
     }
   ],
   "schema": {
@@ -118,11 +180,12 @@
       {
         "@type": "SoftwareApplication",
         "name": "Extract Frame From Video At Timestamp",
-        "url": "https://site.example/",
+        "url": "https://framefromvideo.com/",
         "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
         "offers": {
           "@type": "Offer",
-          "price": 0,
+          "price": "0",
           "priceCurrency": "USD"
         }
       },
@@ -131,18 +194,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Will the mouse pointer appear in the picture?",
+            "name": "Is my video uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only if it was recorded as part of the video image. If your screen recorder hid the pointer during capture, taking a still won't put it back. Check for any tooltip the pointer may have left visible before using the image in your instructions."
+              "text": "No. The video is opened from your device and decoded in your browser; the frame is saved by your browser as a local download."
             }
           },
           {
             "@type": "Question",
-            "name": "Which moment should I use for a menu that animates open?",
+            "name": "Why is the saved frame not exactly at the time I typed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose a moment after the menu has settled if the reader needs to see the options. A transition image is useful only if the motion itself is what you're documenting; it may show labels before they are fully visible."
+              "text": "Frames exist only at fixed intervals, so the tool shows the actual frame time of the frame it picked next to the time you requested."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How precise is frame-by-frame stepping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One step moves exactly one decoded frame: about 33 milliseconds at 30 fps, about 17 at 60 fps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file formats can I open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Formats your browser can decode: typically MP4 with H.264, MOV and WebM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the tool free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Frame extraction is free and needs no account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it extract frames from long screen recordings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the full recording as a local file and seek to any point in its duration."
             }
           }
         ]

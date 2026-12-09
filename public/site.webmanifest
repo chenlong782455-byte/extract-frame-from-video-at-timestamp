@@ -1,11 +1,11 @@
 {
   "name": "Extract Frame From Video At Timestamp",
   "short_name": "Extract Frame From Video",
-  "description": "Open a local video, check the selected frame time, and save an original-size PNG without uploading your recording.",
+  "description": "Extract frames at exact timestamps and make line-by-line lyric videos, free in your browser. Files never leave your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#153548",
-  "theme_color": "#153548",
+  "background_color": "#1a140d",
+  "theme_color": "#1a140d",
   "icons": [
     {
       "src": "/favicon.svg",

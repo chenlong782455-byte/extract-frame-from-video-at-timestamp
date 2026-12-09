@@ -1,115 +1,54 @@
-export type UiLanguage = "en";
-export type UiStrings = Record<string, string>;
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here: a tool's labels, buttons, placeholders, progress and result
+// states, error messages and their fixes, aria-labels, the header's and the
+// footer's own words. A component never writes a sentence inline.
+//
+// How a page uses it: the page (a server component) knows its language
+// (the resolved locale's code, or siteConfig.language) and passes
+// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
+// renders `t.someKey`. This module imports nothing, so a client component
+// that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
+//
+// The site's to write and extend: the starter ships it empty.
 
-const en: UiStrings = {
-  skipToContent: "Skip to content",
-  menuOpen: "Open menu",
-  menuClose: "Close menu",
-  signIn: "Sign in with Google",
-  account: "Account",
-  openVideo: "Open a video",
-  chooseVideo: "Choose file",
-  changeVideo: "Change video",
-  sampleLoad: "Load a tutorial recording",
-  sampleLoading: "Loading tutorial recording…",
-  timestampLabel: "Requested timestamp",
-  timestampHint: "Seconds or HH:MM:SS.mmm",
-  timestampPlaceholder: "0.540 or 00:00:00.540",
-  duration: "Video duration",
-  videoDuration: "Video duration",
-  reading: "Reading your video…",
-  readingDetail: "Checking the video track and its native dimensions.",
-  seeking: "Locating the requested frame…",
-  seekingDetail: "Decoding on the video’s own timeline.",
-  encoding: "Preparing the PNG…",
-  cancel: "Cancel",
-  cancelled: "Cancelled. Your video is still open.",
-  extractFrame: "Extract frame",
-  extracting: "Extracting…",
-  previousFrame: "Previous frame",
-  nextFrame: "Next frame",
-  fineTune: "Step one frame",
-  stepPrevious: "Locating the previous frame…",
-  stepNext: "Locating the next frame…",
-  savePng: "Save PNG",
-  savingPng: "Preparing download…",
-  resultTitle: "Selected frame",
-  selectedFrame: "Selected frame",
-  requestedTime: "Requested time",
-  actualTime: "Actual frame time",
-  dimensions: "Dimensions",
-  nativeNote: "Original pixels · PNG · no upscale",
-  unknown: "Unknown",
-  stale: "Timestamp changed. Updating the preview; the previous PNG cannot be saved.",
-  firstFrame: "This is the first decoded frame.",
-  lastFrame: "This is the last decoded frame.",
-  ready: "Frame ready. Preview and PNG come from this same decoded frame.",
-  downloaded: "PNG saved with the measured frame time in its filename.",
-  invalidTime: "Enter a non-negative time such as 0.540 or 00:00:00.540. Minutes and seconds must be below 60 in the clock form.",
-  chooseFile: "Choose file",
-  chooseAnother: "Choose another video",
-  enterTimestamp: "Enter a timestamp",
-  fileReady: "Video ready. Duration",
-  staleNote: "Timestamp changed. This is the previous frame; save is disabled until the new frame is ready.",
-  readyToExtract: "Video ready. Set a time, then extract its frame.",
-  start: "Choose video",
-  loadingSample: "Loading tutorial recording…",
-  sampleTitle: "MediaWiki Translate Extenstion Tutorial 1",
-  sampleCreator: "Seth Deegan",
-  sampleLicence: "CC0",
-  sampleSource: "https://commons.wikimedia.org/wiki/File:MediaWiki_Translate_Extenstion_Tutorial_1.webm",
-  sampleSourceLabel: "Wikimedia Commons",
-  videoSource: "Chosen video",
-  previewLabel: "Extracted frame preview",
-  requestedLabel: "Requested",
-  actualLabel: "Actual frame",
-  dimensionsLabel: "Original size",
-  outsideDuration: "Choose a time within this video’s duration.",
-  dragActive: "Drop the video to open it",
-  dropHint: "Drop an MP4 or WebM here, or choose a file.",
-  noFileChosen: "No video chosen yet",
-  replaceVideo: "Choose a different video",
-  frameStale: "Time changed. Extracting the new frame…",
-  sampleName: "frame-extractor-tutorial.webm",
-  noFile: "Choose a video first.",
-  unreadable: "This video could not be decoded. Try an MP4 or WebM with a supported video track, or test the tutorial recording.",
-  noTrack: "No decodable video track was found. Try a different MP4 or WebM file.",
-  exportFailed: "The browser could not encode this frame as PNG. Try a different browser or video.",
-  sampleFailed: "The tutorial recording could not be loaded. Check your connection and try again.",
-  localOnly: "Free on this device.",
-  localFree: "Free on this device.",
-  paywallResultTitle: "This frame came from your video. Workflow keeps a record of every one.",
-  paywallBulletProjects: "Organize frame records by project and reuse naming rules. Images stay on your device.",
-  paywallBulletCsv: "Export a CSV checklist with requested and actual frame times.",
-  paywallBulletCaps: "10 saved projects, 10 saved naming presets, 200 new records per month, and 20 checklist exports per month.",
-  paywallCta: "Get Workflow — $2.99/month",
-  paywallTerms: "Billed monthly, cancel anytime. Checkout is handled by our payment provider.",
-  noUpload: "Nothing is uploaded",
-  decodeFailed: "The video track could not be decoded.",
-  noFrame: "No frame was found at that time.",
-  beforeFrame: "Before the selected frame",
-  afterFrame: "After the selected frame",
-  contactName: "Your name",
-  contactEmail: "Email for a reply",
-  contactMessage: "How can we help?",
-  contactSubmit: "Send message",
-  contactSending: "Sending…",
-  contactSuccess: "Your message was stored. We’ll reply to the email you provided.",
-  contactError: "Your message could not be stored. Check the fields and try again.",
-  contactInvalid: "Enter a valid email and a message of at least 10 characters.",
-  signOut: "Sign out",
-  signingOut: "Signing out…",
-  loadingAccount: "Reading your account…",
-  notSignedIn: "Sign in to see saved projects, presets and your plan.",
-  authUnavailable: "Google sign-in is not configured yet. The frame extractor remains free without an account.",
-  saveProject: "Save current timestamp",
-  projectName: "Project name",
-  presetName: "Naming preset",
-  noProjects: "No saved projects yet.",
-  noPresets: "No naming presets yet.",
-  genericError: "Something went wrong. Try again.",
+/** Every string the site's code uses, in the primary language. */
+const primary = {
+  // toolStart: "Start",
+  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+} satisfies Record<string, string>;
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+/** Each secondary language, keyed by its locale code ("es", "pt"). Written
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {
 };
 
-export function uiStringsFor(_language: string): UiStrings {
-  return en;
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

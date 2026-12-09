@@ -1,70 +1,206 @@
 {
-  "title": "FFmpeg Extract Frame at Timestamp",
-  "description": "Run two FFmpeg commands on your own computer to save one frame at a timestamp. See why fast and accurate seek can differ, or use the local extractor instead.",
-  "h1": "Save one video frame at a timestamp with FFmpeg",
-  "heroText": "Save one frame at a timestamp with the two FFmpeg seeks below, then check that still against your video.",
+  "title": "FFmpeg Extract Frame at Timestamp: One Command, Exact Frame",
+  "description": "The FFmpeg command to extract a frame at an exact timestamp, how to read its output, and what to do when the saved frame is not the one you asked for.",
+  "h1": "FFmpeg: extract a frame at a timestamp",
+  "heroText": "One command grabs a single frame at the moment you name: ffmpeg -ss 00:01:23.456 -i input.mp4 -frames:v 1 frame.png saves the first frame at or after that time as a PNG at the video's original resolution. This page walks through the command and its output, how to check you got the right frame, and the fixes for the usual failures. If you would rather not open a terminal, the browser tool on the home page does the same job.",
   "ctas": [
     {
-      "label": "Extract a frame",
+      "label": "Extract a frame in the browser",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See worked timestamp examples",
+      "href": "/timestamp-examples/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "static-how-to",
-      "title": "A static how-to",
-      "body": "You run FFmpeg on your own computer. This page adds no tool, upload, command runner, or change to the existing extractor."
-    },
-    {
-      "id": "two-seeks",
-      "title": "The two seeks",
-      "body": "They can land on different frames because fast seek can stop at a nearby keyframe.",
-      "items": [
+      "id": "command-and-output",
+      "title": "The command and its output",
+      "body": "Place -ss before -i so FFmpeg seeks straight to the requested timestamp instead of decoding the video from the start.",
+      "steps": [
         {
-          "title": "Fast seek",
-          "body": "Put -ss before -i: ffmpeg -ss 00:01:23.500 -i input.mp4 -frames:v 1 frame.png"
+          "title": "Run the command",
+          "body": "ffmpeg -ss 00:01:23.456 -i input.mp4 -frames:v 1 frame.png\nThe -ss value is hours:minutes:seconds with optional milliseconds. With -ss before -i, modern FFmpeg seeks to the nearest keyframe before the time and decodes forward to the exact frame, so the seek is fast and still frame-accurate."
         },
         {
-          "title": "Frame-accurate seek",
-          "body": "Put -ss after -i: ffmpeg -i input.mp4 -ss 00:01:23.500 -frames:v 1 frame.png"
+          "title": "Name the output with a timestamped filename",
+          "body": "Write the time into the output name yourself, for example frame_00-01-23.png, so a folder of extracted frames stays sortable. Colons are not safe in filenames on every system, which is why the example uses dashes."
+        },
+        {
+          "title": "Read the console output",
+          "body": "FFmpeg prints the input's duration, the video codec it decoded, and a line like frame= 1 fps=0.0 q=-0.0 Lsize=1920x1080. That size line is the frame's dimensions, and it matches the source video's original resolution because PNG saves every pixel untouched."
         }
       ]
     },
     {
-      "id": "same-moment",
-      "title": "Write the timestamp",
-      "body": "83.5, 00:01:23, and 00:01:23.500 are the same moment. That does not mean every millisecond has its own frame."
-    },
-    {
-      "id": "png-or-jpg",
-      "title": "PNG versus JPG",
-      "body": "The saved time can differ from the requested timestamp because of keyframes or variable frame rate.",
+      "id": "verify-the-frame",
+      "title": "Check you got the right frame",
+      "body": "Two checks take seconds and catch almost every wrong result.",
       "items": [
         {
-          "title": "PNG",
-          "body": "A .png name saves a lossless still of the decoded frame."
+          "title": "Open the PNG and compare the size",
+          "body": "The image should measure the same width and height as the source video. If it is smaller or larger, something scaled it, and a plain -frames:v 1 command never does that."
         },
         {
-          "title": "JPG",
-          "body": "A .jpg name saves a lossy still. Add -q:v 2 on that command."
+          "title": "Confirm the actual frame time",
+          "body": "Add -copyts and read the reported timestamps, or save a short clip around the moment (ffmpeg -ss 00:01:20 -i input.mp4 -t 5 around.mp4) and step through it frame by frame. For screen recordings made with a variable frame rate, the nearest decoded frame to the requested timestamp is what gets saved, and it can sit a fraction of a second off."
+        },
+        {
+          "title": "Watch for re-encoded uploads",
+          "body": "A clip that was re-encoded before you got it carries the timestamps of that encode, not the original recording. Compare against the video's own duration in a player before blaming the command."
         }
       ]
     },
     {
-      "id": "verify-the-still",
-      "title": "Verify on the local video",
-      "body": "Compare the requested timestamp with the actual frame time."
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "body": "The four failures people hit most, and the fix for each.",
+      "items": [
+        {
+          "title": "You get the first frame instead",
+          "body": "That happens when -ss sits after -i in an old command copied from a forum with output seeking, or on an FFmpeg build too old for accurate input seeking. Update FFmpeg, or keep -ss before -i."
+        },
+        {
+          "title": "A black or grey frame comes out",
+          "body": "The timestamp sits before the first decoded frame, often in a recording that fades in. Try a slightly later time, and check the console output for the real duration."
+        },
+        {
+          "title": "The frame is slightly off the moment you asked for",
+          "body": "Screen recordings and phone videos are usually variable frame rate: frames are not evenly spaced, so the exact time may fall between two frames. Decode around the time and pick by eye, or use the browser tool, which shows the adjacent frames."
+        },
+        {
+          "title": "FFmpeg rejects the file",
+          "body": "The build you installed may lack the decoder for that video codec. The console line that says the stream mapping names the codec; installing a full build (not a trimmed one) covers standard H.264, H.265 and VP9."
+        }
+      ],
+      "table": {
+        "caption": "Quick reference: options used on this page",
+        "columns": [
+          "Option",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "-ss 00:01:23.456",
+              "Seeks to the requested timestamp; before -i it is fast and frame-accurate"
+            ],
+            "status": "working",
+            "recordKey": "opt-ss",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "-i input.mp4",
+              "The source file; FFmpeg reads its video codec and duration from it"
+            ],
+            "status": "working",
+            "recordKey": "opt-i",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "-frames:v 1",
+              "Stops after one video frame, so you get a single still"
+            ],
+            "status": "working",
+            "recordKey": "opt-frames",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "frame.png",
+              "The output; PNG keeps the original resolution with no quality loss"
+            ],
+            "status": "working",
+            "recordKey": "opt-out",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
     },
     {
-      "id": "when-it-fails",
-      "title": "A bad file or an off time",
-      "body": "An undecodable file should fail clearly. A readable file whose frame time is off is explained so you can decide."
-    },
-    {
-      "id": "without-ffmpeg",
-      "title": "If you will not install FFmpeg",
-      "body": "For extract frame from video ffmpeg or ffmpeg extract one frame without an install, open the [local extractor](/). Type a timestamp, fine-tune frame by frame, and save an original-size PNG with the time in the filename. The video stays on your device. See [About](/about/)."
+      "id": "back-to-the-tool",
+      "title": "Skip the terminal",
+      "body": "For a one-off frame, the browser tool needs no install and steps through the frames around your time before you save."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Where exactly does -ss go in the command?",
+      "answer": "Before -i. That is input seeking: FFmpeg jumps toward the requested timestamp using the file's keyframes and then decodes forward to the exact frame, which is both fast and accurate on current FFmpeg versions. After -i, output seeking decodes everything from the start and is far slower."
+    },
+    {
+      "question": "Why is my saved frame PNG and not JPG?",
+      "answer": "Because frame.png names a PNG output. PNG is lossless and keeps the video's original resolution untouched, which is what you want for a still you may crop or reuse. Replace the extension with .jpg to get a smaller file, and add -q:v 2 to control its quality."
+    },
+    {
+      "question": "The frame is a few frames off my timestamp. Why?",
+      "answer": "The file is most likely variable frame rate, common in screen recordings: the exact time falls between two recorded frames, so the nearest decoded one is saved. Save a short clip around the time and pick the frame by eye, or use a tool that shows the frames next to the requested timestamp."
+    },
+    {
+      "question": "Does this work with every video codec?",
+      "answer": "It works with any codec your FFmpeg build can decode, which for a standard full build includes H.264, H.265 and VP9. A trimmed or minimal build may reject a file; the console output names the codec it could not handle, and installing a full build fixes it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "FFmpeg: extract a frame at a timestamp",
+        "author": {
+          "@type": "Organization",
+          "name": "Extract Frame From Video At Timestamp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Extract Frame From Video At Timestamp"
+        },
+        "url": "https://framefromvideo.com/ffmpeg-extract-frame/",
+        "mainEntityOfPage": "https://framefromvideo.com/ffmpeg-extract-frame/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where exactly does -ss go in the command?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before -i. That is input seeking: FFmpeg jumps toward the requested timestamp using the file's keyframes and then decodes forward to the exact frame."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my saved frame PNG and not JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because frame.png names a PNG output. PNG is lossless and keeps the video's original resolution untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The frame is a few frames off my timestamp. Why?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The file is most likely variable frame rate, common in screen recordings: the exact time falls between two recorded frames."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this work with every video codec?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It works with any codec your FFmpeg build can decode, which for a standard full build includes H.264, H.265 and VP9."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
