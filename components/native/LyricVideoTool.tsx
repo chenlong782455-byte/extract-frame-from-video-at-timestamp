@@ -306,7 +306,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
   const toolState = state;
 
   return (
-    <div className="tool" id="lyric-tool" data-tool data-state={toolState}>
+    <div className="tool" id="lyric-tool" data-tool data-capability="lyric-video-maker" data-operation="render-lyric-video" data-state={toolState}>
       <div
         className={"zone" + (dragOver ? " drag-over" : "")}
         onClick={() => fileRef.current?.click()}
@@ -346,6 +346,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
           type="file"
           accept="audio/*,video/*"
           data-file-input
+          data-tool-input="song"
           aria-label={t.lyricOpenSongLabel}
           style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" }}
           onChange={(e) => {
@@ -360,6 +361,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         <textarea
           id="lyrics"
           data-lyrics-input
+          data-tool-input="lyrics"
           rows={6}
           value={lyrics}
           placeholder={t.lyricsPlaceholder}

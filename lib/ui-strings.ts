@@ -38,7 +38,7 @@ const primary = {
   errorGuideLinkText: "the FFmpeg guide",
   timestampInvalid: "Enter a valid timestamp, like 1:23.500 or 83.5",
   timestampOutside: "That time is past the end of this video (it runs {duration}).",
-  sampleCredit: "Sample: “{title}” by {creator}, {license}, {source}.",
+  sampleCredit: "Sample: “{title}” by {creator}, {license}.",
   prevFrameLabel: "Step one frame back",
   nextFrameLabel: "Step one frame forward",
   savePngLabel: "Save the current frame as a PNG",

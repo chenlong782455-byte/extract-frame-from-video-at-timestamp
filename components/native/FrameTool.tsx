@@ -223,7 +223,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
   // One video element serves load, seek and the preview; the state rules in
   // globals.css keep it visible only while a frame is on screen.
   return (
-    <div className="tool" id="tool" ref={toolRef} data-tool data-state={state}>
+    <div className="tool" id="tool" ref={toolRef} data-tool data-capability="extract-frame" data-operation="extract-frame" data-state={state}>
       <div className="preview-holder" aria-hidden={state !== "ready"}>
         <video ref={videoRef} preload="auto" playsInline style={{ maxHeight: 320 }} />
       </div>
@@ -254,7 +254,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
         </svg>
         <h2>{t.toolZoneTitle}</h2>
         <p>{t.toolZoneHint}</p>
-        <button type="button" className="btn btn-primary" data-jtbd-action onClick={() => fileRef.current?.click()}>
+        <button type="button" className="btn btn-primary" onClick={() => fileRef.current?.click()}>
           {t.chooseFile}
         </button>
         <input
@@ -262,6 +262,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           type="file"
           accept="video/*"
           data-file-input
+          data-tool-input="video"
           aria-label={t.openVideoLabel}
           style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" }}
           onChange={(e) => {
@@ -298,6 +299,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           type="text"
           value={tsValue}
           data-timestamp-input
+          data-tool-input="timestamp"
           aria-invalid={tsInvalid || undefined}
           aria-describedby={errLine ? "ts-err" : undefined}
           onChange={(e) => setTsValue(e.target.value)}
@@ -337,6 +339,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
             type="button"
             className="btn btn-primary"
             data-download
+            data-jtbd-action
             aria-label={t.savePngLabel}
             aria-busy={saving || undefined}
             onClick={savePng}
