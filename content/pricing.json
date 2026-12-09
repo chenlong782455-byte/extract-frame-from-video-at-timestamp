@@ -26,7 +26,7 @@
         },
         {
           "title": "Workflow, yearly",
-          "body": "$2.49 a month, save 17%, billed $29.90 yearly. Same limits as the monthly plan: 10 projects, 10 naming presets, 200 delivery records and 20 checklist exports per month."
+          "body": "$2.49 a month, save 17%, billed $29.90 yearly. Same limits as the monthly plan."
         }
       ]
     },
@@ -90,7 +90,7 @@
   "faq": [
     {
       "question": "How does the yearly plan bill?",
-      "answer": "Once a year, $29.90, which works out to $2.49 a month. The monthly plan bills $2.99 on the same day each month. Both plans carry the same limits."
+      "answer": "The yearly plan bills once every twelve months, on the same date each year; the monthly plan bills on the same day each month. Both plans carry the same limits."
     },
     {
       "question": "How do I cancel?",
@@ -121,7 +121,7 @@
             "name": "How does the yearly plan bill?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Once a year, $29.90, which works out to $2.49 a month. The monthly plan bills $2.99 on the same day each month."
+              "text": "The yearly plan bills once every twelve months, on the same date each year; the monthly plan bills on the same day each month."
             }
           },
           {

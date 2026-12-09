@@ -66,22 +66,19 @@ export default function PricingPage({
               <InlineText text={plans.body} />
             </p>
             <div className="plans" role="list">
-              {(plans.items ?? []).map((p) => {
-                const isWorkflow = p.title.startsWith("Workflow");
-                return (
-                  <article key={p.title} className="plan" role="listitem" data-plan={p.title}>
-                    <h3>{p.title}</h3>
-                    {isWorkflow ? (
-                      <p className="coming-soon">
-                        <span className="pill">Coming soon</span> Checkout is not open yet; the
-                        free tools need no account.
-                      </p>
-                    ) : null}
-                    <p className="prose plan-body"><InlineText text={p.body} /></p>
-                  </article>
-                );
-              })}
+              {(plans.items ?? []).map((p) => (
+                <article key={p.title} className="plan" role="listitem" data-plan={p.title}>
+                  <h3>{p.title}</h3>
+                  <p className="prose plan-body"><InlineText text={p.body} /></p>
+                </article>
+              ))}
             </div>
+            {(plans.items ?? []).some((p) => p.title.startsWith("Workflow")) ? (
+              <p className="coming-soon" style={{ maxWidth: "65ch", marginTop: "16px" }}>
+                <span className="pill">Coming soon</span> Checkout is not open yet; the free
+                tools need no account.
+              </p>
+            ) : null}
           </section>
         ) : null}
 
