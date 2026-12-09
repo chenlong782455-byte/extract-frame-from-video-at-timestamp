@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { recordSiteEvent } from "@/lib/site-events";
 
 /**
  * The site's chrome: header and footer, drawn from the approved home comp
@@ -20,6 +22,14 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = usePathname();
   const current = currentPath ?? pathname;
   const nav = config.nav;
+  // First-party measurement: one page_view per route, price_view on the
+  // pricing pages. The helper forwards each to Clarity as a funnel step.
+  useEffect(() => {
+    const path = typeof current === "string" ? current : "";
+    if (!path || !path.startsWith("/")) return;
+    recordSiteEvent("page_view", { path });
+    if (path.startsWith("/pricing")) recordSiteEvent("price_view", { path });
+  }, [current]);
   return (
     <header className="site-header">
       <div className="wrap site-header-row">
