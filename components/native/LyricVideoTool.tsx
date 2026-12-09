@@ -376,6 +376,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         type="button"
         className={"btn btn-primary" + (canStart ? "" : " not-ready")}
         data-render-button
+        data-jtbd-action
         aria-disabled={!canStart || undefined}
         aria-busy={state === "encoding" || undefined}
         onClick={() => {
