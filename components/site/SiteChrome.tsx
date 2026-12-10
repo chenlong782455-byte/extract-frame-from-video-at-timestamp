@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import { recordSiteEvent } from "@/lib/site-events";
+import { recordSiteEvent, installShipsiteFunnel } from "@/lib/site-events";
 
 /**
  * The site's chrome: header and footer, drawn from the approved home comp
@@ -25,6 +25,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   // First-party measurement: one page_view per route, price_view on the
   // pricing pages. The helper forwards each to Clarity as a funnel step.
   useEffect(() => {
+    // The selling funnel's one delegate: reads the data-shipsite-paywall and
+    // data-shipsite-cta marks and reports paywall_shown and cta_click through
+    // the same helper (installed once; it guards itself per page load).
+    installShipsiteFunnel((name, props) => recordSiteEvent(name, props));
     const path = typeof current === "string" ? current : "";
     if (!path || !path.startsWith("/")) return;
     recordSiteEvent("page_view", { path });
