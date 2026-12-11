@@ -60,6 +60,11 @@
       "body": "A quick lyric video for a song you are releasing, a rehearsal track for a choir, or a caption-style clip for a lesson: anyone who has the lyrics and the audio and just needs the two locked together, without learning an editing timeline."
     },
     {
+      "id": "ai-lyric-video",
+      "title": "AI lyric video maker, free and online — what it actually does",
+      "body": "Searching for a free online AI-style lyric video maker lands on this tool, and it is fair to say plainly what it is: it is free, it runs entirely online in your browser, and it needs no sign-up or download. What it does not do is automatic speech or lyric recognition. The timing is line-by-line by you: you tap along with the song, and each tap sets the moment that line begins. There is no auto-sync engine listening to the audio and placing the lines for you. That honesty matters, because an \"auto-sync AI\" promise that then hands you a tap-along timeline helps nobody. If you want lines placed automatically, this is not that tool; if you want lyrics locked to the song exactly as you hear them, at no cost, with the whole job staying on your device, it is."
+    },
+    {
       "id": "back-to-the-tool",
       "title": "Ready when you are",
       "body": "The tool is at the top of this page, and it is free to run as many times as you like."
@@ -81,6 +86,14 @@
     {
       "question": "Is my song or anything else uploaded to a server?",
       "answer": "No. The audio file and the lyrics stay in your browser for the whole job, including the render. Nothing is sent anywhere, and no account is needed."
+    },
+    {
+      "question": "Is this an AI lyric video maker?",
+      "answer": "Partly by name only. This is a free online tool that runs in your browser, but it has no automatic speech or lyric recognition: you set the timing line by line yourself, by tapping along with the song as it plays or typing each start time. Nothing auto-syncs the lines for you."
+    },
+    {
+      "question": "Is it really free and online with no sign-up?",
+      "answer": "Yes. The tool runs entirely online in your browser, costs nothing and asks for no account, download or install. Your song and lyrics stay on your device for the whole job, and the finished MP4 downloads without a watermark."
     }
   ],
   "schema": {
@@ -131,6 +144,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The audio file and the lyrics stay in your browser for the whole job, including the render."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this an AI lyric video maker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free and online, but it has no automatic speech or lyric recognition: timing is set line by line by tapping along with the song or typing start times."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it really free and online with no sign-up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs entirely in your browser, costs nothing and asks for no account, download or install."
             }
           }
         ]

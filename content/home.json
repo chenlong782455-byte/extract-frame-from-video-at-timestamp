@@ -138,6 +138,11 @@
       ]
     },
     {
+      "id": "online-frame-extractor",
+      "title": "Extract a frame from video online — video to PNG, first or last frame",
+      "body": "Looking to extract a frame from a video online or turn a video into a PNG? This tool runs fully online in your browser with no upload: the video stays on your device, and the frame you save comes out as a PNG at the video's native pixel size. Any middle moment works exactly as easily as the two edges — the first frame is timestamp 0, typed straight into the time field, and the last frame is the end of the duration with one step back, since the final tick of a video sits past the last decodable frame. Seek, step, save."
+    },
+    {
       "id": "grab-your-frame",
       "title": "Grab your frame",
       "body": "Open your video and pull the frame you came for."
@@ -167,6 +172,14 @@
     {
       "question": "Does it extract frames from long screen recordings?",
       "answer": "Yes. Open the full recording as a local file and seek to any point in its duration. Because the video never leaves your device, there is no upload size cap to work around."
+    },
+    {
+      "question": "Can I extract a frame from a video online without uploading it?",
+      "answer": "Yes. This tool runs entirely online in your browser and uploads nothing: the video is opened from your device and decoded locally, so the file never leaves your machine, and the PNG you save is written by your browser as a local download."
+    },
+    {
+      "question": "How do I get the first or last frame of a video as a PNG?",
+      "answer": "For the first frame, enter timestamp 0 in the time field and save. For the last frame, seek to the video's end (the last tick sits just past the final decodable frame) and step back one frame, then save. Either way the PNG comes out at the video's native pixel size."
     }
   ],
   "schema": {
@@ -233,6 +246,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Open the full recording as a local file and seek to any point in its duration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I extract a frame from a video online without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool runs entirely online in your browser and uploads nothing: the video stays on your device and the PNG is saved as a local download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get the first or last frame of a video as a PNG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First frame: enter timestamp 0 and save. Last frame: seek to the video's end and step back one frame, then save. The PNG comes out at the video's native pixel size."
             }
           }
         ]
