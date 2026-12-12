@@ -14,6 +14,7 @@ import {
   getFirstEncodableVideoCodec,
   getFirstEncodableAudioCodec,
 } from "mediabunny";
+import { ResultOfferCard } from "./ResultOfferCard";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { beginAttempt, recordSiteEvent } from "@/lib/site-events";
@@ -566,6 +567,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
                 </a>
               </span>
             </div>
+            <ResultOfferCard />
           </div>
         ) : null}
         {state === "error" && errLine ? (

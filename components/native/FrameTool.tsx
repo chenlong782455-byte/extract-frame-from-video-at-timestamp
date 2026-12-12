@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { beginAttempt, recordSiteEvent } from "@/lib/site-events";
+import { ResultOfferCard } from "./ResultOfferCard";
 
 // The credited sample: a real, freely licensed recording, chosen so the
 // result shows what the tool is for. data-shipsite-example on the control,
@@ -391,6 +392,8 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           </span>
         </div>
       </div>
+
+      <ResultOfferCard />
 
       <p className="example-credit" data-shipsite-example-credit>
         {formatMessage(t.sampleCredit, {

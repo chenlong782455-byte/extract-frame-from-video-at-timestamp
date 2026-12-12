@@ -191,6 +191,23 @@ dl.faq dd { margin: 4px 0 0; color: var(--quiet); max-width: 70ch; }
 .prose p, .prose li { color: var(--quiet); }
 .prose h2 { margin: 0 0 10px; }
 
+/* ---------- result offer card (after a tool result, never while it works) ---------- */
+.result-offer {
+  margin-top: 20px;
+  background: var(--surface-raised);
+  border: 1px solid var(--accent);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  display: grid;
+  gap: 8px;
+}
+.result-offer h3 { margin: 0; font-size: 19px; }
+.result-offer .offer-sub { margin: 0; color: var(--accent); font-weight: 600; font-size: 15px; }
+.result-offer p { margin: 0; color: var(--quiet); font-size: 15px; }
+.result-offer .offer-cta { margin-top: 8px; justify-self: start; min-width: min(280px, 100%); }
+.result-offer .offer-note { font-size: 13px; }
+.result-offer .offer-note a { font-size: inherit; }
+
 /* ---------- example credit ---------- */
 .example-credit { font-size: 14px; color: var(--quiet); margin-top: 14px; line-height: 1.5; }
 
