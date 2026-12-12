@@ -249,7 +249,18 @@ export default function FrameTool({ t }: { t: UiStrings }) {
 
       <div
         className={"zone" + (dragOver ? " drag-over" : "")}
+        role="button"
+        tabIndex={0}
+        aria-label={`${t.toolZoneTitle} — ${t.toolZoneHint}`}
         onClick={() => state === "idle" && fileRef.current?.click()}
+        onKeyDown={(e) => {
+          // Only the zone itself; Enter/Space on the inner button or the
+          // sample link must keep working as those controls' own keys.
+          if (e.target !== e.currentTarget) return;
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          if (state === "idle") fileRef.current?.click();
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);

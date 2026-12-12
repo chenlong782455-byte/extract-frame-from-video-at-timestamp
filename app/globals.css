@@ -48,6 +48,10 @@ code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-varian
 .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
 .site-header .row { display: flex; align-items: center; gap: 24px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Geologica", sans-serif; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; white-space: nowrap; }
+/* The brand stays the way home but must not read as generic link text:
+   keep the plain text colour on hover/focus too (beats the a:hover rule). */
+.brand:hover, .brand:focus-visible { color: var(--text); text-decoration: none; }
+.brand strong { cursor: inherit; }
 .site-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); margin-left: auto; }
 .site-nav a { color: var(--quiet); text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 2px; }
 .site-nav a:hover { color: var(--text); }
@@ -102,10 +106,18 @@ button:active, .btn:active { transform: translateY(1px); background: var(--surfa
 .tool { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; }
 .zone { border: 2px dashed var(--border); border-radius: var(--r); background: var(--surface); min-height: 270px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; cursor: pointer; padding: 24px; }
 .zone:hover, .zone.drag-over { border-color: var(--accent); background: var(--surface-raised); }
+.zone, .zone * { cursor: pointer; }
 .zone h2 { font-size: 22px; }
 .zone p { color: var(--quiet); font-size: 15px; margin: 0; }
 .choose { position: relative; display: inline-block; }
 .choose input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+@media (max-width: 640px) {
+  /* Phone: the upload entry must be unmistakable — a tall, obviously
+     tappable zone with one large solid primary button. */
+  .zone { min-height: 260px; padding: 36px 20px; }
+  .zone .btn-primary { min-height: 48px; width: min(100%, 300px); font-size: 17px; margin-top: 4px; }
+  .zone p { font-size: 16px; }
+}
 
 #tool .state, #lyric-tool .state { display: none; }
 #tool[data-state="reading"] .zone, #tool[data-state="ready"] .zone, #tool[data-state="error"] .zone { display: none; }
