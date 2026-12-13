@@ -111,6 +111,7 @@ button:active, .btn:active { transform: translateY(1px); background: var(--surfa
 #tool[data-state="reading"] .zone, #tool[data-state="ready"] .zone, #tool[data-state="error"] .zone { display: none; }
 #tool[data-state="reading"] .s-reading, #tool[data-state="ready"] .s-ready, #tool[data-state="error"] .s-ready { display: block; }
 .btn.not-ready { background: var(--surface-raised); border-color: var(--border); color: var(--quiet); cursor: not-allowed; transform: none; }
+.btn-primary.not-ready { background: var(--accent); border-color: var(--accent); color: var(--on-accent); opacity: .6; }
 #lyric-tool[data-state="encoding"] .s-encoding, #lyric-tool[data-state="ready"] .s-result, #lyric-tool[data-state="error"] .s-result { display: block; }
 #lyric-tool[data-state="encoding"] .zone, #lyric-tool[data-state="ready"] .zone { display: none; }
 .stage-title { font-size: 22px; margin-top: 0; }
