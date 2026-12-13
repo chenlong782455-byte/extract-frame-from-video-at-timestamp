@@ -40,7 +40,7 @@ export default function AboutPage({
       <main id="main">
         <div className="page-head">
           <h1>{c.h1}</h1>
-          <p className="lede">{c.heroText}</p>
+          <p className="lede"><InlineText text={c.heroText} /></p>
         </div>
 
         <div className="about-grid">
