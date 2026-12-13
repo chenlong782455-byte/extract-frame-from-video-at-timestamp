@@ -48,9 +48,18 @@ export default function LyricVideoMakerPage({
     <div className="wrap">
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
-        {/* first screen: what it is, then the tool, on one screen */}
+        {/* first screen: the headline, then the tool, on one screen;
+            the lede and the cross-links sit under the tool (P19) */}
         <div className="page-head">
           <h1>{c.h1}</h1>
+        </div>
+
+        <section id="lyric-tool" aria-labelledby="lyric-tool-h" style={{ padding: "8px 0 clamp(32px, 5vw, 56px)" }}>
+          <h2 id="lyric-tool-h" className="sr-only">Lyric video maker</h2>
+          <LyricVideoTool t={t} />
+        </section>
+
+        <div className="page-head" style={{ paddingTop: 0 }}>
           <p className="lede">{c.heroText}</p>
           {c.ctas?.length ? (
             <p className="quiet-row" style={{ marginTop: 14 }}>
@@ -63,11 +72,6 @@ export default function LyricVideoMakerPage({
             </p>
           ) : null}
         </div>
-
-        <section id="lyric-tool" aria-labelledby="lyric-tool-h" style={{ padding: "8px 0 clamp(32px, 5vw, 56px)" }}>
-          <h2 id="lyric-tool-h" className="sr-only">Lyric video maker</h2>
-          <LyricVideoTool t={t} />
-        </section>
 
         {c.sections.map((s) => {
           const steps = s.steps ?? s.items;

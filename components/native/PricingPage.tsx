@@ -25,6 +25,47 @@ function InlineText({ text }: { text: string }): ReactNode {
 
 type Faq = { question: string; answer: string };
 
+type TableSpec = {
+  caption: string;
+  columns: string[];
+  rows: { cells: string[] }[];
+  lastCheckedAt?: string;
+};
+
+function PlanTable({ table }: { table: TableSpec }): ReactNode {
+  return (
+    <>
+      <div className="tablewrap">
+        <table>
+          <caption>{table.caption}</caption>
+          <thead>
+            <tr>
+              {table.columns.map((col) => (
+                <th key={col} scope="col">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r) => (
+              <tr key={r.cells[0]}>
+                {r.cells.map((cell, i) =>
+                  i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <p className="smallprint">
+          Figures checked{" "}
+          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 export default function PricingPage({
   route,
   content,
@@ -98,33 +139,7 @@ export default function PricingPage({
             <p className="section-body prose" style={{ maxWidth: "65ch" }}>
               <InlineText text={compare.body} />
             </p>
-            <div className="tablewrap">
-              <table>
-                <caption>{compare.table.caption}</caption>
-                <thead>
-                  <tr>
-                    {compare.table.columns.map((col) => (
-                      <th key={col} scope="col">{col}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {compare.table.rows.map((r) => (
-                    <tr key={r.cells[0]}>
-                      {r.cells.map((cell, i) =>
-                        i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {compare.table.lastCheckedAt ? (
-              <p className="smallprint">
-                Figures checked{" "}
-                <time dateTime={compare.table.lastCheckedAt}>{compare.table.lastCheckedAt}</time>.
-              </p>
-            ) : null}
+            <PlanTable table={compare.table} />
           </section>
         ) : null}
 
@@ -134,6 +149,7 @@ export default function PricingPage({
             <p className="section-body prose" style={{ maxWidth: "65ch" }}>
               <InlineText text={trust.body} />
             </p>
+            {trust.table ? <PlanTable table={trust.table} /> : null}
           </section>
         ) : null}
 
