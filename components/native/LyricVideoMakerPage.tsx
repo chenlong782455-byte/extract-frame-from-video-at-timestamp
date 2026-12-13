@@ -42,6 +42,7 @@ export default function LyricVideoMakerPage({
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections: Array<{ id: string; title: string; body: string; items?: Step[]; steps?: Step[] }>;
     faq: Faq[];
+    closing?: { title: string; line: string; action: string; href: string };
   };
   const t = uiStringsFor(config.language);
   return (
@@ -104,6 +105,14 @@ export default function LyricVideoMakerPage({
                 </div>
               ))}
             </dl>
+          </section>
+        ) : null}
+
+        {c.closing ? (
+          <section className="closing" aria-labelledby="closing-h">
+            <h2 id="closing-h">{c.closing.title}</h2>
+            <p>{c.closing.line}</p>
+            <a className="btn btn-primary" href={c.closing.href}>{c.closing.action}</a>
           </section>
         ) : null}
       </main>

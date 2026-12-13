@@ -102,7 +102,7 @@
     },
     {
       "question": "Does paying change the frame extractor or lyric video maker?",
-      "answer": "No. Both tools are free as they are. Workflow adds saved projects, naming presets and the monthly delivery records and checklist exports, not changes to how the tools themselves run."
+      "answer": "No. Both tools are free as they are, and paying changes nothing about how either tool runs. What Workflow adds is listed on the plan cards above."
     }
   ],
   "schema": {
@@ -145,7 +145,7 @@
             "name": "Does paying change the frame extractor or lyric video maker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Both tools are free as they are. Workflow adds saved projects, naming presets and the monthly delivery records and checklist exports."
+              "text": "No. Both tools are free as they are, and paying changes nothing about how either tool runs."
             }
           }
         ]

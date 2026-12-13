@@ -65,6 +65,12 @@
       "body": "The tool is at the top of this page, and it is free to run as many times as you like."
     }
   ],
+  "closing": {
+    "title": "Make your first lyric video",
+    "line": "Your song and your lyrics are all it takes; the tool at the top of this page does the rest.",
+    "action": "Add a song and lyrics",
+    "href": "#lyric-tool"
+  },
   "faq": [
     {
       "question": "Does the lyric video have a watermark?",
