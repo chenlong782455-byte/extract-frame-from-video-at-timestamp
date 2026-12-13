@@ -208,6 +208,16 @@ dl.faq dd { margin: 4px 0 0; color: var(--quiet); max-width: 70ch; }
 @media (max-width: 960px) {
   .console { grid-template-columns: 1fr; }
   .duo { grid-template-columns: 1fr; }
+  /* On a phone the upload area is the page's subject: compact the rail so it
+     opens on the first screen, and make its affordance unmistakable
+     (amber dashed outline, full-width Choose file). */
+  .rail h1 { font-size: 27px; }
+  .rail .lede { font-size: 15px; margin: 10px 0 6px; }
+  .rail .privacy { font-size: 14px; }
+  .zone { border-color: var(--accent); justify-content: stretch; }
+  /* stretch the grid's column so the Choose file control can span the zone;
+     .choose (inline-block) is the button's width parent, not the track */
+  .zone .choose, .zone .btn-primary { width: 100%; }
 }
 
 /* ---------- lyric video tool ---------- */

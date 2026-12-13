@@ -273,7 +273,17 @@ export default function FrameTool({ t }: { t: UiStrings }) {
         </svg>
         <h2>{t.toolZoneTitle}</h2>
         <p>{t.toolZoneHint}</p>
-        <button type="button" className="btn btn-primary" onClick={() => fileRef.current?.click()}>
+        {/* stopPropagation: the click must not bubble to the zone's onClick,
+            which would fire a second .click() on the file input while the
+            picker is opening (seen to disturb the picker on mobile). */}
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={(e) => {
+            e.stopPropagation();
+            fileRef.current?.click();
+          }}
+        >
           {t.chooseFile}
         </button>
         <input
