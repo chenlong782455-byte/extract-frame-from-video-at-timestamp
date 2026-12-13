@@ -84,7 +84,38 @@
     {
       "id": "trust",
       "title": "Good to know",
-      "body": "Secure checkout through Stripe. Cancel anytime."
+      "body": "Secure checkout through Stripe. Cancel anytime.",
+      "table": {
+        "caption": "Billing at a glance",
+        "columns": [
+          "Plan",
+          "What it bills",
+          "Limits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "Nothing. No account, no card.",
+              "Both tools in full, no caps."
+            ]
+          },
+          {
+            "cells": [
+              "Workflow, monthly",
+              "$2.99 on the same day each month.",
+              "10 projects, 10 presets, 200 records and 20 exports a month."
+            ]
+          },
+          {
+            "cells": [
+              "Workflow, yearly",
+              "$29.90 once every twelve months — $2.49 a month, save 17%.",
+              "Same limits as the monthly plan."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

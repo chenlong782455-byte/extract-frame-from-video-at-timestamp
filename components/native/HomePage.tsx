@@ -88,6 +88,9 @@ export default function HomePage({ route, content, config }: import("@/component
           <h2 id="lyric-maker-h">{t.lyricSectionTitle}</h2>
           <p className="section-body">{t.lyricSectionLede}</p>
           <LyricVideoTool t={t} />
+          <p className="quiet-row" style={{ marginTop: 14 }}>
+            <a href="#tool">Back to the frame extractor</a>
+          </p>
         </section>
       </main>
       <SiteFooter config={siteConfig} />

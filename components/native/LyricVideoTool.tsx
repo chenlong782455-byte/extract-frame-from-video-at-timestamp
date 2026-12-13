@@ -346,7 +346,13 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         </svg>
         <h2>{t.lyricZoneTitle}</h2>
         <p>{t.lyricZoneHint}</p>
-        <button type="button" className="btn btn-primary" onClick={() => fileRef.current?.click()}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          id="lyric-song-open"
+          aria-controls="lyric-song-input"
+          onClick={() => fileRef.current?.click()}
+        >
           {t.lyricChooseSong}
         </button>
         {songName ? (
@@ -356,6 +362,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         ) : null}
         <input
           ref={fileRef}
+          id="lyric-song-input"
           type="file"
           accept="audio/*,video/*"
           data-file-input
@@ -391,6 +398,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
           className={"btn btn-primary primary" + (canStart ? "" : " not-ready")}
         data-render-button
         data-jtbd-action
+        aria-controls="lyric-tool-output"
         aria-busy={state === "encoding" || undefined}
         onClick={async () => {
           if (!lyricCount) {
@@ -437,7 +445,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         </div>
       ) : null}
 
-      <div className="state s-result" data-tool-output>
+      <div className="state s-result" data-tool-output id="lyric-tool-output">
         {state === "error" && errLine ? (
           <p className="err-line" role="alert">{errLine}</p>
         ) : null}
