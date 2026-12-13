@@ -142,7 +142,7 @@ export default function FfmpegExtractFramePage({
               ) : null}
               {si === 1 && c.ctas?.some((cta) => cta.primary) ? (
                 <p className="cta-inline">
-                  <Link className="btn-primary" href="/">
+                  <Link className="btn-primary" href={c.ctas.find((cta) => cta.primary)?.href ?? "/"}>
                     {c.ctas.find((cta) => cta.primary)?.label}
                   </Link>
                 </p>
