@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Extract a frame in the browser",
-      "href": "/",
+      "href": "/#tool",
       "primary": true
     }
   ],
@@ -50,6 +50,31 @@
       ]
     },
     {
+      "id": "many-timestamps-one-command",
+      "title": "Many timestamps, one command",
+      "body": "A folder of stills comes from a loop, not from typing the command once per frame. Put the timestamps in a plain text file, one per line, and let the shell run the same command for each:```\nwhile read -r t; do\n  ffmpeg -ss \"$t\" -i input.mp4 -frames:v 1 \"frame_${t//:/-}.png\"\ndone < timestamps.txt\n```\nEach run seeks straight to its own timestamp, so pulling a hundred frames from a two-hour recording still takes seconds per frame instead of one long decode of the whole file."
+    },
+    {
+      "id": "filename-with-milliseconds",
+      "title": "Name the file with the exact time, milliseconds included",
+      "body": "Derive the filename from the timestamp instead of numbering frames, and every PNG carries its own moment:```\nt=00:01:23.456\nffmpeg -ss \"$t\" -i input.mp4 -frames:v 1 \"frame_${t//:/-}.png\"\n# saves frame_00-01-23.456.png\n```\nColons cannot appear in filenames on Windows or macOS, so the substitution rewrites them as dashes while keeping the milliseconds. Files then sort in time order in any file browser, and the name alone tells you which frame you saved."
+    },
+    {
+      "id": "png-or-jpeg",
+      "title": "PNG or JPEG",
+      "body": "PNG saves every pixel untouched: lossless, at the video's original resolution, with a larger file as the price. JPEG trades a little quality for a much smaller file, and -q:v sets how much: the range runs 2 to 31, lower is better, and 2 is visually indistinguishable from the source for most stills.```\nffmpeg -ss 00:01:23.456 -i input.mp4 -frames:v 1 -q:v 2 frame.jpg\n```\nUse PNG when the still will be cropped, resized or compared pixel to pixel; use JPEG with -q:v 2 for slides, chat and web uploads."
+    },
+    {
+      "id": "mov-mkv-webm",
+      "title": "MOV, MKV and WebM work the same way",
+      "body": "The command never changes with the container. A container is a wrapper around the coded video, so FFmpeg reads MOV, MKV, WebM, AVI and TS with the same -ss, -i, -frames:v line as MP4:```\nffmpeg -ss 00:04:10.000 -i clip.mov -frames:v 1 frame.png\nffmpeg -ss 00:04:10.000 -i clip.mkv -frames:v 1 frame.png\nffmpeg -ss 00:04:10.000 -i clip.webm -frames:v 1 frame.png\n```\nWhat matters is the codec inside: H.264, H.265 and VP9 decode on any full FFmpeg build. The output extension decides the image format, so frame.png stays lossless no matter which container the frame came from."
+    },
+    {
+      "id": "scale-for-docs",
+      "title": "Scale the frame for docs and screenshots",
+      "body": "A raw 4K frame is wider than most pages that show it. Add -vf scale to shrink it while keeping the aspect ratio:```\nffmpeg -ss 00:01:23.456 -i input.mp4 -frames:v 1 -vf scale=1280:-1 frame.png\n```\nscale=1280:-1 sets the width and lets FFmpeg pick the height so pixels stay square. Note the saved PNG is then no longer the video's original resolution — scale only when the destination needs it, and keep the full-size frame for anything you will crop or compare."
+    },
+    {
       "id": "troubleshooting",
       "title": "Troubleshooting",
       "body": "The four failures people hit most, and the fix for each.",
@@ -64,7 +89,7 @@
         },
         {
           "title": "The frame is slightly off the moment you asked for",
-          "body": "Screen recordings and phone videos are usually variable frame rate: frames are not evenly spaced, so the exact time may fall between two frames. Decode around the time and pick by eye, or use the browser tool, which shows the adjacent frames."
+          "body": "Screen recordings and phone videos are usually variable frame rate: frames are not evenly spaced, so the exact time may fall between two frames. Decode around the time and pick by eye, or use [the browser tool](/#tool), which shows the adjacent frames next to the time you asked for."
         },
         {
           "title": "FFmpeg rejects the file",
@@ -121,7 +146,7 @@
     {
       "id": "back-to-the-tool",
       "title": "Skip the terminal",
-      "body": "For a one-off frame, the browser tool needs no install and steps through the frames around your time before you save."
+      "body": "For a one-off frame, [the browser tool on the home page](/#tool) needs no install: it seeks to the millisecond you type, shows the requested and actual frame time side by side before you save, and hands you a PNG at the video's original resolution named with its own millisecond timestamp."
     }
   ],
   "faq": [
