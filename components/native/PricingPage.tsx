@@ -89,8 +89,9 @@ export default function PricingPage({
     faq: Faq[];
   };
   const plans = c.sections.find((s) => s.id === "plans");
-  const compare = c.sections.find((s) => s.id === "compare");
-  const trust = c.sections.find((s) => s.id === "trust");
+  // Every frozen section renders in content order under its own id, so
+  // #comparison, #cloud-processing and any later section exist as anchors.
+  const rest = c.sections.filter((s) => s.id !== "plans");
   return (
     <div className="wrap">
       <SiteHeader config={siteConfig} currentPath={route.path} />
@@ -98,6 +99,11 @@ export default function PricingPage({
         <div className="page-head">
           <h1>{c.h1}</h1>
           <p className="lede">{c.heroText}</p>
+          {c.ctas?.find((cta) => cta.primary) ? (
+            <Link className="btn-primary" href={c.ctas.find((cta) => cta.primary)!.href}>
+              {c.ctas.find((cta) => cta.primary)!.label}
+            </Link>
+          ) : null}
         </div>
 
         {plans ? (
@@ -133,25 +139,27 @@ export default function PricingPage({
           </section>
         ) : null}
 
-        {compare?.table ? (
-          <section id="compare" aria-labelledby="compare-h">
-            <h2 id="compare-h">{compare.title}</h2>
-            <p className="section-body prose" style={{ maxWidth: "65ch" }}>
-              <InlineText text={compare.body} />
-            </p>
-            <PlanTable table={compare.table} />
+        {rest.map((s) => (
+          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}>{s.title}</h2>
+            {s.body ? (
+              <p className="section-body prose" style={{ maxWidth: "65ch" }}>
+                <InlineText text={s.body} />
+              </p>
+            ) : null}
+            {s.table ? <PlanTable table={s.table} /> : null}
+            {s.items ? (
+              <div className="plans" role="list">
+                {s.items.map((p) => (
+                  <article key={p.title} className="plan" role="listitem" data-plan={p.title}>
+                    <h3>{p.title}</h3>
+                    <p className="prose plan-body"><InlineText text={p.body} /></p>
+                  </article>
+                ))}
+              </div>
+            ) : null}
           </section>
-        ) : null}
-
-        {trust ? (
-          <section id="trust" aria-labelledby="trust-h">
-            <h2 id="trust-h">{trust.title}</h2>
-            <p className="section-body prose" style={{ maxWidth: "65ch" }}>
-              <InlineText text={trust.body} />
-            </p>
-            {trust.table ? <PlanTable table={trust.table} /> : null}
-          </section>
-        ) : null}
+        ))}
 
         {c.faq?.length ? (
           <section id="faq" aria-labelledby="faq-h">

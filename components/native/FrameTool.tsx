@@ -688,7 +688,6 @@ export default function FrameTool({
             <div className="ss-steps">
               <button
                 type="button"
-                className="file"
                 onClick={() => stepFrame(-1)}
                 disabled={batchBusy || undefined}
                 aria-label={t.prevFrameLabel}
@@ -697,7 +696,6 @@ export default function FrameTool({
               </button>
               <button
                 type="button"
-                className="file"
                 onClick={() => stepFrame(1)}
                 disabled={batchBusy || undefined}
                 aria-label={t.nextFrameLabel}

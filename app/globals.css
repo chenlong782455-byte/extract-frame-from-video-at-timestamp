@@ -182,23 +182,22 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 /* frame steps: ◀ 1 frame / 1 frame ▶ */
 .ss-steps { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .ss-steps button {
-  height: 44px;
-  padding: 0 14px;
-  border-radius: var(--radius-ctl);
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--text);
+  padding: 8px 4px;
+  background: none;
+  border: 0;
+  color: var(--text-dim);
   font: inherit;
   font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
+  transition: color 0.12s;
 }
-.ss-steps button:hover { border-color: var(--accent); color: var(--accent); }
-.ss-steps button:active { background: var(--surface-alt); transform: translateY(1px); }
+.ss-steps button:hover { color: var(--text); }
+.ss-steps button:active { transform: translateY(1px); }
 .ss-steps button:disabled, .ss-steps button[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
-  border-color: var(--line);
   color: var(--text-dim);
 }
 

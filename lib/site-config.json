@@ -1559,13 +1559,13 @@
     }
   ],
   "footerNote": "Extract Frame From Video At Timestamp is an independent browser tool site, not affiliated with FFmpeg or any video platform. The free extraction tools run entirely on your device; paid plans only add cloud capacity.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-Z489LYEQ6L",
     "clarity": "zpmjxbqqcg",
