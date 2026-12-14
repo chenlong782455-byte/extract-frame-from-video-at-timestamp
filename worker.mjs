@@ -129,6 +129,67 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Canonical-host hygiene, production only: the www twin of the owner's
+// canonical host (either direction) answers 301 to the canonical host, so a
+// static public page never lives at two hostnames. Static pages only —
+// hashed assets, files and anything with a session or payment query
+// parameter (code, token, state, session_id) are left alone, and /api/,
+// sign-in, checkout and account paths never redirect. Previews never
+// redirect: they answer only their own address. Uncertain or conflicting
+// canonicals are skipped rather than guessed: a canonical without https, on
+// a port or a path, without a dot, or itself on workers.dev/pages.dev/
+// localhost disables the rule, and the workers.dev rule above already moved
+// every *.workers.dev request off this Worker before this one runs.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Stylesheet recovery, production only. Next's hashed CSS is immutable and
+// cached by browsers for a year; a deploy that drops or renames a sheet
+// would 404 every cached page still asking for it. The Worker therefore
+// keeps its own copy of each public hashed stylesheet in the edge cache as
+// it serves it, and on a 404 for exactly such a path serves the cached copy
+// back. Only the exact cached public hashed CSS is restored (same absolute
+// URL, 200, text/css, marked X-Shipsite-Style): never HTML, never a
+// preview, never a request with Authorization or a Range. The cache write
+// runs through ctx.waitUntil, so it never delays the answer, and cache
+// unavailability never blocks asset delivery. The caller awaits this before
+// applying its response headers, so a restored sheet picks up the same
+// security headers as a served one.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -299,7 +360,7 @@ async function handleApi(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     // In production *.workers.dev moves to the owner's domain before
     // anything else, so no production workers.dev URL ever serves a page,
     // over http or https; the preview stays on its own address.
@@ -309,7 +370,24 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const api = await handleApi(request, env);
     if (api) return api;
-    const response = await env.ASSETS.fetch(request);
+    // Canonical-host hygiene (production only, static public pages only):
+    // the www twin of the configured canonical host answers 301 to the
+    // domain itself. It runs after the custom routes, so /api, payment,
+    // auth and webhook paths are never host-redirected, and the helper
+    // itself returns null for the canonical host, unrelated hosts,
+    // previews, non-GET/HEAD requests and URLs carrying an auth or
+    // checkout query token.
+    const hostUrl = publicHostRedirect(request, env);
+    if (hostUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: hostUrl, "Cache-Control": "public, max-age=3600" } });
+    const assetsResponse = await env.ASSETS.fetch(request);
+    // Stylesheet recovery (production only, public hashed CSS only): a
+    // deploy that renames a hashed stylesheet 404s visitors whose browser
+    // still holds the old URL. retainedStyle keeps a copy of every such
+    // sheet it serves in the Worker's cache and returns that copy when the
+    // asset layer answers 404. It receives the execution context for
+    // waitUntil and is awaited before the headers below are applied, so a
+    // restored sheet carries the same security headers as a served one.
+    const response = await retainedStyle(request, assetsResponse, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
