@@ -1,70 +1,52 @@
 {
-  "title": "Extract Frame From Video At Timestamp | Terms of Use",
-  "description": "Terms of use for Extract Frame From Video At Timestamp: how the frame extractor and lyric video maker may be used, and what the paid plan covers.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover both tools on this site: the frame extractor, which saves the frame you pick as a PNG download at your video's original size, and the lyric video maker, which renders your timed lyrics to an MP4. Both run in your own browser, so your files stay on your device.",
+  "title": "Terms of Use – Extract Frame From Video At Timestamp",
+  "description": "Fair use of the free frame tools and paid plans: use footage you have rights to, no unlawful content, and the service is provided as is.",
+  "h1": "Terms of use",
+  "heroText": "By using this site you agree to the terms below. They are short on purpose: use the tools on material you have the rights to, and the site stays independent and free of big print.",
   "ctas": [
     {
-      "label": "Back to the frame extractor",
-      "href": "/",
-      "primary": true
+      "label": "Read the refund terms",
+      "href": "/refund/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "acceptance",
-      "title": "Accepting these terms",
-      "body": "By using framefromvideo.com you agree to these terms. If you do not agree, do not use the site. You must be old enough to use the site under the law that applies to you."
+      "id": "fair-use",
+      "title": "Use your own material",
+      "body": "The tools are for videos you own or have permission to work with: your own footage, licensed stock, or material whose license allows frame captures. Capturing frames of other people's work for uses the rights holder would object to is on you, not on this site."
     },
     {
-      "id": "your-files",
-      "title": "Your files and what happens to them",
-      "body": "Both tools run locally in your browser. Your video is opened from your device and decoded there; it is not uploaded to a server. This is why the tool can show you a video preview of every timestamp you ask for, and why it works on recordings with a variable frame rate, where the requested timestamp and the actual frame time can differ and the tool shows both separately. Nothing you open, extract or render is sent anywhere: the frames and the finished MP4 exist only on your device unless you choose to share them."
+      "id": "independence",
+      "title": "Independence",
+      "body": "This is an independent site run by its owner and is not affiliated with, sponsored by, or endorsed by any video player, editing suite, or platform named anywhere on it."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site only for content you have the right to work with.",
-      "items": [
-        {
-          "title": "You own your content",
-          "body": "Your videos, lyrics and the frames or MP4 files you make remain yours. The site claims no rights over them and keeps no copy."
-        },
-        {
-          "title": "Respect copyright",
-          "body": "Do not use the tools on recordings or lyrics you are not allowed to copy or adapt. Distributing a frame grab or a lyric video made from someone else's work is your responsibility, not the site's."
-        },
-        {
-          "title": "No abuse",
-          "body": "Do not attempt to break the site, its payment flow, or other visitors' use of it, and do not resell access to the paid plan."
-        }
-      ]
+      "id": "service",
+      "title": "The service as is",
+      "body": "The free tools and the paid plans are provided as is. Results depend on the file and the device: a heavily compressed source may not yield a crisp frame at native PNG size, and the site makes no guarantee about a specific capture. Fair-use limits on paid allowances are shown on the pricing page."
     },
     {
-      "id": "paid-plan",
-      "title": "Paid plan and billing",
-      "body": "The paid plan costs $2.99 a month or $29.90 a year and covers the same limits either way: 10 projects, 10 naming presets, 200 delivery records per month and 20 checklist exports per month. Charges are billed through the payment provider shown at checkout, and you can cancel at any time; cancellation stops the next charge and keeps your access to the end of the period you already paid for. Refunds are handled case by case: write to us through the form on the contact page with the email you paid from and what went wrong."
-    },
+      "id": "changes",
+      "title": "Changes",
+      "body": "Prices, plan limits and these terms can change; the current values on the pricing page are the ones that apply at your next billing."
+    }
+  ],
+  "faq": [
     {
-      "id": "availability",
-      "title": "Availability and changes",
-      "body": "The site is offered as is, with no promise that it will be uninterrupted or error-free. Browser and codec support varies: a file your browser cannot decode cannot be processed, and some recordings with a variable frame rate may land a few milliseconds away from the exact time you asked for, which is why the actual frame time is shown beside the requested one. We may change or discontinue any part of the site, including these terms; continued use after a change means you accept the changed terms."
-    },
-    {
-      "id": "liability",
-      "title": "Limitation of liability",
-      "body": "To the extent the law allows, the site's owner is not liable for indirect or consequential loss arising from your use of the site, including loss of files, wasted work on a render that failed, or claims from others over content you processed. Nothing here limits liability that cannot legally be limited."
-    },
-    {
-      "id": "contact",
-      "title": "Questions about these terms",
-      "body": "Write to us through the message form on the contact page. Include the page or tool you were using, what happened, and the email you paid from if your question is about billing. We cannot help recover files: nothing you process is stored on the site, so a lost frame or MP4 is lost on your device only."
+      "question": "Who owns the frames I capture?",
+      "answer": "You do, to the extent the underlying video's license gives you rights in it. The site claims nothing over your output."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://framefromvideo.com/terms/"
+    "name": "Terms of use",
+    "url": "https://framefromvideo.com/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp",
+      "url": "https://framefromvideo.com/"
+    }
   }
 }

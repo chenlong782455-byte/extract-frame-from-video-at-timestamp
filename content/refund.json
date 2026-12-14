@@ -1,0 +1,52 @@
+{
+  "title": "Refund Policy – Extract Frame From Video At Timestamp",
+  "description": "Refund terms for paid plans: refunds for billing errors or failed jobs within 14 days, and cancelling keeps access to the end of the period.",
+  "h1": "Refund policy",
+  "heroText": "Cancelling a plan is always available and takes effect at the end of the paid period. This page says when a charge is refunded instead.",
+  "ctas": [
+    {
+      "label": "Manage plans on pricing",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "refunds",
+      "title": "When you get a refund",
+      "body": "Write through the contact form within 14 days of a charge and the charge is refunded in full if it was a billing error, a duplicate, or a paid job that failed to deliver a result. Include the date of the charge and which plan it was."
+    },
+    {
+      "id": "cancel",
+      "title": "Cancelling a subscription",
+      "body": "A monthly or yearly plan can be cancelled at any time; access and the remaining cloud frame allowance stay available until the end of the period already paid for, and the next period is not charged."
+    },
+    {
+      "id": "pass",
+      "title": "One-time passes",
+      "body": "A Cloud Pass is a one-time purchase that lasts 30 days from the day you buy it. Within those 30 days the terms above apply: a failed job or a billing error is refunded."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a refund take?",
+      "answer": "Approved refunds go back through the original payment method, and the card networks usually show them within a few business days."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "url": "https://framefromvideo.com/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp",
+      "url": "https://framefromvideo.com/"
+    }
+  }
+}

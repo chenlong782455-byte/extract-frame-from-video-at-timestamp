@@ -151,6 +151,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
   const blobUrlRef = useRef("");
   const attemptRef = useRef<string | null>(null);
 
+  const [timesRaw, setTimesRaw] = useState("");
   const lyricCount = useMemo(() => splitLines(lyrics).length, [lyrics]);
   const hasSong = songName.length > 0;
   const canStart = hasSong && lyricCount > 0;
@@ -179,6 +180,11 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
     if (!m) return null;
     const t = (m[1] ? Number(m[1]) * 60 : 0) + Number(m[2]);
     return Number.isFinite(t) && t >= 0 ? t : null;
+  };
+
+  const parseTimesList = (raw: string, n: number): (number | null)[] => {
+    const rows = raw.split("\n").map((s) => s.trim());
+    return Array.from({ length: n }, (_, i) => (rows[i] ? parseTime(rows[i]) : null));
   };
 
   const tapLine = (i: number) => {
@@ -243,10 +249,15 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
       const buffer = bufferRef.current;
       const audioDur = buffer.duration;
       const spacing = Math.max(MIN_LINE_SPACING, audioDur / raw.length);
+      const provided =
+        custom && custom.length === raw.length ? [] : parseTimesList(timesRaw, raw.length);
       const timed: Line[] =
         custom && custom.length === raw.length
           ? custom
-          : raw.map((text, i) => ({ text, start: FIRST_LINE_AT + i * spacing }));
+          : raw.map((text, i) => ({
+              text,
+              start: provided[i] ?? FIRST_LINE_AT + i * spacing,
+            }));
       const total = Math.max(audioDur, FIRST_LINE_AT + raw.length * spacing);
       const canvas = document.createElement("canvas");
       canvas.width = WIDTH;
@@ -288,7 +299,13 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
       setVideoBlob(blob);
       setVideoUrl(blobUrlRef.current);
       setLines(timed);
-      setStarts(custom && custom.length === raw.length ? custom.map((l) => l.start) : []);
+      setStarts(
+        custom && custom.length === raw.length
+          ? custom.map((l) => l.start)
+          : provided.some((s) => s != null)
+            ? provided
+            : [],
+      );
       setDrafts({});
       setDuration(total);
       setProgress(100);
@@ -300,7 +317,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
       setState("error");
       recordSiteEvent("task_error", { attempt_id: attemptRef.current, tool: "lyric-video-maker" });
     }
-  }, [lyrics, t]);
+  }, [lyrics, timesRaw, t]);
 
   const download = () => {
     if (!videoBlob) return;
@@ -380,6 +397,7 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         <label htmlFor="lyrics">{t.lyricsLabel}</label>
         <textarea
           id="lyrics"
+          data-lyrics
           data-lyrics-input
           data-tool-input="lyrics"
           rows={6}
@@ -390,6 +408,17 @@ export default function LyricVideoTool({ t }: { t: UiStrings }) {
         <p className="hint-line">
           {formatMessage(t.lyricsCount, { count: lyricCount })}
         </p>
+        <label htmlFor="line-times">{t.lyricTimesLabel}</label>
+        <textarea
+          id="line-times"
+          data-line-times
+          data-tool-input="line-times"
+          rows={4}
+          value={timesRaw}
+          placeholder={t.lyricTimesPlaceholder}
+          onChange={(e) => setTimesRaw(e.target.value)}
+        />
+        <p className="hint-line">{t.lyricTimesHint}</p>
       </div>
 
       <div className="capability-actions">
