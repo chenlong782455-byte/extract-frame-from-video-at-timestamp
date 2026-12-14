@@ -79,6 +79,13 @@ export default function FfmpegExtractFramePage({
           <header className="page-head">
             <h1>{c.h1}</h1>
             <p className="lede">{c.heroText}</p>
+            {c.ctas?.some((cta) => cta.primary) ? (
+              <p className="cta-inline">
+                <Link className="ss-primary" href={c.ctas.find((cta) => cta.primary)?.href ?? "/"}>
+                  {c.ctas.find((cta) => cta.primary)?.label}
+                </Link>
+              </p>
+            ) : null}
           </header>
 
           {c.sections.map((s, si) => (
@@ -139,13 +146,6 @@ export default function FfmpegExtractFramePage({
                     </p>
                   ) : null}
                 </>
-              ) : null}
-              {si === 1 && c.ctas?.some((cta) => cta.primary) ? (
-                <p className="cta-inline">
-                  <Link className="btn-primary" href={c.ctas.find((cta) => cta.primary)?.href ?? "/"}>
-                    {c.ctas.find((cta) => cta.primary)?.label}
-                  </Link>
-                </p>
               ) : null}
             </section>
           ))}

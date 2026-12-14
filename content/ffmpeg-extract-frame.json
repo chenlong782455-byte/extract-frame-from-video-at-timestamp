@@ -31,6 +31,56 @@
       ]
     },
     {
+      "id": "read-the-output",
+      "title": "Read the resolution and the true frame time from the output",
+      "body": "ffmpeg answers with more than a file: the console tells you what it actually read and wrote, and the two lines worth reading are the video stream line and the final progress line.\n\n```\nffmpeg -ss 00:04:17.500 -i video.mp4 -frames:v 1 grab.png\n```\n\n```\nStream #0:0(und): Video: h264 (High) (avc1 / 0x31637641), yuv420p,\n  3840x2160 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30k tbn (default)\nframe=    1 fps=0.0 q=-0.0 Lsize=  6231kB time=00:04:17.52 bitrate=1181.2kbits/s\n```\n\nThe stream line is your resolution: 3840x2160 means grab.png is a 3840×2160 PNG, the video's own size, not a scaled preview. The progress line's time= is the source time ffmpeg stopped on, and with a fast seek it can sit a frame or two off the timecode you typed, because -ss before -i starts decoding at the nearest keyframe and moves forward. When the exact moment matters, ask ffprobe what the PNG itself carries:\n\n```\nffprobe -v error -select_streams v:0 -show_entries frame=best_effort_timestamp_time -of default=noprint_wrappers=1 grab.png\n```\n\nThat prints the frame's true timestamp in seconds — 257.52, not the 257.500 you asked for — and that number, not your guess, is worth keeping. Give the file a name built from it, like grab_00-04-17.520.png: a folder of grabs sorts in playback order, and nothing overwrites anything else.",
+      "steps": [
+        {
+          "title": "Resolution: read it once from the stream line",
+          "body": "The WxH inside the Stream #0:0 line is the size of every PNG the command writes. If it says 1280x720, no flag in this command upscales it."
+        },
+        {
+          "title": "True frame time: trust time= and ffprobe, not your timecode",
+          "body": "time= on the final progress line is where decoding stopped; ffprobe on the written PNG gives the frame's own timestamp. Use that for the filename."
+        }
+      ]
+    },
+    {
+      "id": "confirm-the-right-frame",
+      "title": "Confirm the right frame with -copyts and frame-by-frame checks",
+      "body": "A still command tells you the time it stopped on, not what the picture shows. Before you trust one grab, check the moment with the timestamps copied through, or with your own eyes on the neighbouring frames.",
+      "items": [
+        {
+          "title": "Copy the timestamps through a short clip",
+          "body": "Write one second around the moment to a real container instead of a still: ffmpeg -copyts -ss 00:04:16.500 -i video.mp4 -t 1 check.mkv. The -copyts flag keeps the source timecodes instead of restarting them at zero, so ffprobe -show_frames on check.mkv lists every frame's true original time — you can see exactly which frame sits at 00:04:17.500 before committing to the still."
+        },
+        {
+          "title": "Step through the frames by hand",
+          "body": "ffplay -ss 00:04:17.400 video.mp4 opens the video paused near your moment: press space to pause, then S to step one frame at a time and read the frame's own timestamp from the corner overlay. It is the same walk the browser tool on the home page automates."
+        },
+        {
+          "title": "Grab the neighbours as stills",
+          "body": "ffmpeg -ss 00:04:17.400 -i video.mp4 -frames:v 3 check_%02d.png writes the frames at, just before and just after your moment as three PNGs. If check_02 is the frame you meant, the seek landed where you thought."
+        }
+      ]
+    },
+    {
+      "id": "common-failures",
+      "title": "Common failures and fixes",
+      "body": "The same handful of things go wrong with these recipes. The symptom usually names the flag.",
+      "table": {
+        "caption": "What goes wrong, why, and the flag that fixes it",
+        "columns": ["What you see", "Why it happens", "Fix"],
+        "rows": [
+          ["The frame is earlier than the timestamp", "-ss before -i seeks to the nearest keyframe, so on sparse keyframes decoding starts noticeably early", "Move -ss after -i for a frame-accurate seek (slower), or read the true time from the output as above"],
+          ["Output file is empty, or no frame is written", "The timecode sits past the video's end, or the clock format is out of range (75 in the minutes slot will not parse)", "Check Duration in the input header; write plain seconds (257.5) when a timecode keeps failing"],
+          ["The interval gives the wrong rhythm of frames", "fps=1/2 means one frame every two seconds — the fraction reads backwards to most people", "Keep the 1/every form straight; for one frame per second it is fps=1, for every two seconds fps=1/2"],
+          ["\"Unrecognized option\" or \"No such filter\"", "A mistyped flag, or an older ffmpeg build without that filter", "Run ffmpeg -filters and ffmpeg -h full to see what your build actually has, then update the binary if it is missing"],
+          ["The numbered sequence skips or overwrites files", "The %04d pattern collided with files already in the folder, or -frames:v capped the run early", "Write into a fresh folder, and remember -frames:v limits the output to exactly that many frames"]
+        ]
+      }
+    },
+    {
       "id": "clicking-vs-typing",
       "title": "Clicking instead of typing",
       "body": "Same job, no terminal. The browser tool loads the same local video, seeks to the same timecode, and steps through decoded frames so you can see what you are saving before you save it.",
@@ -63,6 +113,11 @@
           "body": "ffmpeg handles far more containers and codecs than a browser decoder does. If the file will not load here, ffmpeg on your machine likely still reads it."
         }
       ]
+    },
+    {
+      "id": "handoff",
+      "title": "One timestamp, one frame: hand it to the browser",
+      "body": "For a batch or a pipeline, ffmpeg earns its typing. For a single frame at a timestamp you already know, the [browser tool on the home page](/) does the same job on the same local video: type the same timecode, see the decoded frame, and save it as a PNG at the video's native size — same resolution, same frame, nothing uploaded, no flags to remember. Keep this page's recipes for the scripted jobs; click when the answer is one image."
     }
   ],
   "faq": [
@@ -72,7 +127,7 @@
     },
     {
       "question": "Do I need to install anything here?",
-      "answer": "No. The tool on the [home page](/) runs in your browser on a local video — no ffmpeg install, no flags, no upload. That is the whole point of this page: the same result when the command line is not worth it."
+      "answer": "No. The browser tool on this site's home page runs in your browser on a local video — no ffmpeg install, no flags, no upload. That is the whole point of this page: the same result when the command line is not worth it."
     },
     {
       "question": "Which is more accurate, ffmpeg or the browser tool?",
