@@ -95,6 +95,24 @@ function FormatsTable() {
   );
 }
 
+function LimitsTable({ items }: { items: Item[] }) {
+  return (
+    <div className="ss-scroll ss-quick-table">
+      <table>
+        <caption>The limits, at a glance</caption>
+        <tbody>
+          {items.map((it) => (
+            <tr key={it.title}>
+              <th scope="row">{it.title}</th>
+              <td><InlineText text={it.body} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function PrivacyFigure() {
   return (
     <figure className="ss-figure">
@@ -175,7 +193,9 @@ export default function HomePage({ route, content, config }: import("@/component
                 </ol>
               ) : null}
               {s.id === "how-it-works" ? <PipelineFigure /> : null}
-              {s.items ? (
+              {s.id === "limitations" && s.items ? (
+                <LimitsTable items={s.items} />
+              ) : s.items ? (
                 <div className="ss-sec-grid">
                   {s.items.map((it) => (
                     <div key={it.title} className="ss-cell">
