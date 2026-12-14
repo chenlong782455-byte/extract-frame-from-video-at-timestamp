@@ -516,7 +516,6 @@ export default function FrameTool({
           onChange={(e) => {
             const f = e.target.files && e.target.files[0];
             if (f) loadFile(f);
-            e.target.value = "";
           }}
         />
         <div
@@ -797,7 +796,6 @@ export default function FrameTool({
                   onChange={(e) => {
                     const f = e.target.files && e.target.files[0];
                     if (f) loadFile(f);
-                    e.target.value = "";
                   }}
                 />
                 <div className="ss-batch-row">
