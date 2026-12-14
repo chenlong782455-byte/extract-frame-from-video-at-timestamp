@@ -1,185 +1,198 @@
 {
-  "title": "Extract Frame From Video At Timestamp | Frame Extractor Pricing",
-  "description": "The frame extractor and lyric video maker are free. One paid plan, Workflow, adds saved projects and naming presets. See the prices, limits and billing terms.",
-  "h1": "Pricing",
-  "heroText": "Everything on this site runs free in your browser: the frame extractor, and the lyric video maker. The one paid plan, Workflow, is for recurring work that benefits from saved projects and naming presets. The cards below carry each plan's price and limits in full.",
+  "title": "Pricing – FrameFromVideo Pro Plans & the Free Tool",
+  "description": "The extraction tools are free in your browser. Pro plans add cloud capacity for videos a browser cannot hold: Pro $9/mo, Studio $19/mo, or a $12 Cloud Pass for one project.",
+  "h1": "Pricing: free tools, Pro for the cloud",
+  "heroText": "Everything on this site runs free in your browser — single frames, batch ZIP, lyric videos, native resolution, no watermark. Pro plans exist for one thing only: videos too big or too long for your device, processed in the cloud.",
   "ctas": [
     {
-      "label": "Use the free tools",
+      "label": "Start free in the browser",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose by how often you come back, not by what a single job needs.",
+      "body": "Choose a plan if your videos outgrow your device, or buy a pass for one project.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The frame extractor and the lyric video maker, with no account, no watermark and nothing uploaded. Everything a one-off job needs."
+          "body": "$0. Every tool, on your device: single frames at any timestamp, batch ZIP, lyric video MP4 — native resolution, no watermark, no account, no stated cap. Most visitors never need more."
         },
         {
-          "title": "Workflow, monthly",
-          "body": "$2.99 a month. Adds 10 projects, 10 naming presets, 200 delivery records per month and 20 checklist exports per month."
+          "title": "Pro",
+          "body": "$9/month. For tutorial creators who occasionally hit files a browser cannot hold: 1,500 cloud frames a month, videos up to 5 GB and 3 hours, native-resolution PNG/JPG with no watermark."
         },
         {
-          "title": "Workflow, yearly",
-          "body": "$2.49 a month, save 17%, billed $29.90 yearly. Same limits as the monthly plan."
+          "title": "Pro (yearly)",
+          "body": "$7.50/month, billed $90 yearly — save 17%. Same as Pro monthly: 1,500 cloud frames every month."
+        },
+        {
+          "title": "Studio",
+          "body": "$19/month. For high-volume thumbnail and asset work: 4,000 cloud frames a month and a priority queue, so batch jobs finish first. Files up to 5 GB and 3 hours."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$15.83/month, billed $190 yearly — save 17%. Same as Studio monthly: 3,700 cloud frames every month, priority queue."
+        },
+        {
+          "title": "Cloud Pass",
+          "body": "$12 once, valid 30 days. 2,500 cloud frames over those 30 days, no renewal: one burst of cloud capacity for one season of tutorials or one batch delivery."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "What separates the plans",
-      "body": "One table, the four counts that differ.",
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "One row per difference.",
       "table": {
-        "caption": "Free versus Workflow",
+        "caption": "Plan comparison",
         "columns": [
-          "What counts",
           "Free",
-          "Workflow"
+          "Pro",
+          "Studio",
+          "Cloud Pass"
         ],
         "rows": [
           {
             "cells": [
-              "Projects",
-              "–",
-              "10"
-            ]
-          },
-          {
-            "cells": [
-              "Naming presets",
-              "–",
-              "10"
-            ]
-          },
-          {
-            "cells": [
-              "Delivery records per month",
-              "–",
-              "200"
-            ]
-          },
-          {
-            "cells": [
-              "Checklist exports per month",
-              "–",
-              "20"
-            ]
-          },
-          {
-            "cells": [
-              "Monthly price",
+              "Price",
               "$0",
-              "$2.99, or $29.90 billed yearly"
-            ]
+              "$9/mo",
+              "$19/mo"
+            ],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Cloud frames",
+              "0",
+              "1,500/mo",
+              "4,000/mo (yearly: 3,700/mo)"
+            ],
+            "status": "working",
+            "recordKey": "quota-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Max file size in the cloud",
+              "—",
+              "5 GB",
+              "5 GB"
+            ],
+            "status": "working",
+            "recordKey": "size-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Max video length in the cloud",
+              "—",
+              "3 hours",
+              "3 hours"
+            ],
+            "status": "working",
+            "recordKey": "length-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Queue",
+              "—",
+              "Standard",
+              "Priority"
+            ],
+            "status": "working",
+            "recordKey": "queue-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "On-device tools",
+              "Everything, no stated cap",
+              "Everything, no stated cap",
+              "Everything, no stated cap"
+            ],
+            "status": "working",
+            "recordKey": "device-row",
+            "observedAt": "2026-12-14"
           }
         ],
-        "lastCheckedAt": "2026-12-03"
+        "lastCheckedAt": "2026-12-14"
       }
     },
     {
-      "id": "trust",
-      "title": "Good to know",
-      "body": "Secure checkout through Stripe. Cancel anytime.",
-      "table": {
-        "caption": "Billing at a glance",
-        "columns": [
-          "Plan",
-          "What it bills",
-          "Limits"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "Nothing. No account, no card.",
-              "Both tools in full, no caps."
-            ]
-          },
-          {
-            "cells": [
-              "Workflow, monthly",
-              "$2.99 on the same day each month.",
-              "10 projects, 10 presets, 200 records and 20 exports a month."
-            ]
-          },
-          {
-            "cells": [
-              "Workflow, yearly",
-              "$29.90 once every twelve months — $2.49 a month, save 17%.",
-              "Same limits as the monthly plan."
-            ]
-          }
-        ]
-      }
+      "id": "cloud-processing",
+      "title": "How paid cloud processing works",
+      "body": "The one thing a paid plan changes: where the work runs.",
+      "items": [
+        {
+          "title": "Your video is uploaded",
+          "body": "Only the paid cloud processing uploads anything: your video goes to our server and your frames come back. The free tools never upload a byte. Use the cloud only for files your device cannot handle."
+        },
+        {
+          "title": "Frames run out, free does not",
+          "body": "When a month's cloud frames are used up, the tool tells you plainly and your next step is a bigger plan or back to the free device processing — never a fake result. On-device use has no stated cap at any plan level."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "How does the yearly plan bill?",
-      "answer": "The yearly plan bills once every twelve months, on the same date each year; the monthly plan bills on the same day each month. Both plans carry the same limits."
+      "question": "Is there a limit on the free tool?",
+      "answer": "On your device, no: single frames, batch ZIP and lyric videos run in your browser with no count, no watermark and no account. Only cloud frames are counted — 1,500 a month on Pro ($9), 4,000 on Studio ($19), or 2,500 over 30 days on the $12 Cloud Pass — because those run on our server."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel any time and the plan stops renewing. You keep everything the plan includes until the end of the period you have already paid for, then the account returns to the free tools."
+      "question": "What is a cloud frame?",
+      "answer": "One frame extracted by our server instead of your device. Cloud frames exist because some videos are too big or too long for a browser tab. Your first 1,500 a month come with Pro at $9; a $12 Cloud Pass buys 2,500 for 30 days without subscribing."
+    },
+    {
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel any time from your account; the plan stays active until the end of the period you already paid for, then stops renewing. No phone call, no retention flow — cancellation takes effect at the next billing date."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the terms on the Terms page. If a charge looks wrong, write through the contact page with the date and amount and it will be looked at."
-    },
-    {
-      "question": "Does paying change the frame extractor or lyric video maker?",
-      "answer": "No. Both tools are free as they are. Workflow adds saved projects, naming presets and the monthly delivery records and checklist exports, not changes to how the tools themselves run."
+      "answer": "Subscriptions can be cancelled for the future at any time; if a plan fails to deliver what this page promises, [write to us](/contact/) and we will make it right or refund the unused period. The Cloud Pass never renews, so there is nothing to cancel. Full terms are on the [refund page](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Pricing",
-        "url": "https://framefromvideo.com/pricing/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
+        "@type": "Product",
+        "@id": "https://framefromvideo.com/pricing/#pro",
+        "name": "Pro",
+        "description": "Cloud frame extraction for videos a browser cannot hold: 1,500 cloud frames a month.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Extract Frame From Video At Timestamp"
+        },
+        "offers": [
           {
-            "@type": "Question",
-            "name": "How does the yearly plan bill?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The yearly plan bills once every twelve months, on the same date each year; the monthly plan bills on the same day each month."
-            }
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "url": "https://framefromvideo.com/pricing/"
           },
           {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel any time and the plan stops renewing. You keep everything the plan includes until the end of the period you have already paid for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds follow the terms on the Terms page. If a charge looks wrong, write through the contact page with the date and amount."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does paying change the frame extractor or lyric video maker?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Both tools are free as they are. Workflow adds saved projects, naming presets and the monthly delivery records and checklist exports."
-            }
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "url": "https://framefromvideo.com/pricing/"
           }
         ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://framefromvideo.com/pricing/",
+        "url": "https://framefromvideo.com/pricing/",
+        "name": "Pricing – FrameFromVideo Pro Plans & the Free Tool"
       }
     ]
   }

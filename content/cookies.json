@@ -1,0 +1,52 @@
+{
+  "title": "Cookie Policy – Extract Frame From Video At Timestamp",
+  "description": "What cookies this site uses: session and preference cookies, Stripe's payment cookies, and no advertising trackers.",
+  "h1": "Cookie policy",
+  "heroText": "This site uses as few cookies as the job needs: keeping your session when you buy a plan, remembering small preferences, and Stripe's payment cookies. No advertising trackers run here.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "functional",
+      "title": "Functional cookies",
+      "body": "Small entries remember choices like a preferred view while you work, so a batch of frame captures or a long lyric edit is not interrupted by a reset preference."
+    },
+    {
+      "id": "session",
+      "title": "Session cookies",
+      "body": "When you sign in to manage a paid plan, a session cookie keeps you signed in until you sign out or it expires."
+    },
+    {
+      "id": "payment",
+      "title": "Payment cookies",
+      "body": "During checkout, Stripe sets its own cookies to operate and secure the payment. Stripe's cookie notice explains them."
+    },
+    {
+      "id": "no-ads",
+      "title": "No advertising cookies",
+      "body": "The site runs no advertising network and sets no advertising or cross-site tracking cookies. What data exists at all is on the privacy page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I block cookies and still use the free tools?",
+      "answer": "Yes. The free tools run on your device without an account, so they work with cookies blocked. Only sign-in and checkout need them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie policy",
+    "url": "https://framefromvideo.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Extract Frame From Video At Timestamp",
+      "url": "https://framefromvideo.com/"
+    }
+  }
+}

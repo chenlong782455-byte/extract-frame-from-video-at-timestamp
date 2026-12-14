@@ -7,6 +7,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { beginAttempt, recordSiteEvent } from "@/lib/site-events";
+import { baseName, buildStamps, extractBatch, zipFrames } from "@/lib/batch-extract";
+import type { BatchFrame, BatchMode } from "@/lib/batch-extract";
 
 // The credited sample: a real, freely licensed recording, chosen so the
 // result shows what the tool is for. data-shipsite-example on the control,
@@ -56,6 +58,25 @@ function frameFileName(t: number): string {
   return `frame_${pad(m, 2)}m${pad(s, 2)}s${pad(ms, 3)}ms.png`;
 }
 
+// A load queued moments ago may still be finishing; callers wait on this so
+// a fast click never lands on an empty preview.
+function waitForReady(v: HTMLVideoElement, ms: number): Promise<boolean> {
+  if (v.videoWidth) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const done = (ok: boolean) => {
+      v.removeEventListener("loadedmetadata", onMeta);
+      v.removeEventListener("error", onErr);
+      clearTimeout(timer);
+      resolve(ok);
+    };
+    const onMeta = () => done(true);
+    const onErr = () => done(false);
+    const timer = setTimeout(() => done(!!v.videoWidth), ms);
+    v.addEventListener("loadedmetadata", onMeta);
+    v.addEventListener("error", onErr);
+  });
+}
+
 export default function FrameTool({ t }: { t: UiStrings }) {
   const [state, setState] = useState<State>("idle");
   const [dragOver, setDragOver] = useState(false);
@@ -66,6 +87,16 @@ export default function FrameTool({ t }: { t: UiStrings }) {
   const [tsInvalid, setTsInvalid] = useState(false);
   const [errLine, setErrLine] = useState("");
   const [saving, setSaving] = useState(false);
+  const [batchMode, setBatchMode] = useState<BatchMode | "single">("single");
+  const [batchInterval, setBatchInterval] = useState("0.5");
+  const [batchCount, setBatchCount] = useState("10");
+  const [batchList, setBatchList] = useState("");
+  const [batchBusy, setBatchBusy] = useState(false);
+  const [batchPct, setBatchPct] = useState(0);
+  const [batchStage, setBatchStage] = useState("");
+  const [batchNote, setBatchNote] = useState("");
+  const [batchFrames, setBatchFrames] = useState<BatchFrame[]>([]);
+  const [batchOpen, setBatchOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const fpsRef = useRef(30);
@@ -74,6 +105,8 @@ export default function FrameTool({ t }: { t: UiStrings }) {
   const toolRef = useRef<HTMLDivElement | null>(null);
   const attemptRef = useRef<string | null>(null);
   const completedRef = useRef(false);
+  const fileNameRef = useRef<string | null>(null);
+  const hasVideo = state === "reading" || state === "ready";
 
   const setStateAll = useCallback((s: State) => {
     setState(s);
@@ -142,6 +175,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
       setErrLine("");
       setTsInvalid(false);
       setStateAll("reading");
+      fileNameRef.current = file.name;
       v.removeAttribute("crossorigin");
       v.src = URL.createObjectURL(file);
       v.load();
@@ -155,6 +189,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
     setErrLine("");
     setTsInvalid(false);
     setStateAll("reading");
+    fileNameRef.current = "tutorial-clip.webm";
     v.setAttribute("crossorigin", "anonymous");
     v.src = SAMPLE.url;
     v.load();
@@ -187,6 +222,12 @@ export default function FrameTool({ t }: { t: UiStrings }) {
     };
   }, [seekTo, setStateAll]);
 
+  // The batch panel opens itself once there is a video to batch from; the
+  // visitor can close it again and it stays closed.
+  useEffect(() => {
+    if (state === "ready") setBatchOpen(true);
+  }, [state]);
+
   const stepFrame = (dir: number) => {
     const v = videoRef.current;
     if (!v || state !== "ready") return;
@@ -203,9 +244,19 @@ export default function FrameTool({ t }: { t: UiStrings }) {
     v.addEventListener("seeked", onSeeked);
   };
 
-  const savePng = () => {
+  const savePng = async () => {
     const v = videoRef.current;
-    if (!v || !v.videoWidth) return;
+    if (!v) return;
+    if (!v.videoWidth) {
+      setSaving(true);
+      const ok = await waitForReady(v, 20000);
+      setSaving(false);
+      if (!ok) {
+        setErrLine(t.errorHint);
+        setStateAll("error");
+        return;
+      }
+    }
     if (parseTimestamp(tsValue) === null) {
       setTsInvalid(true);
       setErrLine(t.timestampInvalid);
@@ -237,6 +288,104 @@ export default function FrameTool({ t }: { t: UiStrings }) {
       setSaving(false);
       setErrLine(t.errorHint);
     }
+  };
+
+  // The quiet second format: same frame, same pixel, JPEG encoding.
+  const saveJpg = async () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (!v.videoWidth) {
+      const ok = await waitForReady(v, 20000);
+      if (!ok) {
+        setErrLine(t.errorHint);
+        return;
+      }
+    }
+    try {
+      const c = document.createElement("canvas");
+      c.width = v.videoWidth;
+      c.height = v.videoHeight;
+      const ctx = c.getContext("2d");
+      if (!ctx) throw new Error("no 2d context");
+      ctx.drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob((blob) => {
+        if (!blob) {
+          setErrLine(t.errorHint);
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = frameFileName(v.currentTime).replace(/\.png$/, ".jpg");
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        recordSiteEvent("export", { attempt_id: attemptRef.current, tool: "extract-frame", format: "jpg" });
+      }, "image/jpeg", 0.92);
+    } catch {
+      setErrLine(t.errorHint);
+    }
+  };
+
+  // The batch run: one progress bar, one stage line, one ZIP at the end.
+  const runBatch = async () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (!v.videoWidth || !isFinite(v.duration) || v.duration <= 0) {
+      const ok = await waitForReady(v, 20000);
+      if (!ok || !isFinite(v.duration) || v.duration <= 0) {
+        setErrLine(t.batchNeedVideo);
+        return;
+      }
+    }
+    const plan = buildStamps(batchMode, {
+      interval: Number(batchInterval),
+      count: Number(batchCount),
+      list: batchList,
+      duration: v.duration,
+      fps: fpsRef.current,
+    });
+    if ("error" in plan) {
+      setErrLine(
+        plan.error === "interval" ? t.batchBadInterval : plan.error === "count" ? t.batchBadCount : t.batchBadList,
+      );
+      return;
+    }
+    setErrLine("");
+    setBatchBusy(true);
+    setBatchFrames([]);
+    setBatchNote("");
+    setBatchPct(0);
+    setBatchStage(t.batchWorking);
+    const attempt = beginAttempt();
+    attemptRef.current = attempt;
+    recordSiteEvent("task_start", { attempt_id: attempt, tool: "frame-batch", mode: batchMode });
+    try {
+      const frames = await extractBatch(v, fileNameRef.current ?? "video", plan.stamps, (done, total) => {
+        setBatchPct(Math.round((done / total) * 100));
+        setBatchStage(formatMessage(t.batchFrameStage, { done, total }));
+      });
+      setBatchFrames(frames);
+      setBatchNote(`${plan.note}, JPEG ${v.videoWidth} × ${v.videoHeight}`);
+      setBatchStage(formatMessage(t.batchDone, { count: frames.length }));
+      setBatchPct(100);
+      recordSiteEvent("task_complete", { attempt_id: attempt, tool: "frame-batch", frames: frames.length });
+    } catch {
+      setBatchStage(t.batchError);
+      setErrLine(t.batchError);
+      recordSiteEvent("task_failure", { attempt_id: attempt, tool: "frame-batch" });
+    } finally {
+      setBatchBusy(false);
+    }
+  };
+
+  const downloadZip = () => {
+    if (!batchFrames.length) return;
+    const zip = zipFrames(batchFrames);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
+    a.download = `${baseName(fileNameRef.current ?? "video")}_frames.zip`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    recordSiteEvent("export", { attempt_id: attemptRef.current, tool: "frame-batch", frames: batchFrames.length });
   };
 
   // One video element serves load, seek and the preview; the state rules in
@@ -328,10 +477,18 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           type="text"
           value={tsValue}
           data-timestamp-input
+          data-frame-ts
           data-tool-input="timestamp"
           aria-invalid={tsInvalid || undefined}
           aria-describedby={errLine ? "ts-err" : undefined}
-          onChange={(e) => setTsValue(e.target.value)}
+          onChange={(e) => {
+            const raw = e.target.value;
+            setTsValue(raw);
+            // The requested readout follows the typing at once; the actual
+            // frame time lands when the seek lands.
+            const sec = parseTimestamp(raw);
+            if (sec !== null && state !== "idle") setRequested(formatTime(sec));
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter") seekTo(tsValue);
           }}
@@ -349,7 +506,7 @@ export default function FrameTool({ t }: { t: UiStrings }) {
             <a href="/ffmpeg-extract-frame/">{t.errorGuideLinkText}</a>
           </p>
         ) : null}
-        <div className="times">
+        <div className="times" data-frame-readout>
           <div className="readout">
             <b>{t.requestedTime}</b>
             <span>{requested}</span>
@@ -366,28 +523,61 @@ export default function FrameTool({ t }: { t: UiStrings }) {
         <div className="actions capability-actions">
           <button
             type="button"
-            className="btn btn-primary primary"
+            className={"btn btn-primary primary" + (hasVideo ? "" : " not-ready")}
             data-jtbd-action
             data-tool-primary
-            onClick={() => seekTo(tsValue)}
+            aria-disabled={!hasVideo || undefined}
+            data-notready={hasVideo ? undefined : "no-video"}
+            aria-busy={batchBusy || undefined}
+            onClick={() => {
+              if (!hasVideo) {
+                fileRef.current?.click();
+                return;
+              }
+              if (batchMode === "single") seekTo(tsValue);
+              else void runBatch();
+            }}
           >
-            {t.seekFrame}
+            {hasVideo ? (batchMode === "single" ? t.seekFrame : t.batchStart) : t.seekNotReady}
           </button>
-          <button type="button" onClick={() => stepFrame(-1)} aria-label={t.prevFrameLabel}>
+          <button
+            type="button"
+            disabled={batchBusy || undefined}
+            onClick={() => stepFrame(-1)}
+            aria-label={t.prevFrameLabel}
+          >
             {t.previousFrame}
           </button>
-          <button type="button" onClick={() => stepFrame(1)} aria-label={t.nextFrameLabel}>
+          <button
+            type="button"
+            disabled={batchBusy || undefined}
+            onClick={() => stepFrame(1)}
+            aria-label={t.nextFrameLabel}
+          >
             {t.nextFrame}
           </button>
           <button
             type="button"
             className="btn btn-primary"
             data-download
+            disabled={batchBusy || undefined}
             aria-busy={saving || undefined}
-            onClick={savePng}
+            onClick={() => void savePng()}
           >
             {saving ? t.savePngWorking : t.savePng}
           </button>
+          <span className="quiet-link">
+            <a
+              href="#tool"
+              aria-label={t.saveJpgLabel}
+              onClick={(e) => {
+                e.preventDefault();
+                void saveJpg();
+              }}
+            >
+              {t.saveJpg}
+            </a>
+          </span>
           <span className="quiet-link">
             <a
               href="#tool"
@@ -401,6 +591,88 @@ export default function FrameTool({ t }: { t: UiStrings }) {
           </span>
         </div>
       </div>
+
+      <details
+        className="tool-more"
+        open={batchOpen}
+        onToggle={(e) => setBatchOpen((e.target as HTMLDetailsElement).open)}
+      >
+        <summary>{t.batchTitle}</summary>
+        <div className="batch-body">
+          <label className="batch-field">
+            <span>{t.batchModeLabel}</span>
+            <select
+              data-batch-mode
+              value={batchMode}
+              onChange={(e) => setBatchMode(e.target.value as BatchMode | "single")}
+            >
+              <option value="single">{t.batchModeSingle}</option>
+              <option value="interval">{t.batchModeInterval}</option>
+              <option value="count">{t.batchModeCount}</option>
+              <option value="list">{t.batchModeList}</option>
+            </select>
+          </label>
+          {batchMode === "interval" ? (
+            <label className="batch-field">
+              <span>{t.batchIntervalLabel}</span>
+              <input
+                type="number"
+                data-batch-interval
+                min={0.1}
+                step={0.1}
+                value={batchInterval}
+                onChange={(e) => setBatchInterval(e.target.value)}
+              />
+            </label>
+          ) : null}
+          {batchMode === "count" ? (
+            <label className="batch-field">
+              <span>{t.batchCountLabel}</span>
+              <input
+                type="number"
+                data-batch-count
+                min={2}
+                max={500}
+                value={batchCount}
+                onChange={(e) => setBatchCount(e.target.value)}
+              />
+            </label>
+          ) : null}
+          {batchMode === "list" ? (
+            <label className="batch-field">
+              <span>{t.batchListLabel}</span>
+              <textarea
+                data-batch-list
+                rows={4}
+                placeholder={"1.5\n12\n30.25"}
+                value={batchList}
+                onChange={(e) => setBatchList(e.target.value)}
+              />
+            </label>
+          ) : null}
+          {batchMode !== "single" ? (
+            <div className="batch-actions">
+              <button
+                type="button"
+                className="btn"
+                data-download
+                disabled={!batchFrames.length || batchBusy || undefined}
+                onClick={downloadZip}
+              >
+                {t.batchZip}
+              </button>
+              <span className="batch-note">{t.batchJpgNote}</span>
+            </div>
+          ) : null}
+          {batchMode !== "single" ? (
+            <div className="batch-progress" role="status" aria-live="polite">
+              {batchBusy ? <progress value={batchPct} max={100} aria-label={t.batchProgressLabel} /> : null}
+              {batchNote ? <p data-batch-summary>{batchNote}</p> : null}
+              {batchStage ? <p className="batch-stage">{batchStage}</p> : null}
+            </div>
+          ) : null}
+        </div>
+      </details>
 
       <p className="example-credit" data-shipsite-example-credit>
         {formatMessage(t.sampleCredit, {

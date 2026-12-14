@@ -1,86 +1,90 @@
 {
-  "title": "Lyric Video Maker Free Online – Line-by-Line, No Watermark",
-  "description": "Paste your lyrics, tap to set each line's start time while the song plays, and download a lyric video as MP4 with no watermark. Free, runs in your browser.",
-  "h1": "Lyric video maker: free online, line by line",
-  "heroText": "Paste your song lyrics one line per row, set each line's start time by tapping while the song plays or typing it, and render the video right here in your browser. Nothing is uploaded, there is no sign-up, and the MP4 you download carries no watermark. If you also need a still from a video, the frame extractor on the home page grabs one at an exact moment.",
+  "title": "Lyric Video Maker – Free Online, No Watermark, MP4 Download",
+  "description": "Turn song lyrics into a lyric video in your browser: paste the lines, tap each line's start time, render and download a clean MP4. Free, no watermark, no upload.",
+  "h1": "Lyric video maker",
+  "heroText": "Paste your lyrics one line per row, tap along while the song plays to set each line's start time, and render a finished lyric video — downloaded as an MP4 with no watermark, free, entirely in your browser.",
   "ctas": [
     {
       "label": "Make my lyric video",
       "href": "/lyric-video-maker/",
       "primary": true
-    },
-    {
-      "label": "Extract a single frame instead",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, and the whole job stays on your device.",
+      "body": "Three steps from a text file to a finished MP4, all on your device.",
       "steps": [
         {
           "title": "Paste the lyrics",
-          "body": "One line per row, in the order the song sings them. Blank lines are skipped, so you can keep verses apart while you work."
+          "body": "One line per row, in order. Blank lines are skipped, so you can paste straight from a lyrics sheet."
         },
         {
-          "title": "Set each line's start time",
-          "body": "Play the song and tap the moment each line begins, or type the time in directly. Both ways write the same value, so you can tap a rough pass and fine-tune the lines that feel early or late."
+          "title": "Time each line",
+          "body": "Play the song and tap while each line starts, or type the timestamps by hand. Adjust any line later without redoing the rest."
         },
         {
           "title": "Render and download",
-          "body": "The video renders line by line in your browser, then saves as an MP4. No watermark appears on the frames, and no account is asked for."
+          "body": "The video renders line by line in your browser, then downloads as an MP4 — no watermark, no sign-in, no upload."
         }
       ]
     },
     {
-      "id": "what-you-get",
-      "title": "What the finished file is",
-      "body": "One MP4, timed to your own taps.",
+      "id": "who-its-for",
+      "title": "Who it is for",
+      "body": "Anyone who needs lyric text on screen without opening an editor.",
       "items": [
         {
-          "title": "Line-by-line display",
-          "body": "Each line appears when you set it to begin and stays until the next line takes over. The timings you tapped are the timings that render."
+          "title": "Musicians and labels",
+          "body": "A clean lyric video for a release, made in an afternoon instead of a week of timeline work."
         },
         {
-          "title": "No watermark",
-          "body": "The MP4 carries no overlay, badge or corner mark of any kind. What you timed is what plays."
+          "title": "Church, karaoke and classroom screens",
+          "body": "Word-for-word lines that change exactly on the beat, for a projector or a stream."
         },
         {
-          "title": "Your audio stays yours",
-          "body": "The song is read from your own file on your device. It never leaves the browser during the whole render."
+          "title": "Social clips",
+          "body": "Quote videos and captioned snippets where the timing matters more than the effects."
         }
       ]
     },
     {
-      "id": "who-this-suits",
-      "title": "Who this suits",
-      "body": "A quick lyric video for a song you are releasing, a rehearsal track for a choir, or a caption-style clip for a lesson: anyone who has the lyrics and the audio and just needs the two locked together, without learning an editing timeline."
-    },
-    {
-      "id": "back-to-the-tool",
-      "title": "Ready when you are",
-      "body": "The tool is at the top of this page, and it is free to run as many times as you like."
+      "id": "details",
+      "title": "What you get",
+      "body": "Plain facts about the output.",
+      "items": [
+        {
+          "title": "MP4, no watermark",
+          "body": "The download is a standard MP4 that plays everywhere, with nothing stamped on it."
+        },
+        {
+          "title": "Your audio stays local",
+          "body": "The song you load is processed on your device and never uploaded, the same as the frame tool."
+        },
+        {
+          "title": "Free, and what Pro adds",
+          "body": "Rendering here is free on your device, with no meter we run. Pro plans only add cloud processing for files a browser cannot hold."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Does the lyric video have a watermark?",
-      "answer": "No. The MP4 you download has no watermark, badge or overlay on any frame. The site is free to use and does not mark the output."
+      "question": "Is the lyric video really free and watermark-free?",
+      "answer": "Yes. Pasting lyrics, timing each line, rendering and the MP4 download are all free, with no watermark and no account. Rendering runs on your own device, so there is no usage limit to worry about."
     },
     {
-      "question": "What file do I get?",
-      "answer": "An MP4 video file, rendered in your browser and downloaded straight to your device. Each lyric line appears at the start time you set for it, in the order you pasted the rows."
+      "question": "How do I set the timing for each line?",
+      "answer": "Play the song and tap at the moment each line begins; the tool records that line's start time. You can also type timestamps manually, and you can re-time a single line later without redoing the others."
     },
     {
-      "question": "How do I time the lines to the song?",
-      "answer": "Play the song and tap at the moment each line begins, or type the start time in by hand. You can tap every line in one pass and then correct individual lines afterwards; both methods write the same timing value."
+      "question": "What format is the download?",
+      "answer": "A standard MP4 with no watermark, ready to upload to any platform. The audio you loaded stays on your device throughout, because rendering happens in your browser."
     },
     {
-      "question": "Is my song or anything else uploaded to a server?",
-      "answer": "No. The audio file and the lyrics stay in your browser for the whole job, including the render. Nothing is sent anywhere, and no account is needed."
+      "question": "Can I use this for the whole song, not just a clip?",
+      "answer": "Yes, for songs your browser can load and hold while rendering. Very long tracks or huge audio files may strain a browser tab; the [frame extraction tool](/) and the [pricing page](/pricing/) explain where paid cloud processing takes over."
     }
   ],
   "schema": {
@@ -88,10 +92,11 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "@id": "https://framefromvideo.com/lyric-video-maker/#tool",
         "name": "Lyric Video Maker – Extract Frame From Video At Timestamp",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
         "url": "https://framefromvideo.com/lyric-video-maker/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -99,41 +104,13 @@
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does the lyric video have a watermark?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The MP4 you download has no watermark, badge or overlay on any frame."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What file do I get?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "An MP4 video file, rendered in your browser and downloaded straight to your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I time the lines to the song?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Play the song and tap at the moment each line begins, or type the start time in by hand."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my song or anything else uploaded to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The audio file and the lyrics stay in your browser for the whole job, including the render."
-            }
-          }
-        ]
+        "@type": "WebPage",
+        "@id": "https://framefromvideo.com/lyric-video-maker/",
+        "url": "https://framefromvideo.com/lyric-video-maker/",
+        "name": "Lyric Video Maker – Free Online, No Watermark, MP4 Download",
+        "about": {
+          "@id": "https://framefromvideo.com/lyric-video-maker/#tool"
+        }
       }
     ]
   }

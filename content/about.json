@@ -1,44 +1,71 @@
 {
   "title": "About Extract Frame From Video At Timestamp",
-  "description": "Who runs Extract Frame From Video At Timestamp, how its frame extractor and lyric video maker work, and what they deliberately do not do.",
-  "h1": "About this site",
-  "heroText": "Extract Frame From Video At Timestamp is an independent site run by its owner. It does two small jobs well: pulling a single frame out of a video at a time you name, and turning pasted lyrics into a line-by-line video with the [lyric video maker](/lyric-video-maker/).",
+  "description": "Who runs Extract Frame From Video At Timestamp, how the frame grabber and lyric video maker work, and where your video goes when you use them.",
+  "h1": "About Extract Frame From Video At Timestamp",
+  "heroText": "This site is a small set of browser tools for people who work with video frames: grab a single frame at an exact timestamp, batch extract frames on an interval, or turn lyrics into a video. Everything here runs in your browser.",
   "ctas": [
     {
-      "label": "Try the frame extractor",
+      "label": "Try the frame grabber",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-a-result-is-made",
-      "title": "How a result is made",
-      "body": "Both tools run in your browser. You open a file from your own device, the work happens locally, and the result — a PNG at the video's original resolution, or a finished MP4 — downloads straight back to you. Nothing is uploaded, which is also why a heavy file on an old phone can be slow: the device does the decoding. The [privacy page](/privacy/) sets out what this means in full."
+      "id": "who",
+      "title": "What this site is",
+      "body": "Extract Frame From Video At Timestamp is an independent site run by its owner. It exists because grabbing one clean frame at a precise time — a video screenshot at full resolution — is still awkward in most video players, and because pasting a command into a terminal should not be the only way to batch extract frames."
     },
     {
-      "id": "what-it-does-not-do",
+      "id": "how",
+      "title": "How results are made",
+      "body": "The free tools read the video file you choose on your own device. The frame seek, the decode of surrounding frames, and the ZIP packing of a batch run all happen in your browser; the file is never uploaded. A single frame saves as a native-size PNG, and a batch saves as a PNG set inside a zip file. The lyric video maker renders line by line in the same way and downloads an MP4 with no watermark.",
+      "items": [
+        {
+          "title": "Works from a local file",
+          "body": "You pick the video from your device; there is no upload and no account needed before the first use."
+        },
+        {
+          "title": "Precise frame stepping",
+          "body": "After seeking to your timestamp, you can step through adjacent decoded frames and the requested and actual frame times are shown separately."
+        },
+        {
+          "title": "Browser requirements",
+          "body": "A recent desktop browser such as Chrome or Edge handles large video files best; very large files may be slow to decode on modest machines."
+        }
+      ]
+    },
+    {
+      "id": "limits",
       "title": "What it does not do",
-      "body": "It does not edit videos, cut clips, convert formats or host anything. If command-line control is what you want, the [FFmpeg guide](/ffmpeg-extract-frame/) covers that route instead. A frame comes out as a PNG; a lyric video comes out as an MP4. If a job needs more than that, a video editor is the right tool."
+      "body": "By choice, the site does not edit, trim, or re-encode your video beyond the frame captures and the lyric render, and it does not fetch frames from streaming platforms. It also does not produce the frame captures in the cloud for free: the free path is your device, and the paid plans rent server rendering when your machine is too slow.",
+      "image": {
+        "src": "/images/slots/about-how.png",
+        "alt": "A video frame captured at an exact timestamp shown at native PNG size",
+        "credit": "Illustration made for this site",
+        "sourceUrl": "https://framefromvideo.com/"
+      }
     },
     {
-      "id": "who-runs-it",
-      "title": "Who runs it",
-      "body": "An independent site, run by its owner, with no company behind it. Questions and corrections go through the contact page and are read by the same person who fixes the tools."
+      "id": "runby",
+      "title": "Who runs it and how to reach them",
+      "body": "The site is run independently by its owner, with no company behind it. Questions, bug reports and billing matters go through the contact page; every message lands in the owner's own mailbox next to the form. The free tools stay free to use on your own device; the paid plans only add server-side rendering for files your machine cannot decode. For costs, see the pricing page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About this site",
-    "author": {
-      "@type": "Organization",
-      "name": "Extract Frame From Video At Timestamp"
-    },
+    "@type": "WebPage",
+    "name": "About Extract Frame From Video At Timestamp",
+    "url": "https://framefromvideo.com/about/",
     "publisher": {
       "@type": "Organization",
-      "name": "Extract Frame From Video At Timestamp"
-    },
-    "url": "https://framefromvideo.com/about/"
+      "name": "Extract Frame From Video At Timestamp",
+      "url": "https://framefromvideo.com/"
+    }
   }
 }

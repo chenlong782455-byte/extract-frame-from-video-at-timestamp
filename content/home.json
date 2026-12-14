@@ -1,179 +1,168 @@
 {
-  "title": "Extract Frame From Video At Timestamp | Free PNG Tool",
-  "description": "Extract a frame from your video at an exact timestamp in your browser. Step frame by frame, save a native-size PNG, no upload and no sign-up. Free.",
-  "h1": "Extract frame from video at timestamp — save the exact PNG",
-  "heroText": "You know the moment — 1:23.450, the second the chart appears in your screen recording. This free tool opens your local video in the browser, seeks to the timestamp you type, lets you step frame by frame to the exact one, and saves it as a PNG at the video's native size. Nothing is uploaded: the video never leaves your device.",
+  "title": "Extract Frame From Video at Timestamp – Free, No Upload",
+  "description": "Extract a frame from any local video at an exact timestamp in your browser. Full-resolution PNG, batch ZIP, nothing uploaded, no account — free.",
+  "h1": "Extract frame from video at timestamp",
+  "heroText": "Paste nothing, upload nothing: pick a local video, type the timecode, and save that exact frame as a full-resolution PNG — right here in your browser, free, with no sign-up. Need many frames at once? Extract them in a batch and download a ZIP.",
   "ctas": [
     {
       "label": "Extract a frame now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, all on this page, all on your machine. The video is decoded in your browser, so the frame you save is the frame the file actually contains.",
+      "body": "Three steps, all on your device. The video never leaves your browser while you work.",
       "steps": [
         {
-          "title": "Open your video",
-          "body": "Pick a file from your device. Common browser-playable formats such as MP4, MOV and WebM work. The tool reads the video duration and resolution as soon as the file opens."
+          "title": "Open a local video",
+          "body": "Click to choose a file or drop it onto the page. MP4, WebM and other formats your browser can decode load straight in."
         },
         {
-          "title": "Type the timestamp",
-          "body": "Enter the moment you want in hours, minutes, seconds and milliseconds, or scrub to it. The player seeks straight to that time instead of you hunting through the timeline."
+          "title": "Seek to the timestamp",
+          "body": "Type a timecode like 00:04:17.500, or scrub and step through adjacent decoded frames to land on the exact one you want."
         },
         {
-          "title": "Step frame by frame",
-          "body": "Move one frame forward or back until the picture is exactly right. A frame at 30 fps lasts about 33 milliseconds, so single-frame steps land where a slider cannot."
+          "title": "Save the frame",
+          "body": "Export the selected frame as a native-size PNG. When the video reports exact frame times, the requested and the actual time are shown separately so you know precisely which frame you saved."
         },
         {
-          "title": "Save the PNG",
-          "body": "Download the selected frame as a PNG at the video's own pixel size — a 1080p source gives a 1920 × 1080 image, with no upscaling and no recompression."
+          "title": "Or grab a whole batch",
+          "body": "From the same loaded video, extract frames at a fixed interval, a fixed count, or a pasted list of timestamps, then download them all as a ZIP."
         }
       ]
     },
     {
-      "id": "timestamp-and-frame",
-      "title": "The timestamp you asked for, the frame you actually get",
-      "body": "Video frames are stored at fixed intervals, so the time you type rarely lands exactly on one. Each frame carries its own timestamp, so the tool can tell you which frame it really picked.",
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "One clear frame, pulled in seconds, no editing software opened.",
       "items": [
         {
-          "title": "Requested and actual, shown separately",
-          "body": "The result shows the time you asked for and the actual frame time side by side. When the browser cannot read a frame's real timestamp, it says so instead of guessing."
+          "title": "Thumbnails",
+          "body": "Hunt through a video for the expression or moment that makes people click, at full resolution."
         },
         {
-          "title": "Timestamped filename",
-          "body": "The saved file's name includes the frame time, like frame_00m15s420ms.png, so frames from the same recording stay in order in your folder."
+          "title": "Tutorial and documentation images",
+          "body": "Show the exact screen state at a given second instead of a blurry phone photo of your monitor."
         },
         {
-          "title": "Frames carry their own clock",
-          "body": "Decoded frames come with a timestamp in microseconds, which is what makes exact seeking possible in the browser — see [the browser frame-timing documentation](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API)."
-        }
-      ],
-      "table": {
-        "caption": "What the tool reports for each frame",
-        "columns": [
-          "Field",
-          "What it tells you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Requested time",
-              "The timestamp you typed"
-            ],
-            "status": "working",
-            "recordKey": "home-requested-time",
-            "evidenceRefs": [
-              "ev_165"
-            ],
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Actual frame time",
-              "The stored timestamp of the frame the decoder returned, when the browser exposes it"
-            ],
-            "status": "working",
-            "recordKey": "home-actual-frame-time",
-            "evidenceRefs": [
-              "ev_165"
-            ],
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Frame size",
-              "Native pixel size of the source video, unchanged"
-            ],
-            "status": "working",
-            "recordKey": "home-frame-size",
-            "evidenceRefs": [
-              "ev_165"
-            ],
-            "observedAt": "2026-12-03"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      }
-    },
-    {
-      "id": "compatibility",
-      "title": "What it handles, and what it won't pretend to",
-      "body": "The tool works on videos your browser can decode, including long screen recordings opened as one local file — no trimming first. When a file cannot be decoded, it says so plainly.",
-      "items": [
-        {
-          "title": "Long recordings, no trimming",
-          "body": "Open the full recording and seek anywhere in it. Some online extractors cap uploads at 20 MB and ask you to trim first ([AT USE's extractor page](https://at-use.com/tools/video-frame-extractor), read 2026-12-03); here the file stays on your device, so size limits like that do not apply."
+          "title": "Storyboard and reference frames",
+          "body": "Pull a keyframe or two from rushes to plan a cut, a colour grade or an animation cycle."
         },
         {
-          "title": "Codec decides, not the extension",
-          "body": "An MP4 extension does not guarantee the codec inside is playable. If your browser cannot decode the file, the tool tells you, and a command-line guide to extracting a frame at a timestamp is the fallback."
-        },
-        {
-          "title": "Honest limits",
-          "body": "No cloud rendering, no batch sweeps of every Nth frame, no enhancement of a soft source. A 720p recording gives you a 720p frame — the file sets the ceiling."
+          "title": "Material reuse",
+          "body": "Turn a long recording into a handful of stills you can drop into slides, blog posts or design files."
         }
       ]
     },
     {
-      "id": "who-this-is-for",
-      "title": "Built for tutorial writers and anyone naming a moment",
-      "body": "If you write software tutorials from screen recordings, you already know the time each step happens. The workflow is: record once, then pull each documented step as a still you can check — the [FFmpeg timestamp guide](/ffmpeg-extract-frame/) shows the exact commands for those times.",
+      "id": "formats",
+      "title": "Formats and frame accuracy",
+      "body": "What you get, and how exact it is.",
       "items": [
         {
-          "title": "Tutorial and documentation shots",
-          "body": "Grab the exact interface state a help article needs, with the timestamp in the filename to prove which frame it came from."
+          "title": "PNG output",
+          "body": "Frames save as PNG, a lossless format — no JPG compression artifacts added to a frame you may crop or sharpen later."
         },
         {
-          "title": "Thumbnails and slides",
-          "body": "Pull one expression or title card from a webinar or keynote recording without scrubbing the timeline by eye."
+          "title": "Native resolution",
+          "body": "A 4K video gives you a 3840×2160 frame: the image is the video's own size, not a preview scaled down."
         },
         {
-          "title": "Beyond stills",
-          "body": "The same line-by-line timing idea runs the site's [lyric video maker](/lyric-video-maker/), which renders a lyric video from your own timestamps."
+          "title": "Frame rate and stepping",
+          "body": "The tool reads the video's frame rate and steps through decoded frames one by one, so a timecode halfway between two frames still lands you on a real frame, with both times shown."
+        },
+        {
+          "title": "Image sequence export",
+          "body": "A batch run is an image sequence with numbered files inside one ZIP, ready to drop into any editor that takes stills."
         }
       ]
     },
     {
-      "id": "grab-your-frame",
-      "title": "Grab your frame",
-      "body": "Open your video and pull the frame you came for."
+      "id": "privacy",
+      "title": "Your video stays on your device",
+      "body": "The free tool runs entirely in your browser. Your file is decoded locally and is never uploaded to any server — you can extract frames with the network cable unplugged.",
+      "items": [
+        {
+          "title": "No account, no counter",
+          "body": "No sign-in, no usage count, no watermark. Use it as often as the job needs."
+        },
+        {
+          "title": "What the paid plans change",
+          "body": "Pro plans sell cloud processing for files too big for a browser. That is a separate, optional service: it sends your video to a server, and only people who choose it use it."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Honest limits",
+      "body": "What a browser tool cannot do, said plainly.",
+      "items": [
+        {
+          "title": "Browser memory",
+          "body": "Very large files (multi-gigabyte recordings) may not fit in a browser tab. The free path stays free; the Pro plan moves those files to the cloud instead."
+        },
+        {
+          "title": "Decodable formats",
+          "body": "If your browser cannot decode a codec, the file will not load. MP4/H.264, WebM and most common camera formats work in current Chrome, Edge and Firefox."
+        },
+        {
+          "title": "No streaming sites",
+          "body": "This tool works on files you open locally. It does not and will not pull frames from YouTube or other platforms."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "body": "Short answers to the questions people ask before their first export."
     }
   ],
   "faq": [
     {
-      "question": "Is my video uploaded anywhere?",
-      "answer": "No. The video is opened from your device and decoded in your browser; the frame is saved by your browser as a local download. No video file, frame image or frame time is sent to the site."
+      "question": "How do I extract a frame from a video at an exact timestamp?",
+      "answer": "Open the video in the tool above, type the timestamp (for example 00:04:17.500), and save the frame as a PNG. Because frames are decoded locally, you can also step one frame at a time until the picture is exactly right. Nothing uploads; the whole job runs in your browser and takes a few seconds."
     },
     {
-      "question": "Why is the saved frame not exactly at the time I typed?",
-      "answer": "Frames exist only at fixed intervals, so your timestamp usually falls between two of them. The tool shows the actual frame time of the frame it picked next to the time you requested, so you can verify the result."
+      "question": "Is it really free, and is there a watermark?",
+      "answer": "Yes: single frames, batch ZIP and the lyric video maker are free, at native resolution, with no watermark and no sign-in. The only paid thing on this site is the Pro plan, cloud processing for videos too big for a browser, sold on the [pricing page](/pricing/)."
     },
     {
-      "question": "How precise is frame-by-frame stepping?",
-      "answer": "One step moves exactly one decoded frame. At 30 frames per second that is about 33 milliseconds per step; at 60 fps, about 17. Precision is set by the video's frame rate, not by the tool."
+      "question": "Can I extract multiple frames at once?",
+      "answer": "Yes. From one loaded video you can extract a batch at a fixed interval (say one frame every 2 seconds), a fixed count, or from a pasted list of timestamps. The frames arrive as a ZIP, numbered so they stay in order as an image sequence."
     },
     {
-      "question": "Which file formats can I open?",
-      "answer": "Formats your browser can decode: typically MP4 with H.264, MOV and WebM. The codec inside the file decides, not the extension. If a file will not decode, the command-line guide is the fallback."
+      "question": "What video formats work?",
+      "answer": "Anything your browser can decode: MP4 (H.264), WebM and most common camera formats in current Chrome, Edge and Firefox. The output is always a lossless PNG at the video's native size. Exotic codecs are the main thing that will not load."
     },
     {
-      "question": "Is the tool free?",
-      "answer": "Frame extraction is free and needs no account. A paid plan adds a workflow for people who deliver screenshot sets from recordings regularly; see the [pricing page](/pricing/) for details."
+      "question": "How accurate is the timestamp, frame-wise?",
+      "answer": "The tool reads the video's frame rate and seeks within it, stepping through decoded frames around your timecode. When exact frame times are available, the requested and the actual frame time are shown separately, so you always know which frame you saved."
     },
     {
-      "question": "Does it extract frames from long screen recordings?",
-      "answer": "Yes. Open the full recording as a local file and seek to any point in its duration. Because the video never leaves your device, there is no upload size cap to work around."
+      "question": "How is this different from ffmpeg?",
+      "answer": "ffmpeg is the classic command-line way to grab frames, and it is excellent once you know the flags. If you would rather click than type, this tool does the same job for one video in your browser — see the [FFmpeg-style frame grab page](/ffmpeg-extract-frame/) for the comparison, and the [lyric video maker](/lyric-video-maker/) if your job is lyrics, not frames."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://framefromvideo.com/#website",
+        "url": "https://framefromvideo.com/",
+        "name": "Extract Frame From Video At Timestamp"
+      },
+      {
         "@type": "SoftwareApplication",
+        "@id": "https://framefromvideo.com/#tool",
         "name": "Extract Frame From Video At Timestamp",
         "url": "https://framefromvideo.com/",
         "applicationCategory": "MultimediaApplication",
@@ -185,57 +174,16 @@
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is my video uploaded anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The video is opened from your device and decoded in your browser; the frame is saved by your browser as a local download."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why is the saved frame not exactly at the time I typed?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Frames exist only at fixed intervals, so the tool shows the actual frame time of the frame it picked next to the time you requested."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How precise is frame-by-frame stepping?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One step moves exactly one decoded frame: about 33 milliseconds at 30 fps, about 17 at 60 fps."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which file formats can I open?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Formats your browser can decode: typically MP4 with H.264, MOV and WebM."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the tool free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Frame extraction is free and needs no account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it extract frames from long screen recordings?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Open the full recording as a local file and seek to any point in its duration."
-            }
-          }
-        ]
+        "@type": "WebPage",
+        "@id": "https://framefromvideo.com/",
+        "url": "https://framefromvideo.com/",
+        "name": "Extract Frame From Video at Timestamp – Free, No Upload",
+        "isPartOf": {
+          "@id": "https://framefromvideo.com/#website"
+        },
+        "about": {
+          "@id": "https://framefromvideo.com/#tool"
+        }
       }
     ]
   }

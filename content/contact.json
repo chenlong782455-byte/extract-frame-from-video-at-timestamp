@@ -1,57 +1,56 @@
 {
-  "title": "Video frame extractor support – Extract Frame From Video At Timestamp",
-  "description": "Reach the site through the message form: report a wrong frame, a lyric video that misbehaves, a billing question, or a privacy request. Tell us what you sent in.",
-  "h1": "Support",
-  "heroText": "Write through the form on this page. A real person reads every message — usually the site's owner — and answers in a few days.",
+  "title": "Contact Extract Frame From Video At Timestamp",
+  "description": "Report a wrong frame result, ask about a paid plan, or request deletion of your data. Messages reach the owner directly through the form.",
+  "h1": "Contact",
+  "heroText": "Use the form below to reach the site's owner. Messages go to the owner's own mailbox beside the form and are read in the order they arrive.",
   "ctas": [
     {
-      "label": "Use the free tools",
-      "href": "/",
+      "label": "Ask about Pro plans",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Four kinds of message are useful, each with the details that make it answerable.",
-      "items": [
-        {
-          "title": "A result that looks wrong",
-          "body": "Say what you opened, the requested timestamp or line timing, and what you expected instead. A screenshot of the frame you got helps most."
-        },
-        {
-          "title": "A missing feature",
-          "body": "Say the job you were trying to finish. Feature requests are weighed against the site's promise of two small jobs done well."
-        },
-        {
-          "title": "A billing question",
-          "body": "Include the date and the amount of the charge. Questions about the [Workflow plan](/pricing/), cancelling or refunds all come here."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed. Files are never uploaded in the first place, so most requests concern a paid account."
-        }
-      ]
+      "id": "report",
+      "title": "A result that looks wrong",
+      "body": "If a captured frame, a batch run or a lyric render came out wrong, describe it through the form and include the video format (for example MP4 or webm), the timestamp you asked for, and the result you expected. A screenshot of what you got helps."
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "General video editing questions, FFmpeg installations on your machine, and copyright questions about material you do not own are outside what this site can answer. The [FFmpeg guide](/ffmpeg-extract-frame/) covers the command's own behaviour."
+      "id": "billing",
+      "title": "Plans and billing",
+      "body": "For a question about a paid plan, the monthly cloud frame allowance, or a charge, mention which plan and roughly when you paid. See the pricing page for current plans and the refund page for refund terms."
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy and deletion",
+      "body": "To ask what is stored about you or to have your contact messages deleted, say which address you wrote from and send the request through the same form."
+    },
+    {
+      "id": "limits-of-help",
+      "title": "What the site cannot help with",
+      "body": "The site cannot recover a video file you lost, remove rights holders' material from videos, or give legal advice about footage you do not own. The owner reads messages personally, usually within a few days; there is no phone support and no chat."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What can this site not help with?",
+      "answer": "The site cannot recover a video file you lost, remove rights holders' material from videos, or give legal advice about footage you do not own. For feature requests and everything else, the form is the right channel."
+    },
+    {
+      "question": "When will I get an answer?",
+      "answer": "The owner reads messages personally, usually within a few days. There is no phone support and no chat."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Support",
-    "author": {
-      "@type": "Organization",
-      "name": "Extract Frame From Video At Timestamp"
-    },
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://framefromvideo.com/contact/",
     "publisher": {
       "@type": "Organization",
-      "name": "Extract Frame From Video At Timestamp"
-    },
-    "url": "https://framefromvideo.com/contact/"
+      "name": "Extract Frame From Video At Timestamp",
+      "url": "https://framefromvideo.com/"
+    }
   }
 }

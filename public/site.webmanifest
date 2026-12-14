@@ -1,7 +1,7 @@
 {
   "name": "Extract Frame From Video At Timestamp",
   "short_name": "Extract Frame From Video",
-  "description": "Extract frames at exact timestamps and make line-by-line lyric videos, free in your browser. Files never leave your device.",
+  "description": "Extract a frame from any local video at an exact timestamp in your browser. Original-resolution PNG or JPG, batch ZIP, free with no cap - nothing uploads.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#1a140d",

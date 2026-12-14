@@ -2,18 +2,15 @@
   "available": [
     "/images/handoff.png",
     "/images/vision-manifest.json",
-    "/images/entities/home-requested-time.svg",
-    "/images/entities/home-actual-frame-time.svg",
-    "/images/entities/home-frame-size.svg",
-    "/images/entities/projects.svg",
-    "/images/entities/naming-presets.svg",
-    "/images/entities/delivery-records-per-month.svg",
-    "/images/entities/checklist-exports-per-month.svg",
-    "/images/entities/monthly-price.svg",
-    "/images/entities/opt-ss.svg",
-    "/images/entities/opt-i.svg",
-    "/images/entities/opt-frames.svg",
-    "/images/entities/opt-out.svg"
+    "/images/entities/price-row.svg",
+    "/images/entities/quota-row.svg",
+    "/images/entities/size-row.svg",
+    "/images/entities/length-row.svg",
+    "/images/entities/queue-row.svg",
+    "/images/entities/device-row.svg"
   ],
-  "missing": []
+  "missing": [
+    "/images/slots/about-how.png",
+    "/images/slots/privacy-lane.png"
+  ]
 }
