@@ -36,44 +36,67 @@ export function LegalPageBody({
       body: string;
       items?: { title: string; body: string }[];
     }>;
+    faq?: { question: string; answer: string }[];
   };
 }): ReactNode {
   const c = content;
   const primaryCta = c.ctas?.find((cta) => cta.primary);
+  const secondaryCta = c.ctas?.find((cta) => !cta.primary);
   return (
-    <>
-      <header className="page-head">
+    <div className="ss-doc">
+      <header className="ss-doc-head">
         <h1>{c.h1}</h1>
-        <p className="lede">{c.heroText}</p>
+        <p className="ss-doc-lede">{c.heroText}</p>
       </header>
       {c.sections.map((s) => (
-        <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+        <section key={s.id} id={s.id} className="ss-sec" aria-labelledby={`${s.id}-h`}>
           <h2 id={`${s.id}-h`}>{s.title}</h2>
           {s.body ? (
-            <p className="prose" style={{ maxWidth: "70ch" }}>
+            <p className="ss-doc-prose">
               <InlineText text={s.body} />
             </p>
           ) : null}
           {s.items?.length ? (
-            <ul className="itemlist">
+            <div className="ss-sec-grid">
               {s.items.map((it) => (
-                <li key={it.title}>
+                <div key={it.title} className="ss-cell">
                   <h3>{it.title}</h3>
-                  <p className="prose" style={{ maxWidth: "65ch" }}>
+                  <p className="ss-doc-prose">
                     <InlineText text={it.body} />
                   </p>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           ) : null}
         </section>
       ))}
-      {primaryCta ? (
-        <p className="cta-inline" style={{ marginTop: "clamp(24px, 4vw, 40px)" }}>
-          <Link className="btn-secondary" href={primaryCta.href}>{primaryCta.label}</Link>
-        </p>
+      {c.faq?.length ? (
+        <section className="ss-sec" aria-label="Frequently asked questions">
+          {c.faq.map((qa) => (
+            <details key={qa.question} className="ss-faq-item">
+              <summary>{qa.question}</summary>
+              <p className="ss-doc-prose">
+                <InlineText text={qa.answer} />
+              </p>
+            </details>
+          ))}
+        </section>
       ) : null}
-    </>
+      {primaryCta || secondaryCta ? (
+        <div className="ss-end">
+          {primaryCta ? (
+            <Link className="ss-primary" href={primaryCta.href}>
+              {primaryCta.label}
+            </Link>
+          ) : null}
+          {secondaryCta ? (
+            <Link className="quiet-link" href={secondaryCta.href}>
+              {secondaryCta.label}
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
   );
 }
 

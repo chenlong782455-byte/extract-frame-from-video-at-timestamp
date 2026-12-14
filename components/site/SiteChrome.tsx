@@ -1,108 +1,104 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import type { SiteConfig } from "@/lib/site-config";
-import { recordSiteEvent, installShipsiteFunnel } from "@/lib/site-events";
-
 /**
  * The site's chrome: header and footer, drawn from the approved home comp
- * (amber cutting room) and the site config passed by each page as `config`.
- * A client component so aria-current tracks the real route via usePathname.
- * The phone menu is a <details> drawer.
+ * (warm charcoal, amber accent). The geometry — the sticky bar, the phone
+ * drawer, the footer columns — is the layout kit's (components/Layout.tsx
+ * Header/Footer); this file only supplies the site's own links and marks
+ * from lib/site-config.json. Measurement (page_view, price_view, the tool
+ * steps and the selling funnel) is mounted once by the kit's Header/Footer
+ * through SiteEvents, so this file adds none.
  */
 
-const guides = [
-  { label: "FFmpeg guide", href: "/ffmpeg-extract-frame/" },
-  { label: "About", href: "/about/" },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "@/lib/site-config";
+import { Brand, Footer, Header } from "@/components/Layout";
 
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
-  const pathname = usePathname();
-  const current = currentPath ?? pathname;
-  const nav = config.nav;
-  // First-party measurement: one page_view per route, price_view on the
-  // pricing pages. The helper forwards each to Clarity as a funnel step.
-  useEffect(() => {
-    // The selling funnel's one delegate: reads the data-shipsite-paywall and
-    // data-shipsite-cta marks and reports paywall_shown and cta_click through
-    // the same helper (installed once; it guards itself per page load).
-    installShipsiteFunnel((name, props) => recordSiteEvent(name, props));
-    const path = typeof current === "string" ? current : "";
-    if (!path || !path.startsWith("/")) return;
-    recordSiteEvent("page_view", { path });
-    if (path.startsWith("/pricing")) recordSiteEvent("price_view", { path });
-  }, [current]);
+type NavItem = { label: string; href: string };
+
+type ChromeConfig = {
+  brandLogo?: string;
+  nav?: NavItem[];
+  navGroups?: Array<{ label: string; items?: NavItem[] }>;
+  footerGroups?: Array<{ title: string; links: NavItem[] }>;
+  footerNote?: string;
+};
+
+const BRAND_NAME = "Frame from Video";
+
+function chromeConfig(config: SiteConfig): ChromeConfig {
+  return config as unknown as ChromeConfig;
+}
+
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const routePath = usePathname();
+  const path = currentPath ?? routePath;
+  const cfg = chromeConfig(config);
+  const current = (href: string) => (path === href ? "page" : undefined);
+  const guides = cfg.navGroups?.[0]?.items ?? [];
   return (
-    <header className="site-header">
-      <div className="wrap site-header-row">
-        <div className="row" style={{ position: "relative" }}>
-          <Link href="/" className="brand">
-            {config.brandLogo ? (
-              <img src={config.brandLogo} alt="" width={28} height={28} className="brand-logo" />
-            ) : null}
-            <strong>Frame from Video</strong>
-          </Link>
-          <nav className="site-nav" aria-label="Main">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={current === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <details className="chrome-group">
-              <summary className="site-nav summary-btn">Guides</summary>
-              <div className="drawer" style={{ position: "absolute", top: "calc(100% + 6px)", left: "auto", right: 0 }}>
-                {guides.map((g) => (
-                  <Link key={g.href} href={g.href} aria-current={current === g.href ? "page" : undefined}>
-                    {g.label}
-                  </Link>
-                ))}
-              </div>
-            </details>
-          </nav>
-          <details className="menu-btn">
-            <summary aria-label="Menu">Menu</summary>
-            <div className="drawer">
-              {[...nav, ...guides].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={current === item.href ? "page" : undefined}
-                >
+    <Header
+      brand={
+        <Brand
+          name={BRAND_NAME}
+          logo={
+            cfg.brandLogo ? (
+              <img src={cfg.brandLogo} alt="" width={28} height={28} />
+            ) : undefined
+          }
+        />
+      }
+      links={(cfg.nav ?? []).map((item) => (
+        <Link key={item.href} href={item.href} aria-current={current(item.href)}>
+          {item.label}
+        </Link>
+      ))}
+      group={
+        guides.length
+          ? {
+              label: cfg.navGroups?.[0]?.label ?? "Guides",
+              links: guides.map((item) => (
+                <Link key={item.href} href={item.href} aria-current={current(item.href)}>
                   {item.label}
                 </Link>
-              ))}
-            </div>
-          </details>
-        </div>
-      </div>
-    </header>
+              )),
+            }
+          : undefined
+      }
+    />
   );
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
+  const cfg = chromeConfig(config);
   return (
-    <footer className="site-footer">
-      <div className="wrap">
-        <div className="cols">
-          {(config.footerGroups ?? []).map((group) => (
-            <div key={group.title}>
-              <h3>{group.title}</h3>
-              {group.links.map((l) => (
-                <Link key={l.href} href={l.href}>
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          ))}
-        </div>
-        {config.footerNote ? <p className="note">{config.footerNote}</p> : null}
-      </div>
-    </footer>
+    <Footer
+      smallprint={
+        <>
+          {cfg.footerNote ? <p>{cfg.footerNote}</p> : null}
+          <p>© {new Date().getFullYear()} Frame from Video. All rights reserved.</p>
+        </>
+      }
+    >
+      {(cfg.footerGroups ?? []).map((group) => (
+        <nav key={group.title} aria-label={group.title}>
+          <h3>{group.title}</h3>
+          <ul>
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </Footer>
   );
 }

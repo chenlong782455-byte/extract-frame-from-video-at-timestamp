@@ -2,7 +2,11 @@
 // pipeline (compiled, hashed, and linked into the document head). PageRenderer
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
-// the site's recipe sheet.
+// the site's recipe sheet. The root layout therefore returns its children as
+// they come: wrapping them in <html>/<body> would nest a second document
+// inside PageRenderer's own and break hydration on every route (React #418,
+// seen live 2026-12-12). Fonts are not next/font here — PageRenderer links
+// the families from config.fontLinks, and app/globals.css names them.
 import "./globals.css";
 import AnalyticsTags from "@/components/AnalyticsTags";
 

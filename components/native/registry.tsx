@@ -7,10 +7,12 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
+import CookiesPage from "./CookiesPage";
 import FfmpegExtractFramePage from "./FfmpegExtractFramePage";
 import LyricVideoMakerPage from "./LyricVideoMakerPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -27,10 +29,12 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
+  "/cookies/": CookiesPage,
   "/ffmpeg-extract-frame/": FfmpegExtractFramePage,
   "/lyric-video-maker/": LyricVideoMakerPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/refund/": RefundPage,
   "/terms/": TermsPage,
 };
 

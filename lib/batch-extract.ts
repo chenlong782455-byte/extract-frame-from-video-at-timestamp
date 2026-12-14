@@ -4,6 +4,7 @@
 // element, capture each frame at native size as JPEG and zip them with
 // fflate. Nothing uploads; the ZIP is assembled in memory.
 import { zipSync } from "fflate";
+import { formatMessage } from "@/lib/ui-strings";
 
 export type BatchMode = "interval" | "count" | "list";
 
@@ -19,6 +20,7 @@ export type StampError = "interval" | "count" | "list";
 export function buildStamps(
   mode: BatchMode,
   input: { interval: number; count: number; list: string; duration: number; fps: number },
+  notes: { interval: string; count: string; list: string },
 ): StampPlan | { error: StampError } {
   const lastSafe = Math.max(input.duration - 1 / input.fps, 0);
   if (mode === "interval") {
@@ -29,7 +31,12 @@ export function buildStamps(
     const gaps = Math.max(stamps.length - 1, 0);
     return {
       stamps,
-      note: `${stamps.length} frames, ${gaps} steps of ${input.interval} s across ${input.duration.toFixed(1)} s`,
+      note: formatMessage(notes.interval, {
+        count: stamps.length,
+        steps: gaps,
+        interval: input.interval,
+        duration: input.duration.toFixed(1),
+      }),
     };
   }
   if (mode === "count") {
@@ -37,7 +44,7 @@ export function buildStamps(
     const step = input.duration / input.count;
     const stamps: number[] = [];
     for (let i = 0; i < input.count; i++) stamps.push(Math.min(i * step, lastSafe));
-    return { stamps, note: `${input.count} frames, one every ${step.toFixed(2)} s` };
+    return { stamps, note: formatMessage(notes.count, { count: input.count, step: step.toFixed(2) }) };
   }
   const seen = new Set<number>();
   const stamps: number[] = [];
@@ -55,7 +62,7 @@ export function buildStamps(
   }
   if (!stamps.length) return { error: "list" };
   stamps.sort((a, b) => a - b);
-  return { stamps, note: `${stamps.length} frames from your list` };
+  return { stamps, note: formatMessage(notes.list, { count: stamps.length }) };
 }
 
 // The file name a ZIP entry carries: source_at_HH-MM-SS.mmm.jpg
