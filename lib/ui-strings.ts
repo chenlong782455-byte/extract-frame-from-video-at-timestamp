@@ -92,7 +92,7 @@ const primary = {
   lyricTimeForLine: "Start time for line {n}",
   lyricBadTime: "Use a time like 1:23.5 or 83.5",
   lyricRerender: "Re-render with these times",
-  lyricTimesLabel: "Line start times — one per row, in the order of the lyrics (optional)",
+  lyricTimesLabel: "Start time for each line (optional)",
   lyricTimesPlaceholder: "0\n1:12.5\n2:30",
   lyricTimesHint: "Leave a row blank and that line keeps its even share of the song.",
   seekNotReady: "Load a video first",

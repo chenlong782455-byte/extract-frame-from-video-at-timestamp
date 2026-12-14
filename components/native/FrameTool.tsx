@@ -726,10 +726,12 @@ export default function FrameTool({
 
           <div className="ss-tool-part">
             <dl className="ss-readouts" data-frame-readout="">
-              <div className="readout">
-                <dt>{t.requestedTime}</dt>
-                <dd>{requested}</dd>
-              </div>
+              {requested !== t.readoutEmpty ? (
+                <div className="readout">
+                  <dt>{t.requestedTime}</dt>
+                  <dd>{requested}</dd>
+                </div>
+              ) : null}
               <div className={"readout" + (hasVideo ? "" : " empty")}>
                 <dt>{t.actualFrameTime}</dt>
                 <dd>{actual}</dd>

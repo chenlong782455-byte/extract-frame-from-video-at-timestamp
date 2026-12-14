@@ -18,15 +18,15 @@
       "steps": [
         {
           "title": "Paste the lyrics",
-          "body": "One line per row, in order. Blank lines are skipped, so you can paste straight from a lyrics sheet."
+          "body": "Blank lines are skipped, so you can paste straight from a lyrics sheet."
         },
         {
           "title": "Time each line",
-          "body": "Play the song and tap while each line starts, or type the timestamps by hand. Adjust any line later without redoing the rest."
+          "body": "Or type the timestamps by hand, and adjust any line later without redoing the rest."
         },
         {
           "title": "Render and download",
-          "body": "The video renders line by line in your browser, then downloads as an MP4 — no watermark, no sign-in, no upload."
+          "body": "The finished MP4 lands in your downloads the moment the render completes."
         }
       ]
     },

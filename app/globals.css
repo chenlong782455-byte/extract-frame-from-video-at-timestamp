@@ -373,6 +373,37 @@ progress::-moz-progress-bar { background: var(--accent); }
 .ss-faq-item[open] summary { color: var(--accent); }
 .ss-faq-item > div, .ss-faq-item p { color: var(--text-dim); padding-block: 0 16px; }
 
+/* ── Figures drawn in code: each shows what its section's copy says ───────── */
+
+.ss-figure {
+  margin: var(--ss-group) 0 0;
+  padding: var(--space-m);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ss-figure > svg { display: block; width: 100%; height: auto; }
+.ss-figure figcaption {
+  margin: var(--space-xs-s) 0 0;
+  max-inline-size: var(--ss-measure);
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.ss-figure text { fill: var(--text); font-size: 16px; font-weight: 600; }
+.ss-figure .fx-sub { fill: var(--text-dim); font-size: 12px; font-weight: 400; }
+.ss-figure .fx-mono { font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.ss-figure .fx-accent-text { fill: var(--accent); }
+.ss-figure .fx-box { fill: var(--surface-alt); stroke: var(--line); }
+.ss-figure .fx-accent { fill: var(--surface-alt); stroke: var(--accent); }
+.ss-figure .fx-inner { fill: none; stroke: var(--line); }
+.ss-figure .fx-flow line { stroke: var(--text-dim); stroke-width: 1.5; }
+.ss-figure .fx-flow polygon { fill: var(--text-dim); }
+.ss-figure .fx-dash line { stroke-dasharray: 5 5; }
+.ss-figure .fx-cross line { stroke: var(--danger); stroke-width: 2.5; }
+.ss-figure .fx-dot { fill: var(--line); }
+.ss-figure .fx-line { stroke: var(--line); }
+.ss-quick-table caption { text-align: left; color: var(--text-dim); padding: 0 0 10px; }
+
 /* plan cards on the pricing page */
 .plan-card {
   background: var(--surface);
