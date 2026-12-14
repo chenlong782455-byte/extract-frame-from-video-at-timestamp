@@ -530,6 +530,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 .ss-doc-prose { margin: 0; max-width: 74ch; line-height: 1.65; }
 a.ss-primary { text-decoration: none; }
 
+/* Tool hero: tighten the top padding so the whole loop, start button included,
+   fits the first screen at 1440x900 (P4). */
+.ss-hero:has(.ss-tool) { padding-block-start: 12px; }
+
 @media (max-width: 900px) {
   .ss-tool-body { grid-template-columns: 1fr; }
   .ss-sec-grid { grid-template-columns: 1fr; }
