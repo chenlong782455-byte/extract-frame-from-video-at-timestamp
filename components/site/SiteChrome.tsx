@@ -15,21 +15,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Footer, Header } from "@/components/Layout";
 
-type NavItem = { label: string; href: string };
-
-type ChromeConfig = {
-  brandLogo?: string;
-  nav?: NavItem[];
-  navGroups?: Array<{ label: string; items?: NavItem[] }>;
-  footerGroups?: Array<{ title: string; links: NavItem[] }>;
-  footerNote?: string;
-};
-
 const BRAND_NAME = "Frame from Video";
-
-function chromeConfig(config: SiteConfig): ChromeConfig {
-  return config as unknown as ChromeConfig;
-}
 
 export function SiteHeader({
   config,
@@ -40,22 +26,27 @@ export function SiteHeader({
 }) {
   const routePath = usePathname();
   const path = currentPath ?? routePath;
-  const cfg = chromeConfig(config);
   const current = (href: string) => (path === href ? "page" : undefined);
-  const guides = cfg.navGroups?.[0]?.items ?? [];
+  const guides = config.navGroups?.[0]?.items ?? [];
   return (
     <Header
       brand={
         <Brand
           name={BRAND_NAME}
           logo={
-            cfg.brandLogo ? (
-              <img src={cfg.brandLogo} alt="" width={28} height={28} />
+            config.brandLogo ? (
+              <img
+                src={config.brandLogo}
+                alt=""
+                width={28}
+                height={28}
+                className="brand-logo"
+              />
             ) : undefined
           }
         />
       }
-      links={(cfg.nav ?? []).map((item) => (
+      links={config.nav.map((item) => (
         <Link key={item.href} href={item.href} aria-current={current(item.href)}>
           {item.label}
         </Link>
@@ -63,7 +54,7 @@ export function SiteHeader({
       group={
         guides.length
           ? {
-              label: cfg.navGroups?.[0]?.label ?? "Guides",
+              label: config.navGroups?.[0]?.label ?? "Guides",
               links: guides.map((item) => (
                 <Link key={item.href} href={item.href} aria-current={current(item.href)}>
                   {item.label}
@@ -77,17 +68,16 @@ export function SiteHeader({
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  const cfg = chromeConfig(config);
   return (
     <Footer
       smallprint={
         <>
-          {cfg.footerNote ? <p>{cfg.footerNote}</p> : null}
+          {config.footerNote ? <p>{config.footerNote}</p> : null}
           <p>© {new Date().getFullYear()} Frame from Video. All rights reserved.</p>
         </>
       }
     >
-      {(cfg.footerGroups ?? []).map((group) => (
+      {(config.footerGroups ?? []).map((group) => (
         <nav key={group.title} aria-label={group.title}>
           <h3>{group.title}</h3>
           <ul>
