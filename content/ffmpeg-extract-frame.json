@@ -70,13 +70,47 @@
       "body": "The same handful of things go wrong with these recipes. The symptom usually names the flag.",
       "table": {
         "caption": "What goes wrong, why, and the flag that fixes it",
-        "columns": ["What you see", "Why it happens", "Fix"],
+        "columns": [
+          "What you see",
+          "Why it happens",
+          "Fix"
+        ],
         "rows": [
-          ["The frame is earlier than the timestamp", "-ss before -i seeks to the nearest keyframe, so on sparse keyframes decoding starts noticeably early", "Move -ss after -i for a frame-accurate seek (slower), or read the true time from the output as above"],
-          ["Output file is empty, or no frame is written", "The timecode sits past the video's end, or the clock format is out of range (75 in the minutes slot will not parse)", "Check Duration in the input header; write plain seconds (257.5) when a timecode keeps failing"],
-          ["The interval gives the wrong rhythm of frames", "fps=1/2 means one frame every two seconds — the fraction reads backwards to most people", "Keep the 1/every form straight; for one frame per second it is fps=1, for every two seconds fps=1/2"],
-          ["\"Unrecognized option\" or \"No such filter\"", "A mistyped flag, or an older ffmpeg build without that filter", "Run ffmpeg -filters and ffmpeg -h full to see what your build actually has, then update the binary if it is missing"],
-          ["The numbered sequence skips or overwrites files", "The %04d pattern collided with files already in the folder, or -frames:v capped the run early", "Write into a fresh folder, and remember -frames:v limits the output to exactly that many frames"]
+          {
+            "cells": [
+              "The frame is earlier than the timestamp",
+              "-ss before -i seeks to the nearest keyframe, so on sparse keyframes decoding starts noticeably early",
+              "Move -ss after -i for a frame-accurate seek (slower), or read the true time from the output as above"
+            ]
+          },
+          {
+            "cells": [
+              "Output file is empty, or no frame is written",
+              "The timecode sits past the video's end, or the clock format is out of range (75 in the minutes slot will not parse)",
+              "Check Duration in the input header; write plain seconds (257.5) when a timecode keeps failing"
+            ]
+          },
+          {
+            "cells": [
+              "The interval gives the wrong rhythm of frames",
+              "fps=1/2 means one frame every two seconds — the fraction reads backwards to most people",
+              "Keep the 1/every form straight; for one frame per second it is fps=1, for every two seconds fps=1/2"
+            ]
+          },
+          {
+            "cells": [
+              "\"Unrecognized option\" or \"No such filter\"",
+              "A mistyped flag, or an older ffmpeg build without that filter",
+              "Run ffmpeg -filters and ffmpeg -h full to see what your build actually has, then update the binary if it is missing"
+            ]
+          },
+          {
+            "cells": [
+              "The numbered sequence skips or overwrites files",
+              "The %04d pattern collided with files already in the folder, or -frames:v capped the run early",
+              "Write into a fresh folder, and remember -frames:v limits the output to exactly that many frames"
+            ]
+          }
         ]
       }
     },
