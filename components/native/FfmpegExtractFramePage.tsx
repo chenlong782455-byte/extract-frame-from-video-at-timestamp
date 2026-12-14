@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 function InlineText({ text }: { text: string }): ReactNode {
@@ -38,7 +39,7 @@ function BodyWithCode({ text }: { text: string }): ReactNode {
           </pre>
         ) : (
           chunk.trim() ? (
-            <p key={i} className="prose" style={{ maxWidth: "70ch" }}>
+            <p key={i} className="prose">
               <InlineText text={chunk.trim()} />
             </p>
           ) : null
@@ -88,38 +89,35 @@ export default function FfmpegExtractFramePage({
             ) : null}
           </header>
 
-          {c.sections.map((s, si) => (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-              <h2 id={`${s.id}-h`}>{s.title}</h2>
-              {s.body ? <BodyWithCode text={s.body} /> : null}
-              {s.steps?.length ? (
-                <ol className="steps">
-                  {s.steps.map((st) => (
-                    <li key={st.title}>
-                      <h3>{st.title}</h3>
-                      <p className="prose" style={{ maxWidth: "65ch" }}>
-                        <InlineText text={st.body} />
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-              {s.items?.length ? (
-                <ul className="itemlist">
-                  {s.items.map((it) => (
-                    <li key={it.title}>
-                      <h3>{it.title}</h3>
-                      <p className="prose" style={{ maxWidth: "65ch" }}>
-                        <InlineText text={it.body} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {s.table ? (
-                <>
-                  <div className="tablewrap">
-                    <table>
+          {c.sections.map((s) => {
+            const aside = s.steps?.length ? (
+              <ol className="steps">
+                {s.steps.map((st) => (
+                  <li key={st.title}>
+                    <h3>{st.title}</h3>
+                    <p className="prose">
+                      <InlineText text={st.body} />
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            ) : s.items?.length ? (
+              <ul className="itemlist">
+                {s.items.map((it) => (
+                  <li key={it.title}>
+                    <h3>{it.title}</h3>
+                    <p className="prose">
+                      <InlineText text={it.body} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : undefined;
+            return (
+              <Section key={s.id} id={s.id} title={s.title} aside={aside}>
+                {s.body ? <BodyWithCode text={s.body} /> : null}
+                {s.table ? (
+                  <table>
                       <caption>{s.table.caption}</caption>
                       <thead>
                         <tr>
@@ -137,22 +135,20 @@ export default function FfmpegExtractFramePage({
                           </tr>
                         ))}
                       </tbody>
-                    </table>
-                  </div>
-                  {s.table.lastCheckedAt ? (
-                    <p className="smallprint">
-                      Examples verified with FFmpeg{" "}
-                      <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
-                    </p>
-                  ) : null}
-                </>
-              ) : null}
-            </section>
-          ))}
+                  </table>
+                ) : null}
+                {s.table?.lastCheckedAt ? (
+                  <p className="smallprint">
+                    Examples verified with FFmpeg{" "}
+                    <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
+                  </p>
+                ) : null}
+              </Section>
+            );
+          })}
 
           {c.faq?.length ? (
-            <section id="faq" aria-labelledby="faq-h">
-              <h2 id="faq-h">Frequently asked questions</h2>
+            <Section id="faq" title="Frequently asked questions">
               <dl className="faq">
                 {c.faq.map((f) => (
                   <div key={f.question}>
@@ -161,7 +157,7 @@ export default function FfmpegExtractFramePage({
                   </div>
                 ))}
               </dl>
-            </section>
+            </Section>
           ) : null}
         </article>
       </main>

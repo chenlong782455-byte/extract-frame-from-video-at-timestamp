@@ -32,10 +32,6 @@
         {
           "title": "Save the frame",
           "body": "Export the selected frame as a native-size PNG. When the video reports exact frame times, the requested and the actual time are shown separately so you know precisely which frame you saved."
-        },
-        {
-          "title": "Or grab a whole batch",
-          "body": "From the same loaded video, extract frames at a fixed interval, a fixed count, or a pasted list of timestamps, then download them all as a ZIP."
         }
       ]
     },
@@ -65,40 +61,12 @@
     {
       "id": "formats",
       "title": "Formats and frame accuracy",
-      "body": "What you get, and how exact it is.",
-      "items": [
-        {
-          "title": "PNG output",
-          "body": "Frames save as PNG, a lossless format — no JPG compression artifacts added to a frame you may crop or sharpen later."
-        },
-        {
-          "title": "Native resolution",
-          "body": "A 4K video gives you a 3840×2160 frame: the image is the video's own size, not a preview scaled down."
-        },
-        {
-          "title": "Frame rate and stepping",
-          "body": "The tool reads the video's frame rate and steps through decoded frames one by one, so a timecode halfway between two frames still lands you on a real frame, with both times shown."
-        },
-        {
-          "title": "Image sequence export",
-          "body": "A batch run is an image sequence with numbered files inside one ZIP, ready to drop into any editor that takes stills."
-        }
-      ]
+      "body": "Everything the tool saves is listed below — nothing is upsold. The depth — resolutions, true frame times, every flag explained — lives in the [frame-grab guide](/ffmpeg-extract-frame/)."
     },
     {
       "id": "privacy",
       "title": "Your video stays on your device",
-      "body": "The free tool runs entirely in your browser. Your file is decoded locally and is never uploaded to any server — you can extract frames with the network cable unplugged.",
-      "items": [
-        {
-          "title": "No account, no counter",
-          "body": "No sign-in, no usage count, no watermark. Use it as often as the job needs."
-        },
-        {
-          "title": "What the paid plans change",
-          "body": "Pro plans sell cloud processing for files too big for a browser. That is a separate, optional service: it sends your video to a server, and only people who choose it use it."
-        }
-      ]
+      "body": "The tool runs entirely in your browser. Nothing is uploaded — no account, no counter, no watermark. The only thing a paid plan changes is [where the work runs](/pricing/)."
     },
     {
       "id": "limitations",
@@ -137,14 +105,6 @@
     {
       "question": "Can I extract multiple frames at once?",
       "answer": "Yes. From one loaded video you can extract a batch at a fixed interval (say one frame every 2 seconds), a fixed count, or from a pasted list of timestamps. The frames arrive as a ZIP, numbered so they stay in order as an image sequence."
-    },
-    {
-      "question": "What video formats work?",
-      "answer": "Anything your browser can decode: MP4 (H.264), WebM and most common camera formats in current Chrome, Edge and Firefox. The output is always a lossless PNG at the video's native size. Exotic codecs are the main thing that will not load."
-    },
-    {
-      "question": "How accurate is the timestamp, frame-wise?",
-      "answer": "The tool reads the video's frame rate and seeks within it, stepping through decoded frames around your timecode. When exact frame times are available, the requested and the actual frame time are shown separately, so you always know which frame you saved."
     },
     {
       "question": "How is this different from ffmpeg?",
