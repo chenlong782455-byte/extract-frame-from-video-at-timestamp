@@ -511,6 +511,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 .wrap .wrap { max-width: none; margin: 0; padding: 0; }
 
 .ss-body { display: grid; gap: 64px; margin-top: 72px; }
+/* frame.css's @layer components gives .ss-body[data-aside] a flex sidebar
+   (prose grows, aside sits beside it); this unlayered grid would beat it,
+   so restate the composition here or the aside stacks under the prose. */
+.ss-body[data-aside] { display: flex; flex-wrap: wrap; align-items: flex-start; }
 .ss-sec { display: grid; gap: 18px; }
 .ss-sec h2 { margin: 0; max-width: 30ch; }
 .ss-sec-lede { margin: 0; color: var(--text-dim); line-height: 1.6; max-width: 70ch; }
