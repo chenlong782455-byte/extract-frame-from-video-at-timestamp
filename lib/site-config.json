@@ -6,971 +6,402 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Extract Frame From Video at Timestamp – Free, No Upload",
-    "description": "Extract a frame from any local video at an exact timestamp in your browser. Full-resolution PNG, batch ZIP, nothing uploaded, no account — free.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Frame extractor",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "89905af40eb966b06316a799483359cd3b8d54d7bf427d55ed034307c09fce53",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:dc84a572f30931aaa23d619e934454609b2b896a3e688bc8de5696b6d4de6a26",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/lyric-video-maker/",
-    "contentKey": "lyric-video-maker",
-    "title": "Lyric Video Maker – Free Online, No Watermark, MP4 Download",
-    "description": "Turn song lyrics into a lyric video in your browser: paste the lines, tap each line's start time, render and download a clean MP4. Free, no watermark, no upload.",
-    "index": true,
-    "canonical": "/lyric-video-maker/",
-    "navLabel": "Lyric video maker",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/lyric-video-maker/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "889939976f87c392ebaf26f863dfce0cf4d23e936fd54b257293f17652793f4f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f61c86db4f65a2ce4497dfc86853757a2745b87905d4671400eb7bdbe851c9c5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/ffmpeg-extract-frame/",
-    "contentKey": "ffmpeg-extract-frame",
-    "title": "Extract Frames Without the Command Line – FFmpeg-Style, Free",
-    "description": "ffmpeg grabs frames with one line, if you know the flags. Get the same native-resolution frames from a local video by clicking instead — free, in your browser, nothing uploaded.",
-    "index": true,
-    "canonical": "/ffmpeg-extract-frame/",
-    "navLabel": "FFmpeg frame grab",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/ffmpeg-extract-frame/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c9d7d48dc1ba85aa5b83745f12897ad4cb1d0be3fec240094de4f68d37aabbc6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d0502e6cdb1dfc56b24071ebc27b3a3840f47f06521a24f51e4c847740ca173d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – FrameFromVideo Pro Plans & the Free Tool",
-    "description": "The extraction tools are free in your browser. Pro plans add cloud capacity for videos a browser cannot hold: Pro $9/mo, Studio $19/mo, or a $12 Cloud Pass for one project.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "d21a43df4e185d9f1f6375b22b006d85cbb0185566c2ba3a323717f757fbc3a0",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:3e26b285f5731bbf4edb4ac7b9a942d1e74d1ac64a7936c3a7f5612f67480029",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Extract Frame From Video At Timestamp",
-    "description": "Who runs Extract Frame From Video At Timestamp, how the frame grabber and lyric video maker work, and where your video goes when you use them.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "11ff195f60dad68c927ce2579ee0461aae6b7499d708f88c113af3f8adb4f53f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:59571af4be09c8bd3524ee5483af5b3da928304ad523dcba1c08f078fc1168b3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Extract Frame From Video At Timestamp",
-    "description": "Report a wrong frame result, ask about a paid plan, or request deletion of your data. Messages reach the owner directly through the form.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "59a20d2601fe2d28796867c02e0872bbc2a45c5be20133041b8669ba628fc963",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a1339e477943af285990f53e966cbbc9b8baccfce48666a45012a99b087432eb",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Your Videos Never Leave Your Device",
-    "description": "The free frame tools run on your device, so your video is never uploaded. This page covers the paid cloud path, payments and contact messages.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1ee337eded935a90c61cd3b2fa4c1a1e379b6325a9e0a5ab5f5c4ffc5a9178e5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d372da570d801f607c4b8f0bf3e4b4703f8adad50bd7cefb7af0f5e92d4e7cea",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use – Extract Frame From Video At Timestamp",
-    "description": "Fair use of the free frame tools and paid plans: use footage you have rights to, no unlawful content, and the service is provided as is.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "63e1f769fee349fc5c0b2f10cae55d9748db189560e7a60ba8bc349ee7fc6d85",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8eee691e20411d6c706d1c2805803521fb9abc38f2a3002480700bc3b7e0d186",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Extract Frame From Video At Timestamp",
-    "description": "What cookies this site uses: session and preference cookies, Stripe's payment cookies, and no advertising trackers.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – Extract Frame From Video At Timestamp",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "182ada6e9cb66a22b7e4673844e82ea61931e98b35a36108c99dc66c4c112e5c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b5038ed0986e10b4217985b900ec2f6444a6c37cb3fafbb99bd88dc5eae0f7cd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Extract Frame From Video At Timestamp",
-    "description": "Refund terms for paid plans: refunds for billing errors or failed jobs within 14 days, and cancelling keeps access to the end of the period.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – Extract Frame From Video At Timestamp",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "15776fd5e71b0aa26f73dc1a53bc9a9d9bffc4260210a43d173edb322da2eb8e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d76dd71ab356ff959b46f84c9efcf1fcdbfc849b3bd3da2856ca5143701133e6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Extract Frame From Video at Timestamp – Free, No Upload",
+      "description": "Extract a frame from any local video at an exact timestamp in your browser. Full-resolution PNG, batch ZIP, nothing uploaded, no account — free.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Frame extractor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "89905af40eb966b06316a799483359cd3b8d54d7bf427d55ed034307c09fce53",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:dc84a572f30931aaa23d619e934454609b2b896a3e688bc8de5696b6d4de6a26",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/lyric-video-maker/",
+      "contentKey": "lyric-video-maker",
+      "title": "Lyric Video Maker – Free Online, No Watermark, MP4 Download",
+      "description": "Turn song lyrics into a lyric video in your browser: paste the lines, tap each line's start time, render and download a clean MP4. Free, no watermark, no upload.",
+      "index": true,
+      "canonical": "/lyric-video-maker/",
+      "navLabel": "Lyric video maker",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/lyric-video-maker/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "889939976f87c392ebaf26f863dfce0cf4d23e936fd54b257293f17652793f4f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f61c86db4f65a2ce4497dfc86853757a2745b87905d4671400eb7bdbe851c9c5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/ffmpeg-extract-frame/",
+      "contentKey": "ffmpeg-extract-frame",
+      "title": "Extract Frames Without the Command Line – FFmpeg-Style, Free",
+      "description": "ffmpeg grabs frames with one line, if you know the flags. Get the same native-resolution frames from a local video by clicking instead — free, in your browser, nothing uploaded.",
+      "index": true,
+      "canonical": "/ffmpeg-extract-frame/",
+      "navLabel": "FFmpeg frame grab",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ffmpeg-extract-frame/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c9d7d48dc1ba85aa5b83745f12897ad4cb1d0be3fec240094de4f68d37aabbc6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d0502e6cdb1dfc56b24071ebc27b3a3840f47f06521a24f51e4c847740ca173d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – FrameFromVideo Pro Plans & the Free Tool",
+      "description": "The extraction tools are free in your browser. Pro plans add cloud capacity for videos a browser cannot hold: Pro $9/mo, Studio $19/mo, or a $12 Cloud Pass for one project.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d21a43df4e185d9f1f6375b22b006d85cbb0185566c2ba3a323717f757fbc3a0",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:3e26b285f5731bbf4edb4ac7b9a942d1e74d1ac64a7936c3a7f5612f67480029",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Extract Frame From Video At Timestamp",
+      "description": "Who runs Extract Frame From Video At Timestamp, how the frame grabber and lyric video maker work, and where your video goes when you use them.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "11ff195f60dad68c927ce2579ee0461aae6b7499d708f88c113af3f8adb4f53f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:59571af4be09c8bd3524ee5483af5b3da928304ad523dcba1c08f078fc1168b3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Extract Frame From Video At Timestamp",
+      "description": "Report a wrong frame result, ask about a paid plan, or request deletion of your data. Messages reach the owner directly through the form.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "59a20d2601fe2d28796867c02e0872bbc2a45c5be20133041b8669ba628fc963",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a1339e477943af285990f53e966cbbc9b8baccfce48666a45012a99b087432eb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Your Videos Never Leave Your Device",
+      "description": "The free frame tools run on your device, so your video is never uploaded. This page covers the paid cloud path, payments and contact messages.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1ee337eded935a90c61cd3b2fa4c1a1e379b6325a9e0a5ab5f5c4ffc5a9178e5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d372da570d801f607c4b8f0bf3e4b4703f8adad50bd7cefb7af0f5e92d4e7cea",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – Extract Frame From Video At Timestamp",
+      "description": "Fair use of the free frame tools and paid plans: use footage you have rights to, no unlawful content, and the service is provided as is.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "63e1f769fee349fc5c0b2f10cae55d9748db189560e7a60ba8bc349ee7fc6d85",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8eee691e20411d6c706d1c2805803521fb9abc38f2a3002480700bc3b7e0d186",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Extract Frame From Video At Timestamp",
+      "description": "What cookies this site uses: session and preference cookies, Stripe's payment cookies, and no advertising trackers.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – Extract Frame From Video At Timestamp",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "182ada6e9cb66a22b7e4673844e82ea61931e98b35a36108c99dc66c4c112e5c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b5038ed0986e10b4217985b900ec2f6444a6c37cb3fafbb99bd88dc5eae0f7cd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Extract Frame From Video At Timestamp",
+      "description": "Refund terms for paid plans: refunds for billing errors or failed jobs within 14 days, and cancelling keeps access to the end of the period.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Extract Frame From Video At Timestamp",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "15776fd5e71b0aa26f73dc1a53bc9a9d9bffc4260210a43d173edb322da2eb8e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d76dd71ab356ff959b46f84c9efcf1fcdbfc849b3bd3da2856ca5143701133e6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    }
+  ],
   "nav": [
-  {
-    "label": "Frame extractor",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Frame extractor",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Lyric video maker",
-        "href": "/lyric-video-maker/"
-      },
-      {
-        "label": "FFmpeg frame grab",
-        "href": "/ffmpeg-extract-frame/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Lyric video maker",
+          "href": "/lyric-video-maker/"
+        },
+        {
+          "label": "FFmpeg frame grab",
+          "href": "/ffmpeg-extract-frame/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#1a140d",
-  "surface": "#241b11",
-  "text": "#f2e9dc",
-  "accent": "#f0a63c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#1a140d",
     "surface": "#241b11",
     "text": "#f2e9dc",
     "accent": "#f0a63c",
-    "secondary": "#c2f03c",
-    "gradient": {
-      "angle": 180,
-      "from": "#342613",
-      "to": "#5a401b"
-    },
-    "font": "'Hanken Grotesk', system-ui, sans-serif",
-    "headingFont": "Geologica, 'Hanken Grotesk', sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "button": "",
-    "upload": "",
-    "input": "",
-    "select": "",
-    "slider": ""
-  },
-  "aestheticDirection": "amber cutting room",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
-    },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your frame, at your timestamp",
-    "lede": "Drop a local video, type the exact time, and save the frame at native resolution - nothing uploads, no account, free."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#1a140d",
+      "surface": "#241b11",
+      "text": "#f2e9dc",
+      "accent": "#f0a63c",
+      "secondary": "#c2f03c",
+      "gradient": {
+        "angle": 180,
+        "from": "#342613",
+        "to": "#5a401b"
       },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑标题，读起来是工具的名字，无图无导语无徽章",
-            "label": "Frame extractor",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "剪辑台卡：左侧拖放井与时间码输入（输入框左缘一道琥珀播放头竖线），右侧读数区与结果帧；批量模式收在 More optio",
-            "capability": "frame-seek",
-            "motion": "抓帧按下即时按压反馈；结果帧以 160ms 淡入+2px 上移进入"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "source": "use-cases",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "三张使用场景卡，同一表面色阶，无图标墙",
-                    "source": "use-cases"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "source": "formats",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "table",
-                    "variant": "格式与导出事实表，等宽数字",
-                    "source": "formats",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "source": "how-it-works",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "三步，序号与正文同字号",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "source": "privacy",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "privacy"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "source": "limitations",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "limitations"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "source": "faq",
-            "children": [
-              {
-                "type": "faq",
-                "source": "faq"
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "variant": "收束带：一个链接，文字是工具自己的动词 Grab your first frame，指向本页工具"
-          }
-        ]
+      "font": "'Hanken Grotesk', system-ui, sans-serif",
+      "headingFont": "Geologica, 'Hanken Grotesk', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "button": "",
+      "upload": "",
+      "input": "",
+      "select": "",
+      "slider": ""
+    },
+    "aestheticDirection": "amber cutting room",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/lyric-video-maker/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "Lyric video maker",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "与首页同一工具体系：歌词列表在左、试听与打点在右，playhead 竖线随播放进度移动",
-              "capability": "lyric-video"
-            },
-            {
-              "type": "group",
-              "source": "how-it-works",
-              "children": [
-                {
-                  "type": "steps",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "who-its-for",
-              "children": [
-                {
-                  "type": "cards",
-                  "source": "who-its-for"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "details",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "details"
-                }
-              ]
-            },
-            {
-              "type": "actions",
-              "variant": "收束带链接 Render your lyric video，指向本页工具"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your frame, at your timestamp",
+      "lede": "Drop a local video, type the exact time, and save the frame at native resolution - nothing uploads, no account, free."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/ffmpeg-extract-frame/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "FFmpeg frame grab",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "同一抽帧工具的命令行用户预设：时间码输入与等效 FFmpeg 命令一行并排显示",
-              "capability": "frame-seek"
-            },
-            {
-              "type": "group",
-              "source": "the-ffmpeg-way",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "the-ffmpeg-way"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "clicking-vs-typing",
-              "children": [
-                {
-                  "type": "table",
-                  "source": "clicking-vs-typing",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "when-ffmpeg-still-wins",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "when-ffmpeg-still-wins"
-                }
-              ]
-            },
-            {
-              "type": "actions",
-              "variant": "收束带链接 Grab the frame by clicking，指向本页工具"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行短标题，无导语段落",
-              "label": "Pricing",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "买方熟知的定价卡：Free / Pro / Studio / Cloud Pass 并排，月付/年付切换，Pro 以琥珀",
-              "source": "plans"
-            },
-            {
-              "type": "table",
-              "variant": "功能对比表，行按小标题分组，推荐列着色",
-              "source": "comparison"
-            },
-            {
-              "type": "prose",
-              "source": "cloud-processing"
-            },
-            {
-              "type": "faq",
-              "variant": "计费、取消与退款问题折叠收尾",
-              "source": "plans"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "About",
-              "emphasis": "lead"
-            },
-            {
-              "type": "group",
-              "source": "who",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "who"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "how",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how"
-                },
-                {
-                  "type": "media",
-                  "variant": "具名插图，说明处理如何在访客设备上发生",
-                  "source": "how"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "limits",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "limits"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "runby",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "runby"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "Contact",
-              "emphasis": "lead"
-            },
-            {
-              "type": "group",
-              "source": "report",
-              "children": [
-                {
-                  "type": "alert",
-                  "variant": "info",
-                  "label": "The message form sits directly under this heading (kit contact form, data-shipsi"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "billing",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "billing"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "privacy-requests",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "privacy-requests"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "source": "limits-of-help",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "limits-of-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "Privacy policy",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "free-lane"
-            },
-            {
-              "type": "prose",
-              "source": "cloud-lane"
-            },
-            {
-              "type": "prose",
-              "source": "payments"
-            },
-            {
-              "type": "prose",
-              "source": "messages"
-            },
-            {
-              "type": "prose",
-              "source": "cookies-ref"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "Terms of use",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "fair-use"
-            },
-            {
-              "type": "prose",
-              "source": "independence"
-            },
-            {
-              "type": "prose",
-              "source": "service"
-            },
-            {
-              "type": "prose",
-              "source": "changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "Cookie policy",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "functional"
-            },
-            {
-              "type": "prose",
-              "source": "session"
-            },
-            {
-              "type": "prose",
-              "source": "payment"
-            },
-            {
-              "type": "prose",
-              "source": "no-ads"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "label": "Refund policy",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "refunds"
-            },
-            {
-              "type": "prose",
-              "source": "cancel"
-            },
-            {
-              "type": "prose",
-              "source": "pass"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1081,466 +512,1068 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "frame-seek",
-    "title": "Frame grabber",
-    "jtbd": "Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available.",
-    "inputs": [
-      {
-        "id": "video",
-        "kind": "file",
-        "label": "Video file",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "a tutorial or screen recording MP4 or WebM, 30 s to 20 min, tens to hundreds of MB, kept on the device"
-        }
-      },
-      {
-        "id": "ts",
-        "kind": "text",
-        "label": "Timestamp",
-        "placeholder": "1.5 or 00:00:01.500",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Frame still with requested and actual frame times, saved as native-size PNG",
-      "description": "The decoded frame at the seeked position, shown at its native size beside a readout pair (requested time / actual frame time when the container reports it); Save frame as PNG downloads frame named sou"
-    },
-    "acceptance": [
-      {
-        "id": "seek-and-save",
-        "given": {
-          "ts": "0.5"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "video",
-            "fixture": "video-mp4"
-          },
-          {
-            "do": "type",
-            "target": "[data-frame-ts]",
-            "text": "0.5"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-frame-readout]",
-            "contains": "0.5"
-          },
-          {
-            "do": "download",
-            "target": "Save frame as PNG",
-            "type": "png"
-          }
-        ],
-        "files": {
-          "video": {
-            "name": "shipsite-test-video.mp4",
-            "mimeType": "video/mp4",
-            "base64": "AAAAGGZ0eXBpc29t"
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The video is decoded in the visitor's browser (video element and canvas); no byte is uploaded."
   },
-  {
-    "id": "frame-batch",
-    "title": "Batch frame extractor",
-    "jtbd": "Extract frames from the same loaded local video at a fixed interval, a fixed count or a pasted list of timestamps, then download them as a ZIP, all in the visitor's browser.",
-    "inputs": [
-      {
-        "id": "video",
-        "kind": "file",
-        "label": "Video file",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "the same local MP4/WebM already loaded, batch jobs usually 100 to 2000 frames"
-        }
-      },
-      {
-        "id": "mode",
-        "kind": "select",
-        "label": "Batch mode",
-        "required": true,
-        "options": [
+  "routeCompositions": {
+    "/lyric-video-maker/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "interval",
-            "label": "Fixed interval"
+            "type": "nav"
           },
           {
-            "value": "count",
-            "label": "Fixed count"
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "Lyric video maker",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "与首页同一工具体系：歌词列表在左、试听与打点在右，playhead 竖线随播放进度移动",
+                "capability": "lyric-video"
+              },
+              {
+                "type": "group",
+                "source": "how-it-works",
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "who-its-for",
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "who-its-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "details",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "details"
+                  }
+                ]
+              },
+              {
+                "type": "actions",
+                "variant": "收束带链接 Render your lyric video，指向本页工具"
+              }
+            ]
           },
           {
-            "value": "list",
-            "label": "Pasted timestamps"
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "interval",
-        "kind": "number",
-        "label": "Interval (seconds)"
-      },
-      {
-        "id": "count",
-        "kind": "number",
-        "label": "Number of frames"
-      },
-      {
-        "id": "timestamps",
-        "kind": "text",
-        "label": "Timestamps, one per line",
-        "placeholder": "1.5 12 30.25",
-        "multiline": true
       }
-    ],
-    "output": {
-      "label": "ZIP of native-size frames with per-frame progress",
-      "description": "One progress bar with the current stage label; the ZIP contains frames named source_at_HH-MM-SS.mmm.png or .jpg"
     },
-    "acceptance": [
-      {
-        "id": "interval-zip",
-        "given": {
-          "mode": "interval",
-          "interval": "0.5"
-        },
-        "expect": [],
-        "actions": [
+    "/ffmpeg-extract-frame/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "do": "upload",
-            "target": "batch_video",
-            "fixture": "video-mp4"
+            "type": "nav"
           },
           {
-            "do": "select",
-            "target": "[data-batch-mode]",
-            "value": "interval"
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "FFmpeg frame grab",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "同一抽帧工具的命令行用户预设：时间码输入与等效 FFmpeg 命令一行并排显示",
+                "capability": "frame-seek"
+              },
+              {
+                "type": "group",
+                "source": "the-ffmpeg-way",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-ffmpeg-way"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "clicking-vs-typing",
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "clicking-vs-typing",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "when-ffmpeg-still-wins",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "when-ffmpeg-still-wins"
+                  }
+                ]
+              },
+              {
+                "type": "actions",
+                "variant": "收束带链接 Grab the frame by clicking，指向本页工具"
+              }
+            ]
           },
           {
-            "do": "type",
-            "target": "[data-batch-interval]",
-            "text": "0.5"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-batch-summary]",
-            "contains": "4"
-          },
-          {
-            "do": "download",
-            "target": "Download ZIP",
-            "type": "zip"
+            "type": "footer"
           }
-        ],
-        "files": {
-          "video": {
-            "name": "shipsite-test-video.mp4",
-            "mimeType": "video/mp4",
-            "base64": "AAAAGGZ0eXBpc29t"
-          }
-        }
+        ]
       }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Batch extraction decodes locally; the ZIP is assembled in the browser and never uploaded."
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行短标题，无导语段落",
+                "label": "Pricing",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "买方熟知的定价卡：Free / Pro / Studio / Cloud Pass 并排，月付/年付切换，Pro 以琥珀",
+                "source": "plans"
+              },
+              {
+                "type": "table",
+                "variant": "功能对比表，行按小标题分组，推荐列着色",
+                "source": "comparison"
+              },
+              {
+                "type": "prose",
+                "source": "cloud-processing"
+              },
+              {
+                "type": "faq",
+                "variant": "计费、取消与退款问题折叠收尾",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "About",
+                "emphasis": "lead"
+              },
+              {
+                "type": "group",
+                "source": "who",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "who"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "how",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "具名插图，说明处理如何在访客设备上发生",
+                    "source": "how"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "limits",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "runby",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "runby"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "Contact",
+                "emphasis": "lead"
+              },
+              {
+                "type": "group",
+                "source": "report",
+                "children": [
+                  {
+                    "type": "alert",
+                    "variant": "info",
+                    "label": "The message form sits directly under this heading (kit contact form, data-shipsi"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "billing",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "billing"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "privacy-requests",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "privacy-requests"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "limits-of-help",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits-of-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "Privacy policy",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "free-lane"
+              },
+              {
+                "type": "prose",
+                "source": "cloud-lane"
+              },
+              {
+                "type": "prose",
+                "source": "payments"
+              },
+              {
+                "type": "prose",
+                "source": "messages"
+              },
+              {
+                "type": "prose",
+                "source": "cookies-ref"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "Terms of use",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "fair-use"
+              },
+              {
+                "type": "prose",
+                "source": "independence"
+              },
+              {
+                "type": "prose",
+                "source": "service"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "Cookie policy",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "functional"
+              },
+              {
+                "type": "prose",
+                "source": "session"
+              },
+              {
+                "type": "prose",
+                "source": "payment"
+              },
+              {
+                "type": "prose",
+                "source": "no-ads"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "label": "Refund policy",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "refunds"
+              },
+              {
+                "type": "prose",
+                "source": "cancel"
+              },
+              {
+                "type": "prose",
+                "source": "pass"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑标题，读起来是工具的名字，无图无导语无徽章",
+                "label": "Frame extractor",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "剪辑台卡：左侧拖放井与时间码输入（输入框左缘一道琥珀播放头竖线），右侧读数区与结果帧；批量模式收在 More optio",
+                "capability": "frame-seek",
+                "motion": "抓帧按下即时按压反馈；结果帧以 160ms 淡入+2px 上移进入"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "source": "use-cases",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "三张使用场景卡，同一表面色阶，无图标墙",
+                        "source": "use-cases"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "source": "formats",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "table",
+                        "variant": "格式与导出事实表，等宽数字",
+                        "source": "formats",
+                        "mobilePresentation": "cards"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "how-it-works",
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "三步，序号与正文同字号",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "source": "privacy",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "privacy"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "source": "limitations",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "limitations"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "faq",
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              },
+              {
+                "type": "actions",
+                "variant": "收束带：一个链接，文字是工具自己的动词 Grab your first frame，指向本页工具"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
   },
-  {
-    "id": "lyric-video",
-    "title": "Lyric video maker",
-    "jtbd": "Paste song lyrics one line per row, set each line's start time by tapping while the song plays or typing it, then render the line-by-line lyric video in the browser and download an MP4 with no watermark.",
-    "inputs": [
-      {
-        "id": "song",
-        "kind": "file",
-        "label": "Song file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "a complete 2-5 min MP3 or WAV, 3-10 MB, kept on the device"
-        }
-      },
-      {
-        "id": "lyrics",
-        "kind": "text",
-        "label": "Lyrics, one line per row",
-        "placeholder": "First line Second line",
-        "required": true,
-        "multiline": true
-      },
-      {
-        "id": "line-times",
-        "kind": "text",
-        "label": "Line start times in seconds",
-        "placeholder": "0 1.2 4",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Rendered MP4 lyric video, no watermark",
-      "description": "Line-by-line rendered video synced to the song; Render & download lyric video produces the MP4 locally"
-    },
-    "acceptance": [
-      {
-        "id": "render-two-lines",
-        "given": {
-          "lyrics": "First line\nSecond line",
-          "line-times": "0\n1"
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "frame-seek",
+      "title": "Frame grabber",
+      "jtbd": "Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available.",
+      "inputs": [
+        {
+          "id": "video",
+          "kind": "file",
+          "label": "Video file",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "a tutorial or screen recording MP4 or WebM, 30 s to 20 min, tens to hundreds of MB, kept on the device"
+          }
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "song",
-            "fixture": "music-wav"
+        {
+          "id": "ts",
+          "kind": "text",
+          "label": "Timestamp",
+          "placeholder": "1.5 or 00:00:01.500",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Frame still with requested and actual frame times, saved as native-size PNG",
+        "description": "The decoded frame at the seeked position, shown at its native size beside a readout pair (requested time / actual frame time when the container reports it); Save frame as PNG downloads frame named sou"
+      },
+      "acceptance": [
+        {
+          "id": "seek-and-save",
+          "given": {
+            "ts": "0.5"
           },
-          {
-            "do": "type",
-            "target": "[data-lyrics]",
-            "text": "First line\nSecond line"
-          },
-          {
-            "do": "type",
-            "target": "[data-line-times]",
-            "text": "0\n1"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 2000
-          },
-          {
-            "do": "download",
-            "target": "Render & download lyric video",
-            "type": "mp4",
-            "minSeconds": 1
-          }
-        ],
-        "files": {
-          "song": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "video",
+              "fixture": "video-mp4"
+            },
+            {
+              "do": "type",
+              "target": "[data-frame-ts]",
+              "text": "0.5"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-frame-readout]",
+              "contains": "0.5"
+            },
+            {
+              "do": "download",
+              "target": "Save frame as PNG",
+              "type": "png"
+            }
+          ],
+          "files": {
+            "video": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The video is decoded in the visitor's browser (video element and canvas); no byte is uploaded."
+    },
+    {
+      "id": "frame-batch",
+      "title": "Batch frame extractor",
+      "jtbd": "Extract frames from the same loaded local video at a fixed interval, a fixed count or a pasted list of timestamps, then download them as a ZIP, all in the visitor's browser.",
+      "inputs": [
+        {
+          "id": "video",
+          "kind": "file",
+          "label": "Video file",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "the same local MP4/WebM already loaded, batch jobs usually 100 to 2000 frames"
+          }
+        },
+        {
+          "id": "mode",
+          "kind": "select",
+          "label": "Batch mode",
+          "required": true,
+          "options": [
+            {
+              "value": "interval",
+              "label": "Fixed interval"
+            },
+            {
+              "value": "count",
+              "label": "Fixed count"
+            },
+            {
+              "value": "list",
+              "label": "Pasted timestamps"
+            }
+          ]
+        },
+        {
+          "id": "interval",
+          "kind": "number",
+          "label": "Interval (seconds)"
+        },
+        {
+          "id": "count",
+          "kind": "number",
+          "label": "Number of frames"
+        },
+        {
+          "id": "timestamps",
+          "kind": "text",
+          "label": "Timestamps, one per line",
+          "placeholder": "1.5 12 30.25",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "ZIP of native-size frames with per-frame progress",
+        "description": "One progress bar with the current stage label; the ZIP contains frames named source_at_HH-MM-SS.mmm.png or .jpg"
+      },
+      "acceptance": [
+        {
+          "id": "interval-zip",
+          "given": {
+            "mode": "interval",
+            "interval": "0.5"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "batch_video",
+              "fixture": "video-mp4"
+            },
+            {
+              "do": "select",
+              "target": "[data-batch-mode]",
+              "value": "interval"
+            },
+            {
+              "do": "type",
+              "target": "[data-batch-interval]",
+              "text": "0.5"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-batch-summary]",
+              "contains": "4"
+            },
+            {
+              "do": "download",
+              "target": "Download ZIP",
+              "type": "zip"
+            }
+          ],
+          "files": {
+            "video": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Batch extraction decodes locally; the ZIP is assembled in the browser and never uploaded."
+    },
+    {
+      "id": "lyric-video",
+      "title": "Lyric video maker",
+      "jtbd": "Paste song lyrics one line per row, set each line's start time by tapping while the song plays or typing it, then render the line-by-line lyric video in the browser and download an MP4 with no watermark.",
+      "inputs": [
+        {
+          "id": "song",
+          "kind": "file",
+          "label": "Song file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 2-5 min MP3 or WAV, 3-10 MB, kept on the device"
+          }
+        },
+        {
+          "id": "lyrics",
+          "kind": "text",
+          "label": "Lyrics, one line per row",
+          "placeholder": "First line Second line",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "line-times",
+          "kind": "text",
+          "label": "Line start times in seconds",
+          "placeholder": "0 1.2 4",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Rendered MP4 lyric video, no watermark",
+        "description": "Line-by-line rendered video synced to the song; Render & download lyric video produces the MP4 locally"
+      },
+      "acceptance": [
+        {
+          "id": "render-two-lines",
+          "given": {
+            "lyrics": "First line\nSecond line",
+            "line-times": "0\n1"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "song",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "type",
+              "target": "[data-lyrics]",
+              "text": "First line\nSecond line"
+            },
+            {
+              "do": "type",
+              "target": "[data-line-times]",
+              "text": "0\n1"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            },
+            {
+              "do": "download",
+              "target": "Render & download lyric video",
+              "type": "mp4",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "song": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Audio and rendering stay in the browser; the MP4 is assembled locally."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available.",
+      "Extract frames from the same loaded local video at a fixed interval, a fixed count or a pasted list of timestamps, then download them as a ZIP, all in the visitor's browser.",
+      "Paste song lyrics one line per row, set each line's start time by tapping while the song plays or typing it, then render the line-by-line lyric video in the browser and download an MP4 with no watermark."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Audio and rendering stay in the browser; the MP4 is assembled locally."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Open a local video, seek to the requested timestamp and step through adjacent decoded frames, then save the selected frame as a native-size PNG with requested and actual frame times shown separately when available.","Extract frames from the same loaded local video at a fixed interval, a fixed count or a pasted list of timestamps, then download them as a ZIP, all in the visitor's browser.","Paste song lyrics one line per row, set each line's start time by tapping while the song plays or typing it, then render the line-by-line lyric video in the browser and download an MP4 with no watermark."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "e54158cf30693ffd3e4de808dab4010cbe8ee1970370ae796a5ca0b75e05715b",
   "assetPlan": [
-  {
-    "path": "/images/entities/price-row.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "price-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/quota-row.svg",
-    "subject": "Cloud frames",
-    "purpose": "",
-    "alt": "Cloud frames",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "quota-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/size-row.svg",
-    "subject": "Max file size in the cloud",
-    "purpose": "",
-    "alt": "Max file size in the cloud",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "size-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/length-row.svg",
-    "subject": "Max video length in the cloud",
-    "purpose": "",
-    "alt": "Max video length in the cloud",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "length-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/queue-row.svg",
-    "subject": "Queue",
-    "purpose": "",
-    "alt": "Queue",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "queue-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/device-row.svg",
-    "subject": "On-device tools",
-    "purpose": "",
-    "alt": "On-device tools",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "device-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/price-row.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/quota-row.svg",
+      "subject": "Cloud frames",
+      "purpose": "",
+      "alt": "Cloud frames",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "quota-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/size-row.svg",
+      "subject": "Max file size in the cloud",
+      "purpose": "",
+      "alt": "Max file size in the cloud",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "size-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/length-row.svg",
+      "subject": "Max video length in the cloud",
+      "purpose": "",
+      "alt": "Max video length in the cloud",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "length-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/queue-row.svg",
+      "subject": "Queue",
+      "purpose": "",
+      "alt": "Queue",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "queue-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/device-row.svg",
+      "subject": "On-device tools",
+      "purpose": "",
+      "alt": "On-device tools",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "device-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#1A140D;--surface:#241B11;--surface-alt:#2E2213;--text:#F2E9DC;--text-dim:#C9BFAE;--accent:#F0A63C;--on-accent:#241708;--line:#3A2D1B;--radius:12px;--radius-ctl:8px;--mono:'IBM Plex Mono',ui-monospace,monospace;} ::selection{background:#F0A63C;color:#241708;} .ss-timecode{font-family:var(--mono);font-variant-numeric:tabular-nums;} a{color:var(--accent);} :focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ss-primary{height:48px;padding:0 24px;border-radius:var(--radius-ctl);background:var(--accent);color:var(--on-accent);font-weight:600;border:0;} .ss-primary:hover{background:#F5B459;} .ss-primary:active{background:#D98F2B;transform:translateY(1px);} .ss-primary[aria-disabled='true']{opacity:.55;} .ss-secondary{height:44px;padding:0 16px;border-radius:var(--radius-ctl);background:transparent;color:var(--text);border:1px solid var(--line);} .ss-secondary:hover{border-color:var(--accent);color:var(--accent);} .ss-secondary:active{background:var(--surface-alt);} .ss-quiet{text-decoration:underline;text-underline-offset:3px;color:var(--text-dim);} .ss-quiet:hover{color:var(--accent);} .ss-drop{border:2px dashed #5a4a2e;border-radius:var(--radius);background:var(--surface);padding:32px;text-align:center;} .ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:var(--surface-alt);} .ss-drop .file{height:44px;border-radius:var(--radius-ctl);background:var(--surface-alt);border:1px solid var(--line);color:var(--text);padding:0 16px;} .ss-field input,.ss-field select,.ss-field textarea{height:44px;padding:0 12px;border-radius:var(--radius-ctl);background:var(--surface-alt);border:1px solid #4A3B22;color:var(--text);width:100%;} .ss-field textarea{height:auto;min-height:96px;padding:12px;} .ss-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--text-dim) 50%),linear-gradient(135deg,var(--text-dim) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;} .ss-field input:focus,.ss-field select:focus,.ss-field textarea:focus{border-color:var(--accent);outline:none;} .ss-field input[type='range']{-webkit-appearance:none;appearance:none;height:36px;background:transparent;border:0;padding:0;} .ss-field input[type='range']::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line);} .ss-field input[type='range']::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);margin-top:-7px;} .ss-field input[type='range']::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:0;} @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "frame-seek",
-    "frame-batch",
-    "lyric-video"
+    "executableCapabilityIds": [
+      "frame-seek",
+      "frame-batch",
+      "lyric-video"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Geologica:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Geologica:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"],
   "ogImage": "/images/handoff.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Frame extractor",
-        "href": "/"
-      },
-      {
-        "label": "Lyric video maker",
-        "href": "/lyric-video-maker/"
-      },
-      {
-        "label": "FFmpeg frame grab",
-        "href": "/ffmpeg-extract-frame/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Frame extractor",
+          "href": "/"
+        },
+        {
+          "label": "Lyric video maker",
+          "href": "/lyric-video-maker/"
+        },
+        {
+          "label": "FFmpeg frame grab",
+          "href": "/ffmpeg-extract-frame/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Extract Frame From Video At Timestamp is an independent browser tool site, not affiliated with FFmpeg or any video platform. The free extraction tools run entirely on your device; paid plans only add cloud capacity.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-Z489LYEQ6L",
+    "clarity": "zpmjxbqqcg",
+    "cloudflare": "539277a339ee4367af04f83897b0f1f8",
+    "gtm": "GTM-53DCMJWL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "framefromvideo.com"
+    }
   }
-],
-  "footerNote": "Extract Frame From Video At Timestamp is an independent browser tool site, not affiliated with FFmpeg or any video platform. The free extraction tools run entirely on your device; paid plans only add cloud capacity."
 }

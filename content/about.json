@@ -43,13 +43,7 @@
     {
       "id": "limits",
       "title": "What it does not do",
-      "body": "By choice, the site does not edit, trim, or re-encode your video beyond the frame captures and the lyric render, and it does not fetch frames from streaming platforms. It also does not produce the frame captures in the cloud for free: the free path is your device, and the paid plans rent server rendering when your machine is too slow.",
-      "image": {
-        "src": "/images/slots/about-how.png",
-        "alt": "A video frame captured at an exact timestamp shown at native PNG size",
-        "credit": "Illustration made for this site",
-        "sourceUrl": "https://framefromvideo.com/"
-      }
+      "body": "By choice, the site does not edit, trim, or re-encode your video beyond the frame captures and the lyric render, and it does not fetch frames from streaming platforms. It also does not produce the frame captures in the cloud for free: the free path is your device, and the paid plans rent server rendering when your machine is too slow."
     },
     {
       "id": "runby",

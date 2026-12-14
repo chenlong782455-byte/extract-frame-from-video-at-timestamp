@@ -34,13 +34,7 @@
     {
       "id": "cookies-ref",
       "title": "Cookies and analytics",
-      "body": "Cookie use is described on the cookies page. The site does not run advertising trackers.",
-      "image": {
-        "src": "/images/slots/privacy-lane.png",
-        "alt": "Diagram: a local video stays on the device while a free frame is captured",
-        "credit": "Illustration made for this site",
-        "sourceUrl": "https://framefromvideo.com/"
-      }
+      "body": "Cookie use is described on the cookies page. The site does not run advertising trackers."
     },
     {
       "id": "your-files",
