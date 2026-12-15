@@ -122,6 +122,10 @@ export default function FrameTool({
   const frameUrlRef = useRef<string | null>(null);
   const batchFileRef = useRef<HTMLInputElement | null>(null);
   const lastBatchSig = useRef("");
+  // The source currently attached, and whether the single transient-error
+  // retry for this load has been spent (see onErr below).
+  const lastSrcRef = useRef<string | null>(null);
+  const decodeRetryRef = useRef(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const hasVideo = state === "reading" || state === "ready";
 
@@ -231,6 +235,8 @@ export default function FrameTool({
       clearResultArtifacts();
       v.removeAttribute("crossorigin");
       v.src = URL.createObjectURL(file);
+      lastSrcRef.current = v.src;
+      decodeRetryRef.current = false;
       v.load();
     },
     [setStateAll],
@@ -247,6 +253,8 @@ export default function FrameTool({
     clearResultArtifacts();
     v.setAttribute("crossorigin", "anonymous");
     v.src = SAMPLE.url;
+    lastSrcRef.current = v.src;
+    decodeRetryRef.current = false;
     v.load();
   }, [setStateAll]);
 
@@ -263,6 +271,21 @@ export default function FrameTool({
     };
     const onErr = () => {
       if (!v.src) return;
+      // WebKit can fire one error ~0.7s into the first load of a file it
+      // then decodes fine (the error races the source settling). Retry once:
+      // re-attach the same source and let loadedmetadata seek again. Only a
+      // second error means the file really cannot be decoded.
+      if (!decodeRetryRef.current && lastSrcRef.current === v.src) {
+        decodeRetryRef.current = true;
+        setStateAll("reading");
+        // Assigning the same string can be a no-op in WebKit's resource
+        // selection, so clear the source first to force a real re-attach.
+        const src = lastSrcRef.current;
+        v.removeAttribute("src");
+        v.src = src;
+        v.load();
+        return;
+      }
       setErrLine(t.errorHint);
       setStateAll("error");
     };

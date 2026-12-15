@@ -95,6 +95,34 @@ function FormatsTable() {
   );
 }
 
+function WorkedExampleTable() {
+  return (
+    <div className="ss-scroll ss-quick-table">
+      <table>
+        <caption>Enter 4.200 s → the readout for frame 126 at 30 fps</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Requested time</th>
+            <td>4.200 s — the timecode typed into the timestamp field.</td>
+          </tr>
+          <tr>
+            <th scope="row">Frame rate</th>
+            <td>30 fps — reported by the video itself.</td>
+          </tr>
+          <tr>
+            <th scope="row">Calculation</th>
+            <td>126 ÷ 30 = 4.200 s — the exact position of frame 126.</td>
+          </tr>
+          <tr>
+            <th scope="row">Actual frame time</th>
+            <td>00:00:04.200 — shown as its own readout, separate from the requested time.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function LimitsTable({ items }: { items: Item[] }) {
   return (
     <div className="ss-scroll ss-quick-table">
@@ -161,6 +189,7 @@ export default function HomePage({ route, content, config }: import("@/component
     description: string;
     h1: string;
     heroText: string;
+    handoff?: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
     sections: Section[];
     faq: Array<{ question: string; answer: string }>;
@@ -175,11 +204,17 @@ export default function HomePage({ route, content, config }: import("@/component
         <FrameTool t={t} heading={c.h1} intro={c.heroText} />
 
         <div className="ss-body">
+          {c.handoff ? (
+            <p className="ss-sec-lede ss-handoff">
+              <a href="#tool">{c.handoff}</a>
+            </p>
+          ) : null}
           {c.sections.map((s) => (
             <section key={s.id} id={s.id} className="ss-sec" aria-labelledby={`${s.id}-h`}>
               <h2 id={`${s.id}-h`}>{s.title}</h2>
               {s.body ? <p className="ss-sec-lede"><InlineText text={s.body} /></p> : null}
               {s.id === "formats" ? <FormatsTable /> : null}
+              {s.id === "worked-example" ? <WorkedExampleTable /> : null}
               {s.steps ? (
                 <ol className="ss-list-steps">
                   {s.steps.map((st) => (
