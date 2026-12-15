@@ -24,7 +24,7 @@
       "steps": [
         {
           "title": "Open a local video",
-          "body": "Click to choose a file or drop it onto the page. MP4, WebM and other formats your browser can decode load straight in."
+          "body": "Click to choose a file or drop it onto the page — the video loads straight in."
         },
         {
           "title": "Seek to the timestamp",
@@ -65,18 +65,13 @@
       "body": "Everything the tool saves is listed below — nothing is upsold. The depth — resolutions, true frame times, every flag explained — lives in the [frame-grab guide](/ffmpeg-extract-frame/)."
     },
     {
-      "id": "privacy",
-      "title": "Your video stays on your device",
-      "body": "The tool runs entirely in your browser. Nothing is uploaded — no account, no counter, no watermark. The only thing a paid plan changes is [where the work runs](/pricing/)."
-    },
-    {
       "id": "limitations",
       "title": "Honest limits",
       "body": "What a browser tool cannot do, said plainly.",
       "items": [
         {
           "title": "Browser memory",
-          "body": "Very large files (multi-gigabyte recordings) may not fit in a browser tab. The free path stays free; the Pro plan moves those files to the cloud instead."
+          "body": "Very large files (multi-gigabyte recordings) may not fit in a browser tab; the cloud option for those is on the [pricing page](/pricing/)."
         },
         {
           "title": "Decodable formats",
@@ -89,37 +84,9 @@
       ]
     },
     {
-      "id": "straight-answer",
-      "title": "Straight answer: how to extract a frame at a specific timecode",
-      "body": "Use this site's own extract frame from video at timestamp tool, at the top of the page: choose a video on your device, enter the timecode — for example 00:04:17.500 — into the timestamp field, and save that exact frame as a full-size PNG. Batch extraction to a ZIP is available too. None of this is behind a paywall: the tool and everything on this page are free, and the video never leaves your device."
-    },
-    {
       "id": "worked-example",
       "title": "Worked example: enter 4.200 s → actual frame time readout (frame 126 at 30 fps)",
-      "body": "Type 4.200 into the timestamp field of a 30 fps video: 126 ÷ 30 = 4.200 s, so the frame sitting at 4.200 s is frame 126, and that is the frame the tool saves at 00:00:04.200. The tool shows the requested time and the actual frame time as two separate readouts, so what you asked for and what you got are never mixed up."
-    },
-    {
-      "id": "timecode-frame-conversion",
-      "title": "Timecode ↔ frame number conversion: frame ÷ frame rate",
-      "body": "One formula covers both directions: frame time in seconds = frame number ÷ frame rate. For frame 126 at 30 fps, 126 ÷ 30 = 4.200 s, which is the timecode 00:00:04.200. Going the other way, frame number = time in seconds × frame rate: 4.200 × 30 = frame 126."
-    },
-    {
-      "id": "quick-faq",
-      "title": "FAQ: how long does it take, will it be blurry, can I batch",
-      "items": [
-        {
-          "title": "How long does it take?",
-          "body": "A single frame: a couple of seconds, because the video loads and decodes locally. A 100-frame batch finishes in well under a minute, and each frame appears as soon as it is saved."
-        },
-        {
-          "title": "Will it be blurry?",
-          "body": "No. The frame is the video's own decoded picture, saved losslessly as a PNG at native resolution — any blur in it, motion blur included, was already in the source."
-        },
-        {
-          "title": "Can I batch?",
-          "body": "Yes. Set an interval, a fixed count or a pasted list of timestamps, and the frames download as one numbered ZIP. Batching is free too and runs on your device."
-        }
-      ]
+      "body": "Type 4.200 into the timestamp field of a 30 fps video: 126 ÷ 30 = 4.200 s, so the frame sitting at 4.200 s is frame 126, and that is the frame the tool saves at 00:00:04.200. The tool shows the requested time and the actual frame time as two separate readouts, so what you asked for and what you got are never mixed up. The [frame-grab guide](/ffmpeg-extract-frame/) carries the frame ↔ timecode formula if you work in frame numbers."
     },
     {
       "id": "faq",
@@ -135,6 +102,10 @@
     {
       "question": "Is it really free, and is there a watermark?",
       "answer": "Yes: single frames, batch ZIP and the lyric video maker are free, at native resolution, with no watermark and no sign-in. The only paid thing on this site is the Pro plan, cloud processing for videos too big for a browser, sold on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Will the extracted frame be blurry?",
+      "answer": "No. The frame is the video's own decoded picture, saved losslessly as a PNG at native resolution — any blur in it, motion blur included, was already in the source."
     },
     {
       "question": "Can I extract multiple frames at once?",
