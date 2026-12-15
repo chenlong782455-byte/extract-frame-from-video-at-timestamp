@@ -1,0 +1,129 @@
+{
+  "title": "How to Extract Frames from Video: 4 Reliable Ways",
+  "description": "Player screenshots, frame-by-frame stepping, FFmpeg, or a browser tool: compare four ways to extract frames from video and pick the right one for your job.",
+  "h1": "How to Extract Frames from Video: 4 Methods Compared",
+  "heroText": "A thumbnail, a tutorial figure, a reference still — whatever you need the frame for, there are four dependable ways to pull it out of a video. Here is what each one is good at, and which to reach for.",
+  "ctas": [
+    {
+      "label": "Extract a frame now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-ways",
+      "title": "The four ways, at a glance",
+      "body": "Each method gets you a still image from a video. They differ in speed, quality and setup — pick by the job in front of you.",
+      "items": [
+        {
+          "title": "Player screenshot",
+          "body": "Pick this when you need a rough reference image right now and have nothing to install."
+        },
+        {
+          "title": "Precise browser tool",
+          "body": "Pick this when you need one exact frame at full resolution for a thumbnail or a published tutorial image."
+        },
+        {
+          "title": "FFmpeg on the command line",
+          "body": "Pick this when frames are part of a script, a batch of files, or a server pipeline."
+        },
+        {
+          "title": "Online upload tools",
+          "body": "Pick this when you are on a device that can't handle video locally and you're comfortable sending the file to a server."
+        }
+      ]
+    },
+    {
+      "id": "player-screenshots",
+      "title": "Method 1: screenshot the player",
+      "body": "Pause the video, take a screenshot, crop. It is the fastest route and needs zero setup — which is why it's the first thing most people try.",
+      "items": [
+        {
+          "title": "The catch",
+          "body": "You capture what's on screen, not the video itself. The frame usually comes out smaller than the source resolution, with player controls, progress bars and burned-in subtitles baked into the image."
+        },
+        {
+          "title": "When it's fine",
+          "body": "A rough reference still — something to sketch over or paste into notes — is exactly what a screenshot is for."
+        },
+        {
+          "title": "When it's wrong",
+          "body": "Anything you publish. A cropped screenshot of a player is visibly a screenshot, and the softness shows up the moment the image is enlarged."
+        }
+      ]
+    },
+    {
+      "id": "browser-frame-picking",
+      "title": "Method 2: precise frame picking in the browser",
+      "body": "Load your local video into a browser tool, move to the exact timecode, and export the frame at full resolution — nothing is uploaded anywhere. This is what the site's own tool does, and it's built for exactly the thumbnail-and-tutorial use case.",
+      "items": [
+        {
+          "title": "Converting between timecode and frame number",
+          "body": "Frames and seconds are the same information in two units: seconds × frame rate = frame number, and frame number ÷ frame rate = seconds. At 30 fps, frame 126 sits at 126 ÷ 30 = 4.200 s. Run the math in either direction and you can step straight to the frame you want."
+        },
+        {
+          "title": "Why precision matters",
+          "body": "Frame-accurate positioning means no missed expressions, no motion blur from a near-miss pause, and a repeatable result when you need the same frame from several takes."
+        }
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "title": "Method 3: FFmpeg on the command line",
+      "body": "FFmpeg is free, scriptable and everywhere — and honestly, installing and learning it just to grab one frame is overkill.",
+      "items": [
+        {
+          "title": "Worth it when",
+          "body": "You're extracting frames as part of a script, processing hundreds of files, or working on a server where a command line is already open. Then FFmpeg is the right tool and pays back the setup time immediately."
+        },
+        {
+          "title": "Overkill when",
+          "body": "You need one frame from one video, once. Installing a command-line suite to do what a browser tool does in a few clicks is time spent learning instead of working."
+        },
+        {
+          "title": "The commands",
+          "body": "If you're going the command-line route, the [FFmpeg frame extraction guide](/ffmpeg-extract-frame/) walks through the exact commands, flags and gotchas."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-batch",
+      "title": "Formats and batch extraction",
+      "body": "What you get out, and what the words on the export button mean.",
+      "items": [
+        {
+          "title": "Single frame",
+          "body": "One still image, exported as PNG or JPG, at the source's own frame rate and resolution — so 'full resolution' means the extracted frame matches the video file's own pixel dimensions exactly, with no upscaling or shrinking on the way out."
+        },
+        {
+          "title": "Batch as a ZIP",
+          "body": "When you need many frames — an image sequence for reference boards or animation — batch extraction hands you all of them packed into a single ZIP."
+        },
+        {
+          "title": "JPG or PNG",
+          "body": "JPG is smaller and fine for photos and stills destined for the web. PNG is lossless — reach for it when the frame contains text, sharp UI edges, or anything you'll edit and re-save, because JPG's compression smudges exactly those details."
+        }
+      ]
+    },
+    {
+      "id": "try-it-here",
+      "title": "Extract your frame right here",
+      "body": "If you came for the online way, you can do it on this page: load your local video, move to the timecode, and export a PNG — or a batch ZIP — with no upload and no account, free."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do my extracted frames look blurry?",
+      "answer": "Usually the softness was already in the video: heavily compressed sources and low-bitrate uploads smear fine detail, and any scaling along the way — a screenshot of a player window, or an export smaller than the source — adds more. Decoding the frame directly from the file at its native resolution, the way the browser tool does, is the sharpest a frame can possibly be."
+    },
+    {
+      "question": "Is my video uploaded anywhere?",
+      "answer": "Not with the browser tool on this site — the video is read and decoded on your own device and never leaves it. Online upload tools work differently: they send your file to a server before extracting, so check their handling before using one with anything private."
+    },
+    {
+      "question": "What are the limits of each method?",
+      "answer": "Player screenshots can't beat the player's own output quality. Upload tools trade your privacy and your wait for convenience. FFmpeg needs an install and commands but scales to any batch. The browser tool handles anything a browser tab can hold — very large or very long files are where paid cloud processing takes over."
+    }
+  ]
+}

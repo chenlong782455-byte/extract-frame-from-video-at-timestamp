@@ -169,7 +169,7 @@
     },
     {
       "question": "Can I still extract a batch or an image sequence?",
-      "answer": "Yes. From one loaded video, take frames at a fixed interval, a fixed count, or a pasted list of timestamps, and download them as a numbered ZIP — the browser equivalent of ffmpeg's fps filter and %04d naming, without writing the loop."
+      "answer": "Yes. From one loaded video, take frames at a fixed interval, a fixed count, or a pasted list of timestamps, and download them as a numbered ZIP — the browser equivalent of ffmpeg's fps filter and %04d naming, without writing the loop. Still choosing between methods? The [how to extract frames from video guide](/how-to-extract-frames-from-video/) compares player screenshots, stepping, ffmpeg and the browser tool side by side."
     }
   ],
   "schema": {
