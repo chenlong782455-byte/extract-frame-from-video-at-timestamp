@@ -215,6 +215,7 @@ export default function HomePage({ route, content, config }: import("@/component
               {s.body ? <p className="ss-sec-lede"><InlineText text={s.body} /></p> : null}
               {s.id === "formats" ? <FormatsTable /> : null}
               {s.id === "worked-example" ? <WorkedExampleTable /> : null}
+              {s.id === "how-it-works" ? <PipelineFigure /> : null}
               {s.steps ? (
                 <ol className="ss-list-steps">
                   {s.steps.map((st) => (
@@ -227,7 +228,6 @@ export default function HomePage({ route, content, config }: import("@/component
                   ))}
                 </ol>
               ) : null}
-              {s.id === "how-it-works" ? <PipelineFigure /> : null}
               {s.id === "limitations" && s.items ? (
                 <LimitsTable items={s.items} />
               ) : s.items ? (

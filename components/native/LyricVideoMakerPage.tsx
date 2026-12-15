@@ -26,6 +26,41 @@ function InlineText({ text }: { text: string }): ReactNode {
   );
 }
 
+/** Same code-drawn figure family as the homepage's pipeline figure (shared .ss-figure kit). */
+function LyricPipelineFigure() {
+  return (
+    <figure className="ss-figure">
+      <svg
+        viewBox="0 0 760 150"
+        role="img"
+        aria-label="Your pasted lyrics, the tap that records each line's start time over the song, and the finished MP4 — rendered in your browser with no watermark."
+      >
+        <rect className="fx-box" x="10" y="40" width="170" height="70" rx="10" />
+        <text x="95" y="70" textAnchor="middle">Your lyrics</text>
+        <text className="fx-sub" x="95" y="92" textAnchor="middle">pasted, blank lines skipped</text>
+        <g className="fx-flow">
+          <line x1="188" y1="75" x2="246" y2="75" />
+          <polygon points="246,69 260,75 246,81" />
+        </g>
+        <rect className="fx-accent" x="268" y="40" width="190" height="70" rx="10" />
+        <text className="fx-sub" x="363" y="66" textAnchor="middle">Tap each line&apos;s start</text>
+        <text className="fx-mono fx-accent-text" x="363" y="94" textAnchor="middle">00:01:04.320</text>
+        <g className="fx-flow">
+          <line x1="466" y1="75" x2="524" y2="75" />
+          <polygon points="524,69 538,75 524,81" />
+        </g>
+        <rect className="fx-box" x="546" y="40" width="204" height="70" rx="10" />
+        <text x="648" y="70" textAnchor="middle">The lyric video</text>
+        <text className="fx-sub" x="648" y="92" textAnchor="middle">MP4 · no watermark, on this device</text>
+      </svg>
+      <figcaption>
+        Paste the lines, tap each one&apos;s start time over the song, and the finished MP4 downloads
+        from your browser — no watermark, nothing uploaded.
+      </figcaption>
+    </figure>
+  );
+}
+
 type Step = { title: string; body: string };
 type Faq = { question: string; answer: string };
 
@@ -83,7 +118,22 @@ export default function LyricVideoMakerPage({
                   <InlineText text={s.body} />
                 </p>
               ) : null}
-              {steps?.length ? (
+              {s.id === "how-it-works" ? <LyricPipelineFigure /> : null}
+              {s.id === "details" && steps?.length ? (
+                <div className="ss-scroll ss-quick-table">
+                  <table>
+                    <caption>What you get, at a glance</caption>
+                    <tbody>
+                      {steps.map((it) => (
+                        <tr key={it.title}>
+                          <th scope="row">{it.title}</th>
+                          <td><InlineText text={it.body} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : steps?.length ? (
                 <ol className="steps" style={{ listStyle: s.steps ? undefined : "none" }}>
                   {steps.map((it) => (
                     <li key={it.title}>
