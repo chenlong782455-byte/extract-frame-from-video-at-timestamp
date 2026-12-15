@@ -80,7 +80,7 @@
     },
     {
       "question": "What format is the download?",
-      "answer": "A standard MP4 with no watermark, ready to upload to any platform. The audio you loaded stays on your device throughout, because rendering happens in your browser."
+      "answer": "A standard MP4 with no watermark, ready to upload to any platform. The audio you loaded stays on your device throughout, because rendering happens in your browser. If you also need a single still frame from a video, the [how to extract frames from video](/how-to-extract-frames-from-video/) guide walks through the free browser tool that does it."
     },
     {
       "question": "Can I use this for the whole song, not just a clip?",
