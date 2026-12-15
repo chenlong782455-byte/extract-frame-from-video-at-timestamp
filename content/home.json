@@ -70,6 +70,21 @@
       "body": "Everything the tool saves is listed below — nothing is upsold. The depth — resolutions, true frame times, every flag explained — lives in the [frame-grab guide](/ffmpeg-extract-frame/)."
     },
     {
+      "id": "privacy",
+      "title": "Your video stays on your device",
+      "body": "The free tool runs entirely in your browser. Your file is decoded locally and is never uploaded to any server — you can extract frames with the network cable unplugged.",
+      "items": [
+        {
+          "title": "No account, no counter",
+          "body": "No sign-in, no usage count, no watermark. Use it as often as the job needs."
+        },
+        {
+          "title": "What the paid plans change",
+          "body": "Pro plans sell cloud processing for files too big for a browser. That is a separate, optional service: it sends your video to a server, and only people who choose it use it."
+        }
+      ]
+    },
+    {
       "id": "limitations",
       "title": "Honest limits",
       "body": "What a browser tool cannot do, said plainly.",
@@ -181,6 +196,7 @@
         "@id": "https://framefromvideo.com/",
         "url": "https://framefromvideo.com/",
         "name": "Extract Frame From Video at Timestamp – Free, No Upload",
+        "dateModified": "2026-12-14",
         "isPartOf": {
           "@id": "https://framefromvideo.com/#website"
         },

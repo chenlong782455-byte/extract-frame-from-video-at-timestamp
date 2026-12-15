@@ -31,6 +31,17 @@ function InlineText({ text }: { text: Inline }): ReactNode {
 type Item = { title: string; body: string };
 type Section = { id: string; title: string; body: string; steps?: Item[]; items?: Item[] };
 
+/** The last-updated date in the page language. */
+function formatDate(iso: string, language: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  try {
+    return new Intl.DateTimeFormat(language, { year: "numeric", month: "long", day: "numeric" }).format(date);
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
 /** A visual anchor drawn in code, showing what the section's copy says.
  *  Facts only: every label in these figures comes from the page's own text. */
 function PipelineFigure() {
@@ -253,6 +264,15 @@ export default function HomePage({ route, content, config }: import("@/component
               ) : null}
             </section>
           ))}
+
+          {route.lastModified ? (
+            <p className="ss-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>
+                {formatDate(route.lastModified, config.language)}
+              </time>
+            </p>
+          ) : null}
 
           <div className="ss-end">
             <a className="ss-primary" href="#tool">{primaryCta.label}</a>

@@ -15,8 +15,6 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Footer, Header } from "@/components/Layout";
 
-const BRAND_NAME = "Frame from Video";
-
 export function SiteHeader({
   config,
   currentPath,
@@ -28,11 +26,15 @@ export function SiteHeader({
   const path = currentPath ?? routePath;
   const current = (href: string) => (path === href ? "page" : undefined);
   const guides = config.navGroups?.[0]?.items ?? [];
+  // First Tab stop on every page: a skip link to the main content. All native
+  // pages render <main id="main">.
   return (
-    <Header
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header
       brand={
         <Brand
-          name={BRAND_NAME}
+          name={config.brandName}
           logo={
             config.brandLogo ? (
               <img
@@ -64,6 +66,7 @@ export function SiteHeader({
           : undefined
       }
     />
+    </>
   );
 }
 
@@ -73,7 +76,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       smallprint={
         <>
           {config.footerNote ? <p>{config.footerNote}</p> : null}
-          <p>© {new Date().getFullYear()} Frame from Video. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {config.brandName}. All rights reserved.</p>
         </>
       }
     >

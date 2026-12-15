@@ -35,6 +35,7 @@ export default function ContactPage({
     heroText: string;
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections: Array<{ id: string; title: string; body: string; items?: { title: string; body: string }[] }>;
+    faq?: { question: string; answer: string }[];
   };
   const t = uiStringsFor(config.language) as unknown as Record<string, string>;
   const formStrings: Record<string, string> = {
@@ -46,8 +47,6 @@ export default function ContactPage({
     stored: "Your message was stored. A reply comes by email in a few days.",
     failed: "The message could not be stored. Please try again in a moment.",
   };
-  const write = c.sections.find((s) => s.id === "what-to-write-about");
-  const cannot = c.sections.find((s) => s.id === "what-we-cannot-help-with");
   return (
     <div className="wrap">
       <SiteHeader config={siteConfig} currentPath={route.path} />
@@ -63,34 +62,41 @@ export default function ContactPage({
             <ContactForm strings={formStrings} />
           </div>
           <div className="contact-info">
-            {write ? (
-              <section id={write.id} aria-labelledby={`${write.id}-h`}>
-                <h2 id={`${write.id}-h`}>{write.title}</h2>
-                <p className="prose" style={{ maxWidth: "60ch" }}>
-                  <InlineText text={write.body} />
+            {c.sections.map((s) => (
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+                <h2 id={`${s.id}-h`}>{s.title}</h2>
+                <p className="prose">
+                  <InlineText text={s.body} />
                 </p>
-                <ul className="itemlist">
-                  {(write.items ?? []).map((it) => (
-                    <li key={it.title}>
-                      <h3>{it.title}</h3>
-                      <p className="prose" style={{ maxWidth: "60ch" }}>
-                        <InlineText text={it.body} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+                {s.items?.length ? (
+                  <ul className="itemlist">
+                    {s.items.map((it) => (
+                      <li key={it.title}>
+                        <h3>{it.title}</h3>
+                        <p className="prose">
+                          <InlineText text={it.body} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </section>
-            ) : null}
-            {cannot ? (
-              <section id={cannot.id} aria-labelledby={`${cannot.id}-h`}>
-                <h2 id={`${cannot.id}-h`}>{cannot.title}</h2>
-                <p className="prose" style={{ maxWidth: "60ch" }}>
-                  <InlineText text={cannot.body} />
-                </p>
-              </section>
-            ) : null}
+            ))}
           </div>
         </div>
+
+        {c.faq?.length ? (
+          <div className="ss-faq">
+            {c.faq.map((qa) => (
+              <details key={qa.question} className="ss-faq-item">
+                <summary>{qa.question}</summary>
+                <p className="prose">
+                  <InlineText text={qa.answer} />
+                </p>
+              </details>
+            ))}
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} />
     </div>

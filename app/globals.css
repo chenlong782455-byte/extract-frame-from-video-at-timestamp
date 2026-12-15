@@ -71,6 +71,30 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 :where(.ss-small, small, figcaption, .muted) { color: var(--text-dim); }
 .muted { color: var(--text-dim); }
 .mono, code, kbd, samp, time.ts { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+/* code blocks fold into the container, never past the viewport (shared rule) */
+pre, .codeblock {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+/* first Tab stop: the skip link is off-screen until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+  border-radius: var(--radius-ctl, 8px);
+  text-decoration: none;
+  outline-offset: -2px;
+}
+.ss-updated { color: var(--text-dim); font-size: 14px; margin-top: 24px; }
 strong { color: var(--text); font-weight: 600; }
 /* no thin rules between content: sections separate by space and tone */
 hr { border: 0; }
