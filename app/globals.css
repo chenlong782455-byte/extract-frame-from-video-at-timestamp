@@ -543,3 +543,48 @@ a.ss-primary { text-decoration: none; }
   .ss-sec-grid { grid-template-columns: 1fr; }
   .ss-body { gap: 48px; margin-top: 48px; }
 }
+
+/* --- Post-launch repair: reading pages (guides, lyric maker, pricing) --- */
+
+/* Code blocks: the full text stays visible — wrapped, never clipped or
+   overrunning the reading column (whole-site findings 1-2). */
+.codeblock {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.codeblock code {
+  font-family: var(--ss-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Long list items read as their own point: one beat between them (finding 6). */
+ol.steps > li + li,
+ul.itemlist > li + li,
+dl.faq > div + div {
+  margin-block-start: 0.6em;
+}
+
+/* Reading measure: answers and prose cap at ~80 characters a line (findings 4, 7). */
+dd,
+.prose {
+  max-inline-size: 80ch;
+}
+
+/* The aside column keeps reading width for its own prose: at ~40% of the
+   container a 15px line carries 45+ characters (finding 7). */
+.ss-body[data-aside] > aside {
+  flex-basis: min(40%, 34rem);
+}
+
+/* Same-level blocks in a stacked page take one token of room between them
+   (finding 5); the h1 head and the tool below it stay tight. */
+main > section + section,
+main > section + .page-head {
+  margin-block-start: var(--ss-section, 56px);
+}

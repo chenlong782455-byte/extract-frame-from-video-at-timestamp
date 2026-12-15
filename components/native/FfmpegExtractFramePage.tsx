@@ -90,7 +90,7 @@ export default function FfmpegExtractFramePage({
           </header>
 
           {c.sections.map((s) => {
-            const aside = s.steps?.length ? (
+            const list = s.steps?.length ? (
               <ol className="steps">
                 {s.steps.map((st) => (
                   <li key={st.title}>
@@ -113,9 +113,14 @@ export default function FfmpegExtractFramePage({
                 ))}
               </ul>
             ) : undefined;
+            // A short body beside a tall list leaves an empty column: only pair
+            // an aside with a body long enough to hold its own column; a short
+            // body leads, the list spans the full reading column below it.
+            const pairedAside = list && (s.body?.length ?? 0) > 320 ? list : undefined;
             return (
-              <Section key={s.id} id={s.id} title={s.title} aside={aside}>
+              <Section key={s.id} id={s.id} title={s.title} aside={pairedAside}>
                 {s.body ? <BodyWithCode text={s.body} /> : null}
+                {list && !pairedAside ? list : null}
                 {s.table ? (
                   <table>
                       <caption>{s.table.caption}</caption>

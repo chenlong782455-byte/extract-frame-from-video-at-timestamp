@@ -578,17 +578,6 @@ export default function FrameTool({
                 <p className="ss-drop-title">{t.toolZoneTitle}</p>
                 <p className="ss-drop-hint">{t.toolZoneHint}</p>
                 <span className="file ss-drop-choose">{t.chooseFile}</span>
-                <a
-                  href="#tool"
-                  className="quiet-link"
-                  data-shipsite-example=""
-                  onClick={(e) => {
-                    e.preventDefault();
-                    loadSample();
-                  }}
-                >
-                  {t.trySample}
-                </a>
               </label>
             )}
             {state === "reading" && (
@@ -679,6 +668,7 @@ export default function FrameTool({
               </p>
             </div>
 
+            {hasVideo && (
             <div className="ss-scrub">
               <input
                 className="ss-range"
@@ -696,7 +686,9 @@ export default function FrameTool({
                 disabled={state !== "ready"}
               />
             </div>
+            )}
 
+            {hasVideo && (
             <div className="ss-steps">
               <button
                 type="button"
@@ -715,6 +707,7 @@ export default function FrameTool({
                 {t.nextFrame}
               </button>
             </div>
+            )}
 
             <button
               type="button"
@@ -908,6 +901,16 @@ export default function FrameTool({
       </div>
 
       <div className="ss-hero-intro">
+        <p>
+          <button
+            type="button"
+            className="quiet-link"
+            data-shipsite-example=""
+            onClick={loadSample}
+          >
+            {t.trySample}
+          </button>
+        </p>
         <p>{intro}</p>
       </div>
     </section>

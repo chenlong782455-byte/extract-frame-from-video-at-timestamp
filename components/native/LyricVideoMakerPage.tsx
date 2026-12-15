@@ -89,12 +89,12 @@ export default function LyricVideoMakerPage({
           <h1>{c.h1}</h1>
         </div>
 
-        <section id="lyric-tool" aria-labelledby="lyric-tool-h" style={{ padding: "8px 0 clamp(32px, 5vw, 56px)" }}>
+        <section id="lyric-tool" aria-labelledby="lyric-tool-h">
           <h2 id="lyric-tool-h" className="sr-only">Lyric video maker</h2>
           <LyricVideoTool t={t} />
         </section>
 
-        <div className="page-head" style={{ paddingTop: 0 }}>
+        <div className="page-head">
           <p className="lede">{c.heroText}</p>
           {c.ctas?.length ? (
             <p className="quiet-row" style={{ marginTop: 14 }}>

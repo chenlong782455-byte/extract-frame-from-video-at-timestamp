@@ -61,33 +61,39 @@ export default function ExtractFramesGuidePage({
             ) : null}
           </header>
 
-          {c.sections.map((s) => (
-            <Section
-              key={s.id}
-              id={s.id}
-              title={s.title}
-              aside={
-                s.items?.length ? (
-                  <ul className="itemlist">
-                    {s.items.map((it) => (
-                      <li key={it.title}>
-                        <h3>{it.title}</h3>
-                        <p className="prose">
-                          <InlineText text={it.body} />
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : undefined
-              }
-            >
-              {s.body ? (
-                <p className="prose">
-                  <InlineText text={s.body} />
-                </p>
-              ) : null}
-            </Section>
-          ))}
+          {c.sections.map((s) => {
+            const list = s.items?.length ? (
+              <ul className="itemlist">
+                {s.items.map((it) => (
+                  <li key={it.title}>
+                    <h3>{it.title}</h3>
+                    <p className="prose">
+                      <InlineText text={it.body} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : undefined;
+            // A short body beside a tall list leaves an empty column: only
+            // pair an aside with a body long enough to hold its own column;
+            // otherwise the list spans the full reading column below it.
+            const pairedAside = list && (s.body?.length ?? 0) > 320 ? list : undefined;
+            return (
+              <Section
+                key={s.id}
+                id={s.id}
+                title={s.title}
+                aside={pairedAside}
+              >
+                {s.body ? (
+                  <p className="prose">
+                    <InlineText text={s.body} />
+                  </p>
+                ) : null}
+                {list && !pairedAside ? list : null}
+              </Section>
+            );
+          })}
 
           {c.faq?.length ? (
             <Section id="faq" title="Frequently asked questions">
