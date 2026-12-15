@@ -550,10 +550,10 @@ export default function FrameTool({
         >
           <div className="ss-tool-part">
             {!hasVideo && (
-              <div
+              <label
+                htmlFor="frame-video"
                 className={"ss-drop" + (dragOver ? " is-drag" : "")}
                 data-dropzone=""
-                onClick={() => fileRef.current?.click()}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragOver(true);
@@ -577,18 +577,7 @@ export default function FrameTool({
                 </svg>
                 <p className="ss-drop-title">{t.toolZoneTitle}</p>
                 <p className="ss-drop-hint">{t.toolZoneHint}</p>
-                {/* stopPropagation: the click must not bubble to the zone's onClick,
-                    which would fire a second .click() on the file input while the
-                    picker is opening (seen to disturb the picker on mobile). */}
-                <label
-                  htmlFor="frame-video"
-                  className="file ss-drop-choose"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                  }}
-                >
-                  {t.chooseFile}
-                </label>
+                <span className="file ss-drop-choose">{t.chooseFile}</span>
                 <a
                   href="#tool"
                   className="quiet-link"
@@ -600,7 +589,7 @@ export default function FrameTool({
                 >
                   {t.trySample}
                 </a>
-              </div>
+              </label>
             )}
             {state === "reading" && (
               <div className="ss-reading" role="status">
