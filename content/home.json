@@ -18,6 +18,11 @@
   ],
   "sections": [
     {
+      "id": "exact-timestamp",
+      "title": "How to extract a frame at an exact timestamp",
+      "body": "Open a local video, paste your timecode in h:mm:ss.mmm form — for example 00:04:17.500 — into the timestamp field, and the tool jumps straight to that frame. Save it as a full-size PNG at the video's native resolution. For more than one moment from the same video, paste a list of exact timestamps and download every frame as one ZIP."
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Three steps, all on your device. The video never leaves your browser while you work.",
@@ -85,19 +90,48 @@
     },
     {
       "id": "worked-example",
-      "title": "Worked example: enter 4.200 s → actual frame time readout (frame 126 at 30 fps)",
-      "body": "Type 4.200 into the timestamp field of a 30 fps video: 126 ÷ 30 = 4.200 s, so the frame sitting at 4.200 s is frame 126, and that is the frame the tool saves at 00:00:04.200. The tool shows the requested time and the actual frame time as two separate readouts, so what you asked for and what you got are never mixed up. The [frame-grab guide](/ffmpeg-extract-frame/) carries the frame ↔ timecode formula if you work in frame numbers."
+      "title": "Worked example: enter 4.200 s → actual frame time (frame 126 at 30 fps)",
+      "body": "Type 4.200 into the timestamp field of a 30 fps video: 126 ÷ 30 = 4.200 s, so the frame sitting at 4.200 s is frame 126, and that is the frame the tool saves at 00:00:04.200. The tool shows the requested time and the actual frame time as two separate readouts, so what you asked for and what you got are never mixed up. The [frame-grab guide](/ffmpeg-extract-frame/) applies the same conversion to ffmpeg commands."
+    },
+    {
+      "id": "timestamp-frame-conversion",
+      "title": "Timestamp ↔ frame number conversion: frame ÷ fps",
+      "body": "One formula covers both directions: frame time in seconds = frame number ÷ frame rate, and frame number = time × frame rate. So frame 126 at 30 fps sits at 126 ÷ 30 = 4.200 s (00:00:04.200); frame 100 at 25 fps sits at 100 ÷ 25 = 4.000 s; frame 300 at 60 fps sits at 300 ÷ 60 = 5.000 s."
+    },
+    {
+      "id": "exact-vs-nearest",
+      "title": "Exact vs nearest frame: how the tool lands on the frame you asked for",
+      "body": "A video stores frames at fixed intervals of 1/fps, so your requested time usually falls between two of them — at 30 fps, between 4.166 s (frame 125) and 4.200 s (frame 126). The tool decodes the frames around your timestamp and saves the one that actually carries your moment, then shows the requested time and the actual frame time as two separate readouts, so you always know which frame you got."
+    },
+    {
+      "id": "timestamp-formats",
+      "title": "Timestamp formats the input accepts (seconds and h:mm:ss.mmm)",
+      "body": "You can type plain seconds (4.2 or 4.200), minutes:seconds (4:17.500), or full hours:minutes:seconds.milliseconds (00:04:17.500) — the tool parses all of them into the same moment. Milliseconds are optional, and a comma works in place of the dot. Nothing more precise is needed, because a single frame at 30 fps lasts about 33 ms."
+    },
+    {
+      "id": "frame-stepping",
+      "title": "Stepping one frame when the timecode lands between frames",
+      "body": "When the actual frame time is not quite the moment you meant, use the ◀ 1 frame and 1 frame ▶ buttons: each step decodes the neighbouring frame and moves the readout by exactly one frame — about 33 ms at 30 fps. Nudge either way until the picture is the one you wanted, then save."
+    },
+    {
+      "id": "batch-zip",
+      "title": "Batch: paste several exact timestamps, get a ZIP",
+      "body": "For more than one moment from the same video, open the batch panel and paste one timestamp per line — 1.5, 12, 30.25, or any mix of the formats the timestamp field accepts. The tool extracts each frame at the video's native resolution and downloads them all as one ZIP in playback order. Fixed intervals and fixed counts work the same way."
     },
     {
       "id": "faq",
-      "title": "FAQ",
+      "title": "Common questions: how long, will it be blurry, can I batch",
       "body": "Short answers to the questions people ask before their first export."
     }
   ],
   "faq": [
     {
       "question": "How do I extract a frame from a video at an exact timestamp?",
-      "answer": "Open the video in the tool above, type the timestamp (for example 00:04:17.500), and save the frame as a PNG. Because frames are decoded locally, you can also step one frame at a time until the picture is exactly right. Nothing uploads; the whole job runs in your browser and takes a few seconds."
+      "answer": "Open the video in the tool above, type the timestamp (for example 00:04:17.500), and save the frame as a PNG. Because frames are decoded locally, you can also step one frame at a time until the picture is exactly right. Nothing uploads; the whole job runs in your browser. Weighing up every method? The [how to extract frames from video](/how-to-extract-frames-from-video/) guide compares player screenshots, frame stepping, ffmpeg and this tool side by side."
+    },
+    {
+      "question": "How long does extracting a frame take?",
+      "answer": "A few seconds for a single frame once the video is loaded. The tool decodes the video on your device and seeks straight to your timestamp, so the wait depends on your machine, not a server queue."
     },
     {
       "question": "Is it really free, and is there a watermark?",
@@ -109,11 +143,15 @@
     },
     {
       "question": "Can I extract multiple frames at once?",
-      "answer": "Yes. From one loaded video you can extract a batch at a fixed interval (say one frame every 2 seconds), a fixed count, or from a pasted list of timestamps. The frames arrive as a ZIP, numbered so they stay in order as an image sequence."
+      "answer": "Yes. A pasted list of exact timestamps, a fixed interval or a fixed count all extract in one run from the same loaded video — the batch section above has the details."
     },
     {
       "question": "How is this different from ffmpeg?",
       "answer": "ffmpeg is the classic command-line way to grab frames, and it is excellent once you know the flags. If you would rather click than type, this tool does the same job for one video in your browser — see the [FFmpeg-style frame grab page](/ffmpeg-extract-frame/) for the comparison, and the [lyric video maker](/lyric-video-maker/) if your job is lyrics, not frames."
+    },
+    {
+      "question": "Why does the actual frame time differ from the timestamp I entered?",
+      "answer": "Because frames exist only at fixed intervals of 1/fps, a requested time usually sits between two of them — the tool saves the frame it actually lands on and reports that frame's own time beside the one you asked for. The gap is one frame step at most: about 33 ms at 30 fps, 20 ms at 50 fps."
     }
   ],
   "schema": {
