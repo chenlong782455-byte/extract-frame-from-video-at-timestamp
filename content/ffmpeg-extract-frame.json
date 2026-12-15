@@ -42,6 +42,10 @@
         {
           "title": "True frame time: trust time= and ffprobe, not your timecode",
           "body": "time= on the final progress line is where decoding stopped; ffprobe on the written PNG gives the frame's own timestamp. Use that for the filename."
+        },
+        {
+          "title": "Convert between frame numbers and timecodes",
+          "body": "One formula covers both directions: frame time in seconds = frame number ÷ frame rate, so frame 126 at 30 fps sits at 126 ÷ 30 = 4.200 s — the timecode 00:00:04.200. The other way round, frame number = time in seconds × frame rate (4.200 × 30 = frame 126). The browser tool on the home page shows the requested time and the actual frame time as two separate readouts, so the two never mix."
         }
       ]
     },

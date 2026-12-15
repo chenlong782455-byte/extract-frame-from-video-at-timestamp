@@ -38,7 +38,7 @@
         },
         {
           "title": "Cloud Pass",
-          "body": "$12 once, valid 30 days. 2,500 cloud frames over those 30 days, no renewal: one burst of cloud capacity for one season of tutorials or one batch delivery."
+          "body": "$12 once, valid 30 days. 2,500 cloud frames in that window, no renewal: one burst of cloud capacity for one season of tutorials or one batch delivery."
         }
       ]
     },
@@ -144,11 +144,11 @@
   "faq": [
     {
       "question": "Is there a limit on the free tool?",
-      "answer": "On your device, no: single frames, batch ZIP and lyric videos run in your browser with no count, no watermark and no account. Only cloud frames are counted — 1,500 a month on Pro, 4,000 on Studio, or 2,500 over 30 days on the $12 Cloud Pass — because those run on our server."
+      "answer": "On your device, no: single frames, batch ZIP and lyric videos run in your browser with no count, no watermark and no account. Only cloud frames are counted — 1,500 a month on Pro, 4,000 on Studio, or the Cloud Pass's one-off burst — because those run on our server."
     },
     {
       "question": "What is a cloud frame?",
-      "answer": "One frame extracted by our server instead of your device. Cloud frames exist because some videos are too big or too long for a browser tab. Your first 1,500 a month come with Pro; a $12 Cloud Pass buys 2,500 for 30 days without subscribing."
+      "answer": "One frame extracted by our server instead of your device. Cloud frames exist because some videos are too big or too long for a browser tab. Each plan's price, allowance and validity is on the [plan cards](#plans) above."
     },
     {
       "question": "How do I cancel a subscription?",
