@@ -29,17 +29,13 @@
     {
       "id": "limits-of-help",
       "title": "What the site cannot help with",
-      "body": "The site cannot recover a video file you lost, remove rights holders' material from videos, or give legal advice about footage you do not own. The owner reads messages personally, usually within a few days; there is no phone support and no chat."
+      "body": "The site cannot recover a video file you lost, remove rights holders' material from videos, or give legal advice about footage you do not own. The owner reads messages personally and usually replies within a few days; support is handled right here through the form, on any device."
     }
   ],
   "faq": [
     {
-      "question": "What can this site not help with?",
-      "answer": "The site cannot recover a video file you lost, remove rights holders' material from videos, or give legal advice about footage you do not own. For feature requests and everything else, the form is the right channel."
-    },
-    {
-      "question": "When will I get an answer?",
-      "answer": "The owner reads messages personally, usually within a few days. There is no phone support and no chat."
+      "answer": "The owner reads messages personally, usually within a few days. Support runs through this form on any phone or computer, so you can reach the site from wherever you are.",
+      "question": "When will I get an answer?"
     }
   ],
   "schema": {
