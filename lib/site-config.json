@@ -294,6 +294,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-extract-frames-from-video/",
+      "contentKey": "how-to-extract-frames-from-video",
+      "role": "guide",
+      "title": "How to Extract Frames from Video: 4 Reliable Ways",
+      "description": "Player screenshots, frame-by-frame stepping, FFmpeg, or a browser tool: compare four ways to extract frames from video and pick the right one for your job.",
+      "index": true,
+      "navLabel": "Extract Frames Guide",
+      "lastModified": "2026-12-15",
+      "canonical": "/how-to-extract-frames-from-video/"
     }
   ],
   "nav": [
@@ -317,6 +328,10 @@
         {
           "label": "FFmpeg frame grab",
           "href": "/ffmpeg-extract-frame/"
+        },
+        {
+          "label": "Extract Frames Guide",
+          "href": "/how-to-extract-frames-from-video/"
         }
       ]
     }
@@ -1516,6 +1531,10 @@
         {
           "label": "FFmpeg frame grab",
           "href": "/ffmpeg-extract-frame/"
+        },
+        {
+          "label": "Extract Frames Guide",
+          "href": "/how-to-extract-frames-from-video/"
         },
         {
           "label": "Pricing",
