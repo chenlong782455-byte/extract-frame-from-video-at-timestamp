@@ -114,7 +114,7 @@ export default function LyricVideoMakerPage({
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
               <h2 id={`${s.id}-h`}>{s.title}</h2>
               {s.body ? (
-                <p className="section-body prose" style={{ maxWidth: "65ch" }}>
+                <p className="section-body prose">
                   <InlineText text={s.body} />
                 </p>
               ) : null}

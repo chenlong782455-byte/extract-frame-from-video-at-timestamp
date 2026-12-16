@@ -481,8 +481,8 @@ progress::-moz-progress-bar { background: var(--accent); }
 
 /* ── The home hero: one headline line, the tool, one intro line ───────────── */
 .ss-hero { display: flex; flex-direction: column; gap: 18px; }
-.ss-hero-head h1 { margin: 0; max-width: 34ch; }
-.ss-hero-intro { max-width: 68ch; color: var(--text-dim); line-height: 1.6; }
+.ss-hero-head h1 { margin: 0; max-width: 34ch; font-size: var(--text-display); }
+.ss-hero-intro { max-width: 56ch; color: var(--text-dim); line-height: 1.6; }
 .ss-hero-intro p { margin: 0; }
 
 /* the tool's two columns: source and controls left, the answer right */
@@ -546,8 +546,8 @@ progress::-moz-progress-bar { background: var(--accent); }
    so restate the composition here or the aside stacks under the prose. */
 .ss-body[data-aside] { display: flex; flex-wrap: wrap; align-items: flex-start; }
 .ss-sec { display: grid; gap: 18px; }
-.ss-sec h2 { margin: 0; max-width: 30ch; }
-.ss-sec-lede { margin: 0; color: var(--text-dim); line-height: 1.6; max-width: 70ch; }
+.ss-sec h2 { margin: 0; max-width: 30ch; font-size: var(--text-title); }
+.ss-sec-lede { margin: 0; color: var(--text-dim); line-height: 1.6; max-width: 56ch; }
 .ss-list-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: ss-step; }
 .ss-list-steps li { counter-increment: ss-step; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
 .ss-list-steps li::before { content: counter(ss-step) "."; font-family: var(--mono); color: var(--accent); font-size: 15px; }
@@ -600,10 +600,12 @@ dl.faq > div + div {
   margin-block-start: 0.6em;
 }
 
-/* Reading measure: answers and prose cap at ~80 characters a line (findings 4, 7). */
+/* Reading measure: answers and prose cap at about 65 characters a line
+   (findings 3, 4 and 6): long enough to read, short enough to find the
+   next line's start. */
 dd,
 .prose {
-  max-inline-size: 80ch;
+  max-inline-size: 56ch;
 }
 
 /* Quick tables: a narrow screen gives the row label its own single line
@@ -618,6 +620,10 @@ dd,
   grid-template-columns: var(--ss-lines);
 }
 .page-head > * { grid-column: content; min-inline-size: 0; }
+/* The page's own title scale: the h1 on text-display, a section head on
+   text-title, so headlines hold their rank over the 18px copy (design floor). */
+.page-head h1 { font-size: var(--text-display); line-height: 1.15; }
+main section > h2 { font-size: var(--text-title); line-height: 1.15; }
 
 /* The aside column keeps reading width for its own prose: at ~40% of the
    container a 15px line carries 45+ characters (finding 7). */
