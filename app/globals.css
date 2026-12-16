@@ -514,6 +514,9 @@ progress::-moz-progress-bar { background: var(--accent); }
 /* the batch panel, behind "More options" */
 .ss-batch { display: grid; gap: 12px; }
 .ss-batch-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+/* .ss-field is a subgrid in frame.css and only resolves inside a grid; in this flex
+   row it would collapse, so give it its own one-column layout and a real width. */
+.ss-batch-row .ss-field { display: flex; flex: 1 1 190px; flex-direction: column; align-items: stretch; min-width: 190px; }
 .ss-batch-run { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .ss-batch-go { min-height: 44px; }
 .ss-tool-more summary { cursor: pointer; color: var(--text-dim); font-size: 14px; font-weight: 600; padding: 4px 0; }
