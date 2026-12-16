@@ -27,6 +27,7 @@ _(none yet)_
 - 2026-12-03 · 修改请求时间就撤销旧图的保存资格；预览与下载必须取自同一已解码画面。 — why: 竞品实测出现过预览仍停在旧位置而下载已取新时刻的情况；就绪读数本身不能证明图片正确。 (from run_f30f8098-8ab-design)
 
 ## Open issues
+- 2026-12-16 · Open advisory repair: prose-only reading sections keep an empty right half (A6 /lyric-video-maker/ FAQ, A17 pricing 3 sections, A25 route-11 "Method 1") and section rhythm differs 34px vs 72px between /lyric-video-maker/ (from run_67063ff1-573)
 - 2026-12-06 · Home tool (/) still shows no data-shipsite-wait-offer card after 15 s of a running job, so QA's data:wait-offer line fails; needs a dismissible "coming soon" card beside the progress in components/native/ExtractFrameTool — why: Open after the contact-support copy repair, which was scoped to content/contact.json only ("change no other file"), so the component fix was forbidden there; every other check on the touched version passed. (from run_a360ed24-ca4)
 
 ## Lessons
