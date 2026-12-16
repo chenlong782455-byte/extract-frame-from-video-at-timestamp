@@ -14,7 +14,7 @@ import type { BatchFrame, BatchMode } from "@/lib/batch-extract";
 // result shows what the tool is for. data-shipsite-example on the control,
 // data-shipsite-example-credit beside it, persistent once it has run.
 const SAMPLE = {
-  url: "/samples/frame-extractor-tutorial.webm",
+  url: "/samples/frame-extractor-tutorial.mp4",
   title: "MediaWiki Translate Extenstion Tutorial 1",
   creator: "Seth Deegan",
   license: "CC0",

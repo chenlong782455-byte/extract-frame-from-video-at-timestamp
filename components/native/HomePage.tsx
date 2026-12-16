@@ -183,6 +183,158 @@ function PrivacyFigure() {
   );
 }
 
+function AnswerFigure() {
+  return (
+    <figure className="ss-figure">
+      <svg viewBox="0 0 730 122" role="img" aria-label="One timecode through the tool: 00:04:17.500 becomes 4.200 s, times 30 fps, frame 126, saved as a full-resolution PNG">
+        <rect className="fx-box" x="8" y="34" width="190" height="54" rx="10" />
+        <text x="103" y="57" textAnchor="middle">00:04:17.500</text>
+        <text className="fx-sub" x="103" y="76" textAnchor="middle">the timecode you type</text>
+        <g className="fx-flow">
+          <line x1="198" y1="61" x2="240" y2="61" />
+          <polygon points="240,55 254,61 240,67" />
+        </g>
+        <rect className="fx-box" x="262" y="34" width="190" height="54" rx="10" />
+        <text x="357" y="57" textAnchor="middle">4.200 s × 30 fps</text>
+        <text className="fx-sub" x="357" y="76" textAnchor="middle">time × frame rate</text>
+        <g className="fx-flow">
+          <line x1="452" y1="61" x2="494" y2="61" />
+          <polygon points="494,55 508,61 494,67" />
+        </g>
+        <rect className="fx-inner" x="516" y="34" width="206" height="54" rx="10" />
+        <text x="619" y="57" textAnchor="middle">frame 126</text>
+        <text className="fx-sub" x="619" y="76" textAnchor="middle">saved as a full-resolution PNG</text>
+      </svg>
+      <figcaption>One timecode, one frame: the readout the tool shows for 00:04:17.500 at 30 fps.</figcaption>
+    </figure>
+  );
+}
+
+function FrameSteppingFigure() {
+  return (
+    <figure className="ss-figure">
+      <svg
+        viewBox="0 0 760 140"
+        role="img"
+        aria-label="At 30 fps, your timecode lands between frame 125 at 4.166 s and frame 126 at 4.200 s; the 1 frame buttons move the readout by exactly one frame, about 33 ms."
+      >
+        <line className="fx-flow" x1="40" y1="70" x2="720" y2="70" />
+        <g className="fx-box">
+          <rect x="70" y="40" width="150" height="60" rx="10" />
+          <text className="fx-sub" x="145" y="64" textAnchor="middle">frame 125</text>
+          <text className="fx-mono" x="145" y="88" textAnchor="middle">4.166 s</text>
+        </g>
+        <g className="fx-accent">
+          <rect x="310" y="40" width="150" height="60" rx="10" />
+          <text className="fx-sub fx-accent-text" x="385" y="64" textAnchor="middle">your timecode</text>
+          <text className="fx-mono fx-accent-text" x="385" y="88" textAnchor="middle">between frames</text>
+        </g>
+        <g className="fx-box">
+          <rect x="550" y="40" width="150" height="60" rx="10" />
+          <text className="fx-sub" x="625" y="64" textAnchor="middle">frame 126</text>
+          <text className="fx-mono" x="625" y="88" textAnchor="middle">4.200 s</text>
+        </g>
+        <g className="fx-flow">
+          <line x1="228" y1="70" x2="300" y2="70" />
+          <polygon points="300,64 312,70 300,76" />
+          <line x1="470" y1="70" x2="540" y2="70" />
+          <polygon points="540,64 552,70 540,76" />
+        </g>
+        <text className="fx-sub" x="385" y="126" textAnchor="middle">◀ 1 frame / 1 frame ▶ moves the readout by exactly one frame — about 33 ms at 30 fps</text>
+      </svg>
+      <figcaption>One press, one frame: the step buttons decode the neighbouring frame so the saved picture is the one you meant.</figcaption>
+    </figure>
+  );
+}
+
+function BatchZipFigure() {
+  return (
+    <figure className="ss-figure">
+      <svg
+        viewBox="0 0 760 140"
+        role="img"
+        aria-label="Paste 1.5, 12 and 30.25, one per line, and the batch panel extracts each frame at native resolution and downloads one ZIP in playback order."
+      >
+        <rect className="fx-box" x="10" y="40" width="180" height="60" rx="10" />
+        <text className="fx-sub" x="100" y="64" textAnchor="middle">Pasted timestamps</text>
+        <text className="fx-mono" x="100" y="88" textAnchor="middle">1.5 · 12 · 30.25</text>
+        <g className="fx-flow">
+          <line x1="198" y1="70" x2="256" y2="70" />
+          <polygon points="256,64 270,70 256,76" />
+        </g>
+        <rect className="fx-accent" x="278" y="40" width="200" height="60" rx="10" />
+        <text className="fx-sub fx-accent-text" x="378" y="64" textAnchor="middle">Each frame extracted</text>
+        <text className="fx-mono fx-accent-text" x="378" y="88" textAnchor="middle">native resolution</text>
+        <g className="fx-flow">
+          <line x1="486" y1="70" x2="544" y2="70" />
+          <polygon points="544,64 558,70 544,76" />
+        </g>
+        <rect className="fx-box" x="566" y="40" width="184" height="60" rx="10" />
+        <text className="fx-sub" x="658" y="64" textAnchor="middle">One download</text>
+        <text className="fx-mono" x="658" y="88" textAnchor="middle">ZIP, playback order</text>
+        <text className="fx-sub" x="380" y="126" textAnchor="middle">One timestamp per line; fixed intervals and fixed counts work the same way</text>
+      </svg>
+      <figcaption>Several moments, one video, one ZIP: paste the timestamps and every frame comes back at the video&apos;s own size.</figcaption>
+    </figure>
+  );
+}
+
+function ConversionTable() {
+  return (
+    <div className="ss-scroll ss-quick-table">
+      <table>
+        <caption>Frame number ↔ time, worked out both ways</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Frame 126 at 30 fps</th>
+            <td>126 ÷ 30 = 4.200 s (00:00:04.200)</td>
+          </tr>
+          <tr>
+            <th scope="row">Frame 100 at 25 fps</th>
+            <td>100 ÷ 25 = 4.000 s</td>
+          </tr>
+          <tr>
+            <th scope="row">Frame 300 at 60 fps</th>
+            <td>300 ÷ 60 = 5.000 s</td>
+          </tr>
+          <tr>
+            <th scope="row">Any time ↔ frame</th>
+            <td>frame number = time × frame rate — 4.200 s × 30 fps = frame 126</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function TimestampFormatTable() {
+  return (
+    <div className="ss-scroll ss-quick-table">
+      <table>
+        <caption>What the timestamp field accepts</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Plain seconds</th>
+            <td>4.2 or 4.200 — milliseconds are optional.</td>
+          </tr>
+          <tr>
+            <th scope="row">Minutes:seconds</th>
+            <td>4:17.500</td>
+          </tr>
+          <tr>
+            <th scope="row">Full timecode</th>
+            <td>00:04:17.500 — hours:minutes:seconds.milliseconds.</td>
+          </tr>
+          <tr>
+            <th scope="row">Comma decimal</th>
+            <td>00:04:17,500 — a comma works in place of the dot.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function HomePage({ route, content, config }: import("@/components/native/registry").NativeRouteProps) {
   const c = content as unknown as {
     title: string;
@@ -216,6 +368,11 @@ export default function HomePage({ route, content, config }: import("@/component
               {s.id === "formats" ? <FormatsTable /> : null}
               {s.id === "worked-example" ? <WorkedExampleTable /> : null}
               {s.id === "how-it-works" ? <PipelineFigure /> : null}
+              {s.id === "ai-direct-answer" ? <AnswerFigure /> : null}
+              {s.id === "timestamp-frame-conversion" ? <ConversionTable /> : null}
+              {s.id === "timestamp-formats" ? <TimestampFormatTable /> : null}
+              {s.id === "frame-stepping" ? <FrameSteppingFigure /> : null}
+              {s.id === "batch-zip" ? <BatchZipFigure /> : null}
               {s.steps ? (
                 <ol className="ss-list-steps">
                   {s.steps.map((st) => (
