@@ -1,0 +1,112 @@
+{
+  "title": "Video Screenshot – Full-Resolution Frames, No Upload",
+  "description": "Take a screenshot from video at any timestamp: full-resolution PNG, no player interface, no upload. A worked example shows how a time maps to an exact frame.",
+  "h1": "Screenshot From Video – Full Resolution, No Player Interface",
+  "heroText": "The tool below is set for one job: take a screenshot of a video as a clean still. Drop in a video, type the timestamp, and capture frame from video as image — the decoded frame at the video's own resolution, not a picture of your player. Everything runs in this page, in your browser.",
+  "ctas": [
+    {
+      "label": "Capture a video screenshot",
+      "href": "/video-screenshot/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-time-maps-to-a-frame",
+      "title": "How a time maps to one exact frame",
+      "body": "A video is a numbered sequence of frames, so any timestamp you enter lands on exactly one of them. The math is one multiplication:\n\n**frame number = time in seconds × frame rate**\n\nWorked example: at 30 fps, the time 4.200 s sits on frame 4.200 × 30 = **frame 126**. The actual frame time is that frame back into seconds: 126 ÷ 30 = 4.200 s — which here matches what was requested. It does not always: a video's real frame rate and keyframe layout can land the decoder a frame or two off the time you typed, so the tool shows the requested time and the actual frame time as two separate readouts, and you compare them before saving.\n\nBefore you publish a screenshot from the tool, check those two readouts on the live version of this page and confirm the frame it actually displays is the one you meant. If you take frames with ffmpeg instead, the same frame-number arithmetic applies — the worked recipes are on our [FFmpeg frame extraction page](/ffmpeg-extract-frame/).",
+      "items": [
+        {
+          "title": "Requested time",
+          "body": "The timestamp you entered — 4.200 s in the example. The tool keeps it visible so you can compare it against what you got."
+        },
+        {
+          "title": "Actual frame time",
+          "body": "The decoded frame's own timestamp. When the two readouts disagree, trust the actual one for your filename and your notes."
+        }
+      ]
+    },
+    {
+      "id": "video-screenshot-vs-player-screenshot",
+      "title": "A video screenshot vs a screenshot of the player",
+      "body": "Pressing a screen-capture key on a playing video photographs the player: scaled-down video, control bars, subtitles, window edges, and the compression artifacts of a second-generation image. The tool does none of that. It decodes the frame and exports it straight from the video data — a PNG at the video's full original resolution (JPG is also available in the export options), with no player interface, no overlays, and no loss from screen capture. What you save is the frame as the video stores it.",
+      "items": [
+        {
+          "title": "Player screenshot",
+          "body": "Your display's resolution, the player's scaling, visible controls, and double compression — a photo of a video, not a frame from it."
+        },
+        {
+          "title": "This tool's export",
+          "body": "The decoded frame, original pixels, clean edges. Ready to drop into a document or design at full size."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "Three steps to a frame",
+      "body": "There is nothing else to learn — the whole job is three actions, and the video never leaves your device. Nothing is uploaded at any point; the decoding happens in this page.",
+      "items": [
+        {
+          "title": "1. Load the video",
+          "body": "Drop your file onto the tool or pick it from your folder. It stays local — the browser reads it directly from disk."
+        },
+        {
+          "title": "2. Enter or scrub to the timestamp",
+          "body": "Type a time like 4.200, or scrub the timeline and step frame by frame until the preview shows the exact picture."
+        },
+        {
+          "title": "3. Download the frame",
+          "body": "Save the still to your device with one click, in the export format you chose."
+        }
+      ]
+    },
+    {
+      "id": "common-uses",
+      "title": "What people use it for",
+      "body": "One frame, several jobs — the same capture serves all of them, because the export is clean and full-size.",
+      "items": [
+        {
+          "title": "Notes and tutorial illustrations",
+          "body": "A precise still of the moment a setting changes or a menu opens — sharper in a document than any screenshot of a paused player."
+        },
+        {
+          "title": "Thumbnails and cover images",
+          "body": "Pick the strongest image in the video and export it at full resolution, ready to crop for a cover."
+        },
+        {
+          "title": "Finding the exact picture",
+          "body": "Scrub and step frame by frame until the preview is the one you meant — no guessing between moments."
+        }
+      ]
+    },
+    {
+      "id": "capture-your-frame",
+      "title": "Capture your frame",
+      "body": "The tool is loaded at the top of this page, preset for a single screenshot. Scroll up, drop in your video, and capture the frame — and when you need more than one, the same tool exports a batch of frames as a ZIP, free, with no watermark and no account.",
+      "items": [
+        {
+          "title": "One frame",
+          "body": "Enter the timestamp, check the two readouts, download the still."
+        },
+        {
+          "title": "Many frames",
+          "body": "Switch the same tool to batch export and receive the frames as a numbered ZIP."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is a screenshot I take of a video player lower quality?",
+      "answer": "Because you are photographing a rendering of the video, not the video: the player scales the picture to your window, its controls sit on top, and your capture adds a second layer of compression. Decoding the frame directly avoids every one of those steps."
+    },
+    {
+      "question": "What file format do I get?",
+      "answer": "PNG by default, with JPG selectable in the export options."
+    },
+    {
+      "question": "Is my video uploaded to a server?",
+      "answer": "No. The tool decodes the video in your browser — the file stays on your device from load to download."
+    }
+  ]
+}

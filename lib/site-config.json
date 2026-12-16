@@ -305,6 +305,17 @@
       "navLabel": "Extract Frames Guide",
       "lastModified": "2026-12-15",
       "canonical": "/how-to-extract-frames-from-video/"
+    },
+    {
+      "path": "/video-screenshot/",
+      "contentKey": "video-screenshot",
+      "role": "tool_variant",
+      "title": "Video Screenshot – Full-Resolution Frames, No Upload",
+      "description": "Take a screenshot from video at any timestamp: full-resolution PNG, no player interface, no upload. A worked example shows how a time maps to an exact frame.",
+      "index": true,
+      "navLabel": "Video Screenshot",
+      "lastModified": "2026-12-16",
+      "canonical": "/video-screenshot/"
     }
   ],
   "nav": [
@@ -332,6 +343,10 @@
         {
           "label": "Extract Frames Guide",
           "href": "/how-to-extract-frames-from-video/"
+        },
+        {
+          "label": "Video Screenshot",
+          "href": "/video-screenshot/"
         }
       ]
     }
@@ -1530,6 +1545,10 @@
         {
           "label": "Extract Frames Guide",
           "href": "/how-to-extract-frames-from-video/"
+        },
+        {
+          "label": "Video Screenshot",
+          "href": "/video-screenshot/"
         },
         {
           "label": "Pricing",

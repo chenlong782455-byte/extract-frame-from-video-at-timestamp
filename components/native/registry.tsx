@@ -13,6 +13,7 @@ import LyricVideoMakerPage from "./LyricVideoMakerPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import ExtractFramesGuidePage from "./ExtractFramesGuidePage";
+import VideoScreenshotPage from "./VideoScreenshotPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 
@@ -33,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/ffmpeg-extract-frame/": FfmpegExtractFramePage,
   "/how-to-extract-frames-from-video/": ExtractFramesGuidePage,
+  "/video-screenshot/": VideoScreenshotPage,
   "/lyric-video-maker/": LyricVideoMakerPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
