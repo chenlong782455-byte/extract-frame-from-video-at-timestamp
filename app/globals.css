@@ -417,6 +417,21 @@ progress::-moz-progress-bar { background: var(--accent); }
 .plan-card[data-featured] { border-color: var(--accent); }
 .plan-card .price { font-family: var(--font-display); font-size: var(--step-4); font-weight: 700; color: var(--text); line-height: 1.1; }
 .plan-card .price small, .plan-card .per { font-size: var(--step--1); color: var(--text-dim); font-weight: 400; font-family: var(--font-body); }
+
+/* ── Pricing trust strip: the real last-7-days result count, and the refund /
+   cancel terms right beside the plans. The count renders only when the tools
+   actually finished something; an empty week renders nothing at all. ─────── */
+.results-proof {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem;
+  margin: 16px 0 0; padding: 10px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--step--1); color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.results-proof strong { color: var(--accent); font-family: var(--mono); font-weight: 700; }
+.offer-terms { max-width: 65ch; margin: 12px 0 0; font-size: var(--step--1); color: var(--text-dim); }
+.offer-terms a { color: var(--accent); }
 .plan-card .strike { color: var(--text-dim); text-decoration: line-through; }
 
 /* a secondary button (rare): outlined, never a second fill */

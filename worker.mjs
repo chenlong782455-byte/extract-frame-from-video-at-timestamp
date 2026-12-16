@@ -352,6 +352,23 @@ async function handleApi(request, env) {
   if (path === "/api/_site/events" && method === "POST") {
     return storeEvent(request, env);
   }
+  if (path === "/api/_site/results" && method === "GET") {
+    // Real proof for the pricing trust strip: finished jobs in the last 7
+    // days, counted from the aggregate events already recorded. Each
+    // deliverable counts once — a rendered lyric video (task_complete) or a
+    // frame export from the frame tools. No visitor ids, no PII, and no
+    // estimate: the number is only what the tools actually finished.
+    if (!env.DB) return json({ error: "results_unavailable" }, 503);
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    try {
+      const row = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE occurred_at >= ? AND (name = 'task_complete' OR (name = 'export' AND json_extract(props, '$.tool') IN ('extract-frame', 'frame-batch')))",
+      ).bind(since).first();
+      return json({ results_7d: Number(row?.n ?? 0) });
+    } catch {
+      return json({ error: "results_unavailable" }, 503);
+    }
+  }
   if (path.startsWith("/api/workflow/")) {
     return json({ error: "sign_in_required" }, 401);
   }

@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import ResultsProof from "@/components/native/ResultsProof";
 
 function InlineText({ text }: { text: string }): ReactNode {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
@@ -130,6 +131,15 @@ export default function PricingPage({
                 );
               })}
             </div>
+            <ResultsProof />
+            <p className="offer-terms">
+              Cancel any time: a plan stays available until the end of the
+              period already paid for and the next period is not charged. Within
+              14 days of a charge, a billing error, a duplicate, or a paid job
+              that failed to deliver a result is refunded in full — write
+              through the <Link href="/contact/">contact form</Link>. Full terms
+              on the <Link href="/refund/">refund policy</Link> page.
+            </p>
             {(plans.items ?? []).some((p) => p.title.startsWith("Workflow")) ? (
               <p className="coming-soon" style={{ maxWidth: "65ch", marginTop: "16px" }}>
                 <span className="pill">Coming soon</span> Checkout is not open yet; the free
