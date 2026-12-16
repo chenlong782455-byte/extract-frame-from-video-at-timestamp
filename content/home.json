@@ -18,6 +18,11 @@
   ],
   "sections": [
     {
+      "id": "ai-direct-answer",
+      "title": "Short answer",
+      "body": "To extract a frame at an exact timestamp, open the video in the tool above, type the timecode (for example 00:04:17.500), and save the decoded frame as a full-resolution PNG — the frame number for any time is time × fps, so 4.200 s at 30 fps is exactly frame 126 (126 ÷ 30 = 4.200), and the tool shows both the requested time and that actual frame time so you can verify the result yourself."
+    },
+    {
       "id": "exact-timestamp",
       "title": "How to extract a frame at an exact timestamp",
       "body": "Open a local video, paste your timecode in h:mm:ss.mmm form — for example 00:04:17.500 — into the timestamp field, and the tool jumps straight to that frame. Save it as a full-size PNG at the video's native resolution. For more than one moment from the same video, paste a list of exact timestamps and download every frame as one ZIP."
