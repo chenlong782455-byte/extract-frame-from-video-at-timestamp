@@ -68,6 +68,10 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   border-radius: 4px;
 }
 ::selection { background: var(--accent); color: var(--on-accent); }
+/* Wrap titles between phrases and prose between words, so no line hangs a
+   few characters under a full one on a wide screen (route-1 reading-rhythm). */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, dt, figcaption { text-wrap: pretty; }
 :where(.ss-small, small, figcaption, .muted) { color: var(--text-dim); }
 .muted { color: var(--text-dim); }
 .mono, code, kbd, samp, time.ts { font-family: var(--mono); font-variant-numeric: tabular-nums; }

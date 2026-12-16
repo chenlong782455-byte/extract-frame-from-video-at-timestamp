@@ -3,7 +3,7 @@
   "description": "Extract a frame from any local video at an exact timestamp in your browser. Full-resolution PNG, batch ZIP, nothing uploaded, no account — free.",
   "h1": "Extract frame from video at timestamp",
   "heroText": "Paste nothing, upload nothing: pick a local video, type the timecode, and save that exact frame as a full-resolution PNG — right here in your browser, free, with no sign-up. Need many frames at once? Extract them in a batch and download a ZIP.",
-  "handoff": "The extractor above is live — enter a timecode and save the frame; everything below explains the details.",
+  "handoff": "The extractor above is live — drop a video in, type the timecode, and save that exact frame; everything below explains the details.",
   "ctas": [
     {
       "label": "Extract a frame now",
@@ -20,12 +20,12 @@
     {
       "id": "ai-direct-answer",
       "title": "Short answer",
-      "body": "To extract a frame at an exact timestamp, open the video in the tool above, type the timecode (for example 00:04:17.500), and save the decoded frame as a full-resolution PNG — the frame number for any time is time × fps, so 4.200 s at 30 fps is exactly frame 126 (126 ÷ 30 = 4.200), and the tool shows both the requested time and that actual frame time so you can verify the result yourself."
+      "body": "To extract a frame at an exact timestamp, open the video in the tool above, type the timecode (for example 00:04:17.500), and save the decoded frame as a full-resolution PNG — the tool shows the requested time and the actual frame time it lands on as two separate readouts, so you can verify the result yourself; the frame-number arithmetic behind that example is in the conversion section below."
     },
     {
       "id": "exact-timestamp",
       "title": "How to extract a frame at an exact timestamp",
-      "body": "Open a local video, paste your timecode in h:mm:ss.mmm form — for example 00:04:17.500 — into the timestamp field, and the tool jumps straight to that frame. Save it as a full-size PNG at the video's native resolution. For more than one moment from the same video, paste a list of exact timestamps and download every frame as one ZIP."
+      "body": "Open a local video, paste your timecode in h:mm:ss.mmm form — for example 00:04:17.500 — into the timestamp field, and the tool jumps straight to that frame: to extract frame from video at timestamp precision means the timecode, not a steady hand on the scrub bar, decides which picture is saved. Save it as a full-size PNG at the video's native resolution. For more than one moment from the same video, paste a list of exact timestamps and download every frame as one ZIP."
     },
     {
       "id": "how-it-works",
@@ -72,7 +72,7 @@
     {
       "id": "formats",
       "title": "Formats and frame accuracy",
-      "body": "Everything the tool saves is listed below — nothing is upsold. The depth — resolutions, true frame times, every flag explained — lives in the [frame-grab guide](/ffmpeg-extract-frame/)."
+      "body": "Everything the tool saves is listed below — nothing is upsold. Under the hood the page drives the browser's own video decoder through [HTMLMediaElement.currentTime](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime), the same seek interface a <video> element uses, which is how it can extract frame from video at timestamp precision and hand you the exact picture a player would pause on. The depth — resolutions, true frame times, every flag explained — lives in the [frame-grab guide](/ffmpeg-extract-frame/)."
     },
     {
       "id": "limitations",
@@ -95,8 +95,8 @@
     },
     {
       "id": "worked-example",
-      "title": "Worked example: enter 4.200 s → actual frame time (frame 126 at 30 fps)",
-      "body": "Type 4.200 into the timestamp field of a 30 fps video: 126 ÷ 30 = 4.200 s, so the frame sitting at 4.200 s is frame 126, and that is the frame the tool saves at 00:00:04.200. The tool shows the requested time and the actual frame time as two separate readouts, so what you asked for and what you got are never mixed up. The [frame-grab guide](/ffmpeg-extract-frame/) applies the same conversion to ffmpeg commands."
+      "title": "Worked example: enter 4.200 s → actual frame time (frame 126)",
+      "body": "Type 4.200 into the timestamp field: frame 126 is the frame sitting at 4.200 s (the conversion section below works out the arithmetic), and that is the frame the tool saves at 00:00:04.200. The tool shows the requested time and the actual frame time as two separate readouts, so what you asked for and what you got are never mixed up. The [frame-grab guide](/ffmpeg-extract-frame/) applies the same conversion to ffmpeg commands."
     },
     {
       "id": "timestamp-frame-conversion",
@@ -106,7 +106,7 @@
     {
       "id": "exact-vs-nearest",
       "title": "Exact vs nearest frame: how the tool lands on the frame you asked for",
-      "body": "A video stores frames at fixed intervals of 1/fps, so your requested time usually falls between two of them — at 30 fps, between 4.166 s (frame 125) and 4.200 s (frame 126). The tool decodes the frames around your timestamp and saves the one that actually carries your moment, then shows the requested time and the actual frame time as two separate readouts, so you always know which frame you got."
+      "body": "A video stores frames at fixed intervals of 1/fps, so your requested time usually falls between two of them — at the worked example's frame rate, between 4.166 s (frame 125) and 4.200 s (frame 126). The tool decodes the frames around your timestamp and saves the one that actually carries your moment, then shows the requested time and the actual frame time as two separate readouts, so you always know which frame you got."
     },
     {
       "id": "timestamp-formats",
@@ -116,7 +116,7 @@
     {
       "id": "frame-stepping",
       "title": "Stepping one frame when the timecode lands between frames",
-      "body": "When the actual frame time is not quite the moment you meant, use the ◀ 1 frame and 1 frame ▶ buttons: each step decodes the neighbouring frame and moves the readout by exactly one frame — about 33 ms at 30 fps. Nudge either way until the picture is the one you wanted, then save."
+      "body": "When the actual frame time is not quite the moment you meant, use the ◀ 1 frame and 1 frame ▶ buttons: each step decodes the neighbouring frame and moves the readout by exactly one frame. Nudge either way until the picture is the one you wanted, then save."
     },
     {
       "id": "batch-zip",
@@ -156,7 +156,7 @@
     },
     {
       "question": "Why does the actual frame time differ from the timestamp I entered?",
-      "answer": "Because frames exist only at fixed intervals of 1/fps, a requested time usually sits between two of them — the tool saves the frame it actually lands on and reports that frame's own time beside the one you asked for. The gap is one frame step at most: about 33 ms at 30 fps, 20 ms at 50 fps."
+      "answer": "Because frames exist only at fixed intervals of 1/fps, a requested time usually sits between two of them — the tool saves the frame it actually lands on and reports that frame's own time beside the one you asked for. The gap is one frame step at most — a few tens of milliseconds at ordinary frame rates."
     }
   ],
   "schema": {

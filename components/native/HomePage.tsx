@@ -99,7 +99,7 @@ function WorkedExampleTable() {
   return (
     <div className="ss-scroll ss-quick-table">
       <table>
-        <caption>Enter 4.200 s → the readout for frame 126 at 30 fps</caption>
+        <caption>Enter 4.200 s → the readout for frame 126</caption>
         <tbody>
           <tr>
             <th scope="row">Requested time</th>
@@ -205,7 +205,7 @@ function AnswerFigure() {
         <text x="619" y="57" textAnchor="middle">frame 126</text>
         <text className="fx-sub" x="619" y="76" textAnchor="middle">saved as a full-resolution PNG</text>
       </svg>
-      <figcaption>One timecode, one frame: the readout the tool shows for 00:04:17.500 at 30 fps.</figcaption>
+      <figcaption>One timecode, one frame: the readout the tool shows for 00:04:17.500.</figcaption>
     </figure>
   );
 }
@@ -240,7 +240,7 @@ function FrameSteppingFigure() {
           <line x1="470" y1="70" x2="540" y2="70" />
           <polygon points="540,64 552,70 540,76" />
         </g>
-        <text className="fx-sub" x="385" y="126" textAnchor="middle">◀ 1 frame / 1 frame ▶ moves the readout by exactly one frame — about 33 ms at 30 fps</text>
+        <text className="fx-sub" x="385" y="126" textAnchor="middle">◀ 1 frame / 1 frame ▶ moves the readout by exactly one frame</text>
       </svg>
       <figcaption>One press, one frame: the step buttons decode the neighbouring frame so the saved picture is the one you meant.</figcaption>
     </figure>
