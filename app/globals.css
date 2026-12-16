@@ -98,9 +98,10 @@ summary { cursor: pointer; }
   background: var(--surface-alt);
   padding: 36px 24px;
   text-align: center;
+  cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;
 }
-.ss-drop:hover, .ss-drop.is-drag, .ss-drop[data-dragover] {
+.ss-drop:hover, .ss-drop:focus-within, .ss-drop.is-drag, .ss-drop[data-dragover] {
   border-color: var(--accent);
   background: #352815;
 }
@@ -508,6 +509,9 @@ progress::-moz-progress-bar { background: var(--accent); }
 .ss-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ss-err { color: var(--danger); }
 .ss-drop-title { color: var(--text); font-weight: 600; }
+/* The Choose-file button inside the dropzone: .file carries the button look; this keeps it
+   clearly a click target with its own spacing inside the dashed zone. */
+.ss-drop-choose { display: inline-flex; align-items: center; justify-content: center; margin-block-start: 8px; cursor: pointer; }
 .ss-input.ss-invalid { border-color: var(--danger); }
 
 /* the readouts: requested vs actual frame time, mono figures */
