@@ -35,6 +35,13 @@
   --mono: var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, "SF Mono", monospace;
   --font-display: var(--font-geologica, "Geologica"), "Hanken Grotesk", system-ui, sans-serif;
   --font-body: var(--font-hanken, "Hanken Grotesk"), system-ui, sans-serif;
+
+  /* the kit's type names, on frame.css's scale. frame-theme.css maps them only
+     under @theme inline, which never emits them as CSS variables — so site CSS
+     that reads var(--text-title) / var(--text-display) needs them here, or
+     headings inherit the 18px body size and lose their rank over the copy. */
+  --text-title: var(--step-3);
+  --text-display: var(--step-4);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────────── */
