@@ -615,6 +615,16 @@ dd,
   max-inline-size: 56ch;
 }
 
+/* A page whose FAQ stands alone on the content line — a raw section with the
+   dl as its body, nothing beside it — reads as one centred Q&A column at the
+   reading measure, heading on the column's left edge, instead of pinning the
+   56ch answers to the line's left and leaving the right half empty
+   (route-2 desktop-column). */
+section:has(> dl.faq) {
+  max-inline-size: 56ch;
+  margin-inline: auto;
+}
+
 /* Quick tables: a narrow screen gives the row label its own single line
    instead of squeezing it into a wrapping column (route-1, "Frame size"). */
 .ss-quick-table th[scope="row"] { white-space: nowrap; }
