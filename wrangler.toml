@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d3e1427c-127-extract-frame-f.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_d3e1427c-127"
 
 [env.preview]
 name = "shipsite-site-prj-d3e1427c-127-extract-frame-f-preview"
@@ -41,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d3e1427c-127-extract-frame-f.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_d3e1427c-127"
+PAYMENT_PRICE_PRO = "price_1UnVseFbBTgBQqABilfH74PJ"
+PAYMENT_PRICE_PRO_ANNUAL = "price_1UnVseFbBTgBQqAB8D5TiWCi"
+PAYMENT_PRICE_STUDIO = "price_1UnVsfFbBTgBQqABduGYWtYS"
+PAYMENT_PRICE_STUDIO_ANNUAL = "price_1UnVsfFbBTgBQqABjrqKFlee"
+PAYMENT_PRICE_CLOUD_PASS = "price_1UnVsfFbBTgBQqAB1CtONWXw"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -66,6 +73,16 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d3e1427c-127-extract-frame-f.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# This site's own live Stripe catalog does not exist yet (the owner's live
+# key is not added and go-live has not happened). These are the price-id
+# slots the Worker reads in production; they are filled with the live price
+# ids when the live products are created at go-live, never with the test ids.
+SHIPSITE_PROJECT_ID = "prj_d3e1427c-127"
+PAYMENT_PRICE_PRO = ""
+PAYMENT_PRICE_PRO_ANNUAL = ""
+PAYMENT_PRICE_STUDIO = ""
+PAYMENT_PRICE_STUDIO_ANNUAL = ""
+PAYMENT_PRICE_CLOUD_PASS = ""
 
 [[env.production.d1_databases]]
 binding = "DB"
