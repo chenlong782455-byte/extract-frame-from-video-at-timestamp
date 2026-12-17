@@ -3,8 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import FrameTool from "./FrameTool";
 
 /** The copy's [text](href) links and **bold** phrases, in order. */
 function InlineRich({ text }: { text: string }): ReactNode {
@@ -52,7 +50,6 @@ type Faq = { question: string; answer: string };
 export default function VideoScreenshotPage({
   route,
   content,
-  config,
 }: import("@/components/native/registry").NativeRouteProps) {
   const c = content as unknown as {
     h1: string;
@@ -61,15 +58,23 @@ export default function VideoScreenshotPage({
     sections: Array<{ id: string; title: string; body: string; items?: Item[] }>;
     faq: Faq[];
   };
-  const t = uiStringsFor(config.language);
   const primaryCta = c.ctas?.find((cta) => cta.primary) ?? c.ctas?.[0];
   return (
     <div className="wrap">
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
-        <FrameTool t={t} heading={c.h1} intro={c.heroText} />
         <article className="guide">
-          <p className="lede">{c.heroText}</p>
+          <header className="page-head">
+            <h1>{c.h1}</h1>
+            <p className="lede">{c.heroText}</p>
+            {primaryCta ? (
+              <p className="cta-inline">
+                <Link className="ss-primary" href={primaryCta.href}>
+                  {primaryCta.label}
+                </Link>
+              </p>
+            ) : null}
+          </header>
 
           {c.sections.map((s) => {
             const list = s.items?.length ? (
@@ -113,7 +118,7 @@ export default function VideoScreenshotPage({
 
           {primaryCta ? (
             <p className="cta-inline">
-              <a className="ss-primary" href="#tool">{primaryCta.label}</a>
+              <Link className="ss-primary" href={primaryCta.href}>{primaryCta.label}</Link>
             </p>
           ) : null}
         </article>
