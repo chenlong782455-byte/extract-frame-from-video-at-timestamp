@@ -111,7 +111,7 @@ export default function LyricVideoMakerPage({
         {c.sections.map((s) => {
           const steps = s.steps ?? s.items;
           return (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={s.id === "who-its-for" ? "ss-lines" : undefined}>
               <h2 id={`${s.id}-h`}>{s.title}</h2>
               {s.body ? (
                 <p className="section-body prose">
