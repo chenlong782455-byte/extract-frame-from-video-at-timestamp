@@ -649,8 +649,12 @@ main section > h2 { font-size: var(--text-title); line-height: 1.15; }
 }
 
 /* Same-level blocks in a stacked page take one token of room between them
-   (finding 5); the h1 head and the tool below it stay tight. */
+   (finding 5); the h1 head and the tool below it stay tight. A page's second
+   head (the lede under the tool) is not the first block: the copy section it
+   leads into takes the same room, so the page keeps one section rhythm —
+   kit pages already read it through .ss-section's padding-block. */
 main > section + section,
-main > section + .page-head {
+main > section + .page-head,
+main > .page-head:not(:first-child) + section {
   margin-block-start: var(--ss-section, 56px);
 }

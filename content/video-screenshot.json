@@ -1,5 +1,5 @@
 {
-  "title": "Video Screenshot – Full-Resolution Frames, No Upload",
+  "title": "Screenshot From Video – Full-Resolution Frames, No Upload",
   "description": "Take a screenshot from video at any timestamp: full-resolution PNG, no player interface, no upload. A worked example shows how a time maps to an exact frame.",
   "h1": "Screenshot From Video – Full Resolution, No Player Interface",
   "heroText": "A screenshot of a video is usually a photo of your player: scaled down, controls on top, compressed a second time. This guide shows how to capture a frame from video as image instead — the decoded frame at the video's own resolution, clean and full-size — and hands you straight to the free tool on our homepage when you are ready to try it.",

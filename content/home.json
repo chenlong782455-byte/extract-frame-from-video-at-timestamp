@@ -86,7 +86,21 @@
     {
       "id": "formats",
       "title": "Formats and frame accuracy",
-      "body": "Everything the tool saves is listed below — nothing is upsold. Under the hood the page drives the browser's own video decoder through [HTMLMediaElement.currentTime](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime), the same seek interface a <video> element uses, which is how it can extract frame from video at timestamp precision and hand you the exact picture a player would pause on. The depth — resolutions, true frame times, every flag explained — lives in the [frame-grab guide](/ffmpeg-extract-frame/)."
+      "body": "Everything the tool saves is listed below — nothing is upsold.",
+      "items": [
+        {
+          "title": "Under the hood",
+          "body": "The page drives the browser's own video decoder through [HTMLMediaElement.currentTime](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime), the same seek interface a <video> element uses."
+        },
+        {
+          "title": "Timestamp precision",
+          "body": "That seek interface is how it can extract frame from video at timestamp precision and hand you the exact picture a player would pause on."
+        },
+        {
+          "title": "Where the depth lives",
+          "body": "Resolutions, true frame times, every flag explained — the [frame-grab guide](/ffmpeg-extract-frame/) covers them all."
+        }
+      ]
     },
     {
       "id": "limitations",
