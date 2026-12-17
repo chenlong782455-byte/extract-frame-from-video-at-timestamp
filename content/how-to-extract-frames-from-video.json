@@ -56,7 +56,7 @@
     {
       "id": "browser-frame-picking",
       "title": "Method 2: precise frame picking in the browser",
-      "body": "Load your local video into a browser tool, move to the exact timecode, and export the frame at full resolution — nothing is uploaded anywhere. This is what the site's own tool does, and it's built for exactly the thumbnail-and-tutorial use case.",
+      "body": "Load your local video into a browser tool, move to the exact timecode, and export the frame at full resolution — nothing is uploaded anywhere. This is what the site's own tool does, and it's built for exactly the thumbnail-and-tutorial use case — and for high-resolution sources the [4K video frame extractor](/4k-video-frame-extractor/) is the same method preset for 4K.",
       "items": [
         {
           "title": "Converting between timecode and frame number",

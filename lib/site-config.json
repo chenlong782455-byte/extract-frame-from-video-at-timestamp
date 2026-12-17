@@ -316,6 +316,17 @@
       "navLabel": "Video Screenshot",
       "lastModified": "2026-12-16",
       "canonical": "/video-screenshot/"
+    },
+    {
+      "path": "/4k-video-frame-extractor/",
+      "contentKey": "4k-video-frame-extractor",
+      "role": "tool_variant",
+      "title": "4K Video Frame Extractor – Full Resolution, No Upload",
+      "description": "Pull full-resolution 3840×2160 frames from 4K video at any timestamp in your browser. No ffmpeg, no upload, PNG/JPG export and batch ZIP — free.",
+      "index": true,
+      "navLabel": "4K Frame Extractor",
+      "lastModified": "2026-12-17",
+      "canonical": "/4k-video-frame-extractor/"
     }
   ],
   "nav": [
@@ -347,6 +358,10 @@
         {
           "label": "Video Screenshot",
           "href": "/video-screenshot/"
+        },
+        {
+          "label": "4K Frame Extractor",
+          "href": "/4k-video-frame-extractor/"
         }
       ]
     }
@@ -1549,6 +1564,10 @@
         {
           "label": "Video Screenshot",
           "href": "/video-screenshot/"
+        },
+        {
+          "label": "4K Frame Extractor",
+          "href": "/4k-video-frame-extractor/"
         },
         {
           "label": "Pricing",

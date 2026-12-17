@@ -121,7 +121,7 @@
     {
       "id": "clicking-vs-typing",
       "title": "Clicking instead of typing",
-      "body": "Same job, no terminal. The browser tool loads the same local video, seeks to the same timecode, and steps through decoded frames so you can see what you are saving before you save it. If the job is one published still — a screenshot of the video with no player interface — the [video screenshot page](/video-screenshot/) is this same tool preset for exactly that.",
+      "body": "Same job, no terminal. The browser tool loads the same local video, seeks to the same timecode, and steps through decoded frames so you can see what you are saving before you save it. If the job is one published still — a screenshot of the video with no player interface — the [video screenshot page](/video-screenshot/) is this same tool preset for exactly that. For high-resolution sources the [4K video frame extractor](/4k-video-frame-extractor/) runs the same local pipeline preset for 4K, pairing every grab with its actual frame time.",
       "items": [
         {
           "title": "No install, no syntax",

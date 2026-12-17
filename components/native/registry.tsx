@@ -12,6 +12,7 @@ import FfmpegExtractFramePage from "./FfmpegExtractFramePage";
 import LyricVideoMakerPage from "./LyricVideoMakerPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import FourKVideoFrameExtractorPage from "./FourKVideoFrameExtractorPage";
 import ExtractFramesGuidePage from "./ExtractFramesGuidePage";
 import VideoScreenshotPage from "./VideoScreenshotPage";
 import RefundPage from "./RefundPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/4k-video-frame-extractor/": FourKVideoFrameExtractorPage,
   "/ffmpeg-extract-frame/": FfmpegExtractFramePage,
   "/how-to-extract-frames-from-video/": ExtractFramesGuidePage,
   "/video-screenshot/": VideoScreenshotPage,
