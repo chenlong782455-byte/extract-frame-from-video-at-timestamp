@@ -292,6 +292,272 @@ async function storeEvent(request, env) {
   return json({ ok: true, id });
 }
 
+// ---- Stripe checkout wiring (experiment checkout-wiring-20261217) ----
+// The preview charges the owner's Stripe TEST key against this site's own
+// test catalog (products and prices tagged shipsite_project_id /
+// shipsite_tier_id, made once by the setup script; never another site's).
+// Production charges the live key with live price ids and carries none of
+// the test keys, so it can never fall back to a sandbox checkout. Keys and
+// price ids are picked by the environment this Worker runs in, never by
+// which key it happens to find.
+const PAYMENT_PLANS = {
+  pro: { priceVar: "PAYMENT_PRICE_PRO", billing: "month", mode: "subscription" },
+  "pro-annual": { priceVar: "PAYMENT_PRICE_PRO_ANNUAL", billing: "year", mode: "subscription" },
+  studio: { priceVar: "PAYMENT_PRICE_STUDIO", billing: "month", mode: "subscription" },
+  "studio-annual": { priceVar: "PAYMENT_PRICE_STUDIO_ANNUAL", billing: "year", mode: "subscription" },
+  "cloud-pass": { priceVar: "PAYMENT_PRICE_CLOUD_PASS", billing: "one-off", mode: "payment" },
+};
+
+function payConfig(env) {
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  const key = preview ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
+  const keyText = String(key ?? "");
+  const mode = /^sk_live_|^rk_live_/.test(keyText) ? "live" : /^sk_test_|^rk_test_/.test(keyText) ? "test" : "";
+  const prices = {};
+  for (const [plan, spec] of Object.entries(PAYMENT_PLANS)) prices[plan] = String(env[spec.priceVar] ?? "");
+  return { preview, key: keyText, mode, webhookSecret: String(env.STRIPE_WEBHOOK_SECRET ?? ""), prices };
+}
+
+async function stripeApi(key, path, params, method = "GET") {
+  const body = method !== "GET" && params ? new URLSearchParams(params).toString() : undefined;
+  const response = await fetch(`https://api.stripe.com/v1${path}`, {
+    method,
+    headers: {
+      Authorization: `Basic ${btoa(`${key}:`)}`,
+      ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
+    },
+    ...(body ? { body } : {}),
+  });
+  const data = await response.json();
+  if (data?.error) throw new Error(String(data.error.message ?? data.error.type ?? "stripe_error"));
+  return data;
+}
+
+// A crawler following a buy link must never open a checkout session. Named
+// tokens on word boundaries only: a generic matcher would refuse real
+// browsers, including QA's own test purchase.
+function isCheckoutCrawler(request) {
+  const ua = String(request.headers.get("user-agent") ?? "").toLowerCase();
+  return /(?:^|[^a-z])(googlebot|bingbot|gptbot|claudebot|bot|crawler|spider)(?=[^a-z]|$)/.test(ua);
+}
+
+// purchase, refund, checkout_started and checkout_completed are written only
+// by the Worker, with an "evs_" id (never the page's "evt_" prefix).
+function workerEventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return `evs_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function storeWorkerEvent(env, name, path, props) {
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  ).bind(workerEventId(), name, path, JSON.stringify(props), new Date().toISOString(), "").run();
+}
+
+function wantsHtml(request) {
+  return String(request.headers.get("accept") ?? "").includes("text/html") || request.headers.get("sec-fetch-mode") === "navigate";
+}
+
+async function payStatus(env) {
+  const cfg = payConfig(env);
+  const body = { keysBound: Boolean(cfg.key), mode: cfg.mode, project: String(env.SHIPSITE_PROJECT_ID ?? ""), products: {} };
+  const priceIds = Object.values(cfg.prices).filter(Boolean);
+  if (cfg.key && priceIds.length === Object.keys(PAYMENT_PLANS).length) {
+    const cacheKey = `${cfg.mode}:${priceIds.join(",")}`;
+    let hit = priceProductCache.get(cacheKey);
+    if (!hit || Date.now() - hit.at > 600000) {
+      try {
+        const listed = await stripeApi(cfg.key, `/prices?limit=100&active=true&expand[]=data.product`);
+        const products = {};
+        for (const price of listed?.data ?? []) {
+          const product = typeof price.product === "string" ? price.product : price.product?.id ?? "";
+          const tier = Object.entries(cfg.prices).find(([, id]) => id === price.id)?.[0];
+          if (tier && product) products[tier] = product;
+        }
+        hit = { at: Date.now(), products };
+        priceProductCache.set(cacheKey, hit);
+      } catch {
+        hit = { at: Date.now(), products: priceProductCache.get(cacheKey)?.products ?? {} };
+      }
+    }
+    body.products = hit.products;
+  }
+  return json(body);
+}
+const priceProductCache = new Map();
+
+async function payCheckout(request, env) {
+  if (isCheckoutCrawler(request)) return json({ error: "crawler_forbidden" }, 403);
+  const url = new URL(request.url);
+  const plan = url.searchParams.get("plan") ?? "";
+  const spec = PAYMENT_PLANS[plan];
+  if (!spec) return json({ error: "unknown_plan" }, 400);
+  const cfg = payConfig(env);
+  if (!cfg.key || !cfg.prices[plan]) return json({ error: "payment_not_connected" }, 503);
+  const meta = {
+    shipsite_project_id: String(env.SHIPSITE_PROJECT_ID ?? ""),
+    shipsite_tier_id: plan,
+  };
+  const metaPrefix = spec.mode === "payment" ? "payment_intent_data" : "subscription_data";
+  const params = {
+    mode: spec.mode,
+    "line_items[0][price]": cfg.prices[plan],
+    "line_items[0][quantity]": "1",
+    success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${url.origin}/pricing/?checkout=canceled&plan=${encodeURIComponent(plan)}`,
+    expires_at: String(Math.floor(Date.now() / 1000) + 7200),
+    "after_expiration[recovery][enabled]": "true",
+    "metadata[shipsite_project_id]": meta.shipsite_project_id,
+    "metadata[shipsite_tier_id]": meta.shipsite_tier_id,
+    [`${metaPrefix}[metadata][shipsite_project_id]`]: meta.shipsite_project_id,
+    [`${metaPrefix}[metadata][shipsite_tier_id]`]: meta.shipsite_tier_id,
+  };
+  let session;
+  try {
+    session = await stripeApi(cfg.key, "/checkout/sessions", params, "POST");
+  } catch (error) {
+    return json({ error: "checkout_failed", message: String(error?.message ?? error) }, 502);
+  }
+  if (env.DB) {
+    try {
+      await storeWorkerEvent(env, "checkout_started", "/api/pay/checkout", {
+        plan_id: plan,
+        offer_id: "",
+        order_id: session.id,
+        provider: "stripe",
+        test: cfg.mode === "test",
+        ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
+      });
+    } catch { /* an opened checkout never fails on its log row */ }
+  }
+  if (wantsHtml(request)) {
+    return new Response(null, { status: 303, headers: { Location: session.url, "Cache-Control": "private, no-store" } });
+  }
+  return json({ url: session.url, id: session.id });
+}
+
+async function payReturn(request, env) {
+  const url = new URL(request.url);
+  const sessionId = url.searchParams.get("session_id") ?? "";
+  const cfg = payConfig(env);
+  let session = null;
+  if (cfg.key && /^cs_(test|live)_/.test(sessionId)) {
+    try { session = await stripeApi(cfg.key, `/checkout/sessions/${encodeURIComponent(sessionId)}`); } catch { session = null; }
+  }
+  const plan = String(session?.metadata?.shipsite_tier_id ?? url.searchParams.get("plan") ?? "");
+  const paid = Boolean(session) && session.payment_status === "paid";
+  const target = new URL("/pricing/", url.origin);
+  target.searchParams.set("checkout", paid ? "success" : "canceled");
+  if (plan) target.searchParams.set("plan", plan);
+  const headers = { Location: target.toString(), "Cache-Control": "private, no-store" };
+  // A guest purchase stays recoverable on this device: the cookie names the
+  // order, and the order names the provider customer for the portal.
+  if (paid && session?.id) {
+    headers["Set-Cookie"] = `ss_order=${encodeURIComponent(session.id)}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000`;
+  }
+  return new Response(null, { status: 303, headers });
+}
+
+async function payPortal(request, env) {
+  const url = new URL(request.url);
+  const cfg = payConfig(env);
+  if (!cfg.key) return json({ error: "payment_not_connected" }, 503);
+  const orderId = /(?:^|;\s*)ss_order=([^;]+)/.exec(String(request.headers.get("cookie") ?? ""))?.[1];
+  let customer = "";
+  if (orderId && /^cs_(test|live)_/.test(orderId)) {
+    try { customer = String((await stripeApi(cfg.key, `/checkout/sessions/${encodeURIComponent(orderId)}`))?.customer ?? ""); } catch { customer = ""; }
+  }
+  if (!customer) {
+    if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: "/pricing/?billing=manage", "Cache-Control": "private, no-store" } });
+    return json({ error: "purchase_not_found" }, 401);
+  }
+  try {
+    const portal = await stripeApi(cfg.key, "/billing_portal/sessions", {
+      customer,
+      return_url: `${url.origin}/pricing/?billing=portal`,
+    }, "POST");
+    return new Response(null, { status: 303, headers: { Location: portal.url, "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    return json({ error: "portal_failed", message: String(error?.message ?? error) }, 502);
+  }
+}
+
+async function stripeSignatureValid(secret, payload, header) {
+  const parts = Object.fromEntries(header.split(",").map((part) => part.split("=")));
+  const t = parts.t, v1 = parts.v1;
+  if (!t || !v1) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${payload}`));
+  const expected = Array.from(new Uint8Array(mac), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  if (expected.length !== v1.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ v1.charCodeAt(i);
+  return diff === 0;
+}
+
+async function payWebhook(request, env) {
+  const cfg = payConfig(env);
+  if (!cfg.webhookSecret) return json({ error: "payment_not_connected" }, 503);
+  const payload = await request.text();
+  if (!(await stripeSignatureValid(cfg.webhookSecret, payload, String(request.headers.get("stripe-signature") ?? "")))) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  let event;
+  try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
+  if (!env.DB) return json({ error: "events_unavailable" }, 503);
+  const stripeEventId = String(event?.id ?? "");
+  if (stripeEventId) {
+    // Handle each event once: a redelivery finds its id already applied.
+    const seen = await env.DB.prepare(
+      "SELECT id FROM shipsite_events WHERE json_extract(props, '$.stripe_event_id') = ? LIMIT 1",
+    ).bind(stripeEventId).first();
+    if (seen) return json({ received: true, duplicate: true });
+  }
+  const type = String(event?.type ?? "");
+  const object = event?.data?.object ?? {};
+  const base = {
+    stripe_event_id: stripeEventId,
+    provider: "stripe",
+    test: cfg.mode === "test",
+  };
+  const tier = String(object.metadata?.shipsite_tier_id ?? object.metadata?.plan ?? "");
+  if (type === "checkout.session.completed" && object.payment_status !== "unpaid") {
+    const amountUsd = Number(object.amount_total ?? 0) / 100;
+    await storeWorkerEvent(env, "checkout_completed", "/api/pay/webhook", { ...base, plan: tier, amount_usd: amountUsd });
+    await storeWorkerEvent(env, "purchase", "/api/pay/webhook", {
+      ...base,
+      plan: tier,
+      billing_period: PAYMENT_PLANS[tier]?.billing ?? "",
+      amount_usd: amountUsd,
+      order_id: String(object.id ?? ""),
+      payment_intent: String(object.payment_intent ?? ""),
+      subscription: String(object.subscription ?? ""),
+    });
+    return json({ received: true });
+  }
+  if (type === "charge.refunded") {
+    let plan = tier;
+    if (!plan && object.payment_intent) {
+      try { plan = String((await stripeApi(cfg.key, `/payment_intents/${object.payment_intent}`))?.metadata?.shipsite_tier_id ?? ""); } catch { plan = ""; }
+    }
+    await storeWorkerEvent(env, "refund", "/api/pay/webhook", {
+      ...base,
+      plan,
+      amount_usd: Number(object.amount_refunded ?? 0) / 100,
+      order_id: String(object.payment_intent ?? ""),
+    });
+    return json({ received: true });
+  }
+  if (type === "customer.subscription.deleted") {
+    // End of the paid period: with no account store yet there is no
+    // entitlement row to end — the period was paid for, so no refund row.
+    console.warn(`subscription_ended:${stripeEventId}:${tier}`);
+    return json({ received: true });
+  }
+  return json({ received: true });
+}
+
 async function storeContact(request, env) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
@@ -337,15 +603,16 @@ async function handleApi(request, env) {
       tier: "free",
       billing_period: "none",
       limits: FREE_LIMITS,
-      checkout: "disabled",
+      checkout: payConfig(env).key ? "available" : "disabled",
       payment: paymentConnected(env) ? "connected" : "not_connected",
       auth: googleConnected(env) ? "connected" : "not_connected",
     });
   }
-  if (["/api/pay/checkout", "/api/pay/return", "/api/pay/portal"].includes(path) && method === "GET") {
-    return json({ error: "payment_not_connected" }, 503);
-  }
-  if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payment_not_connected" }, 503);
+  if (path === "/api/pay/status" && method === "GET") return payStatus(env);
+  if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
+  if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
+  if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
+  if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/_site/contact" && method === "POST") {
     return storeContact(request, env);
   }
