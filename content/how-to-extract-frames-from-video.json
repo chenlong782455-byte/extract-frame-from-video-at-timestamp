@@ -71,7 +71,7 @@
     {
       "id": "ffmpeg",
       "title": "Method 3: FFmpeg on the command line",
-      "body": "FFmpeg is free, scriptable and everywhere — and honestly, installing and learning it just to grab one frame is overkill.",
+      "body": "FFmpeg is free, scriptable and everywhere — and honestly, installing and learning it just to grab one frame is overkill. If the command line is already open on your desk, it takes one short seek-and-extract command to [grab the first frame of a video with ffmpeg](/ffmpeg-extract-frame/).",
       "items": [
         {
           "title": "Worth it when",
