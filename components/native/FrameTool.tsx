@@ -554,6 +554,13 @@ export default function FrameTool({
                 htmlFor="frame-video"
                 className={"ss-drop" + (dragOver ? " is-drag" : "")}
                 data-dropzone=""
+                onClick={(e) => {
+                  // Clicking anywhere in the zone must open the file picker,
+                  // even where the browser does not forward label activation
+                  // to the hidden input (edge cases seen in the field).
+                  e.preventDefault();
+                  fileRef.current?.click();
+                }}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragOver(true);
