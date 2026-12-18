@@ -29,7 +29,7 @@
     {
       "id": "video-screenshot-vs-player-screenshot",
       "title": "A video screenshot vs a screenshot of the player",
-      "body": "Pressing a screen-capture key on a playing video photographs the player: scaled-down video, control bars, subtitles, window edges, and the compression artifacts of a second-generation image. The tool does none of that. It decodes the frame and exports it straight from the video data — a PNG at the video's full original resolution (JPG is also available in the export options), with no player interface, no overlays, and no loss from screen capture. What you save is the frame as the video stores it. Prefer the terminal? After a one-time install, a single command can [grab the first frame of a video with ffmpeg](/ffmpeg-extract-frame/) — a good route when the still is one step in a larger script.",
+      "body": "Pressing a screen-capture key on a playing video photographs the player: scaled-down video, control bars, subtitles, window edges, and the compression artifacts of a second-generation image. The tool does none of that. It decodes the frame and exports it straight from the video data — a PNG at the video's full original resolution (JPG is also available in the export options), with no player interface, no overlays, and no loss from screen capture. What you save is the frame as the video stores it. Prefer the terminal? After a one-time install, a single command can [grab the first frame of a video with ffmpeg](/ffmpeg-extract-frame/) — a good route when the still is one step in a larger script. Need a lossless still instead? The same extractor saves [video to png](/video-to-png/) at the original resolution.",
       "items": [
         {
           "title": "Player screenshot",
