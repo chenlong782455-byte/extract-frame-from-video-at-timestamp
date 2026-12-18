@@ -1,0 +1,81 @@
+{
+  "title": "Video to PNG – Original Resolution, No Upload",
+  "description": "Save any frame of a local video as a PNG at its original resolution. Jump to a timecode, export losslessly, and your video never leaves your device.",
+  "h1": "Video to PNG – Save Any Frame as a PNG",
+  "heroText": "Load a local video, jump to a timecode, and export that exact frame as a PNG at the video's original resolution. Everything runs in your browser — the video is processed on your device and never uploaded.",
+  "ctas": [
+    {
+      "label": "Save a frame as PNG",
+      "href": "/video-to-png/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-png",
+      "title": "Turn a video frame into a PNG",
+      "body": "A single grabbed frame is exactly what PNG is built for. It stores every pixel losslessly, so text, UI edges and flat color come out crisp instead of carrying the compression artifacts a lossy format smears across them. That makes it the natural choice for thumbnails, tutorial stills and any image you will crop or edit further. On this page the export is PNG at the source's original resolution by default — not a scaled preview sized for a player window."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to your PNG",
+      "body": "The whole job is three clicks, and the video stays on your device from start to finish. The tool shows the time you asked for and the actual frame time side by side, with the frame number (time × fps) alongside, so you can verify the grab is the frame you meant before you download it.",
+      "items": [
+        {
+          "title": "Load the video",
+          "body": "Pick a video file from your device. It is decoded locally in your browser and never uploaded anywhere."
+        },
+        {
+          "title": "Jump to the moment",
+          "body": "Type a timecode or drag the slider to the moment you want. The requested time and the actual decoded frame time are shown side by side, with the frame number = time × fps, so you can confirm the exact frame."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "Export the frame at the video's own pixel dimensions. The file lands in your downloads folder, ready to use."
+        }
+      ]
+    },
+    {
+      "id": "original-resolution",
+      "title": "Why the PNG keeps the original resolution",
+      "body": "The tool decodes the video in your browser and captures the frame at the video's native pixel dimensions — no downscaling to a preview size, no recompression between the decoded frame and the saved file. One honest caveat: a PNG stores still pixels, so the image is as good as the decoded frame it holds. It cannot add detail the video does not contain; it just loses none of it on the way out. If your source is a high-resolution file and you want to confirm every pixel survives the trip, the [4K video frame extractor](/4k-video-frame-extractor/) runs the same local pipeline preset for 4K sources."
+    },
+    {
+      "id": "video-formats",
+      "title": "Which video formats work",
+      "body": "The tool decodes MP4, WebM and MOV directly in the browser — the formats most screen recordings, exports and camera files arrive in. Load the file, and the frames are there to step through."
+    },
+    {
+      "id": "png-or-jpg",
+      "title": "PNG or JPG: which to pick",
+      "body": "Pick PNG when the frame carries text, UI or flat color: it is lossless, so edges stay sharp and nothing smears. Pick JPG when the frame is photographic and file size matters more than pixel-perfect edges. The tool exports both, always at the original resolution — the format is a choice, not a compromise."
+    },
+    {
+      "id": "more-ways",
+      "title": "More ways to grab frames",
+      "body": "This page is one preset of the same tool. For a clean screenshot of a video with no player interface, the [video screenshot page](/video-screenshot/) handles exactly that; for command-line workflows and the ffmpeg recipes behind them, read the [FFmpeg frame extraction guide](/ffmpeg-extract-frame/). When you are ready to grab, the tool is at the top of this page — scroll up, load a video, and save your frame as a PNG."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it free to use?",
+      "answer": "Yes. The tool on this page runs entirely in your browser, so grabbing a frame costs the site nothing and costs you nothing."
+    },
+    {
+      "question": "Does my video get uploaded?",
+      "answer": "No. The video is decoded locally in your browser, and the exported PNG is written by your own device. Nothing leaves it."
+    },
+    {
+      "question": "Is the PNG really the video's full resolution?",
+      "answer": "Yes. The frame is captured at the video's native pixel dimensions, with no downscaling and no recompression."
+    },
+    {
+      "question": "Can I pick the exact frame?",
+      "answer": "Yes. Jump by timecode or slider, and check the actual frame time and frame number shown beside your requested time before you export."
+    },
+    {
+      "question": "PNG vs JPG for video frames — which should I choose?",
+      "answer": "PNG for frames with text, UI or flat color, where lossless sharpness matters; JPG for photographic frames where a smaller file wins. Both export at original resolution here."
+    }
+  ]
+}

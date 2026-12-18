@@ -327,6 +327,17 @@
       "navLabel": "4K Frame Extractor",
       "lastModified": "2026-12-17",
       "canonical": "/4k-video-frame-extractor/"
+    },
+    {
+      "path": "/video-to-png/",
+      "contentKey": "video-to-png",
+      "role": "tool_variant",
+      "title": "Video to PNG – Original Resolution, No Upload",
+      "description": "Save any frame of a local video as a PNG at its original resolution. Jump to a timecode, export losslessly, and your video never leaves your device.",
+      "index": true,
+      "navLabel": "Video to PNG",
+      "lastModified": "2026-12-18",
+      "canonical": "/video-to-png/"
     }
   ],
   "nav": [
@@ -362,6 +373,10 @@
         {
           "label": "4K Frame Extractor",
           "href": "/4k-video-frame-extractor/"
+        },
+        {
+          "label": "Video to PNG",
+          "href": "/video-to-png/"
         }
       ]
     }

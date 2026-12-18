@@ -82,7 +82,7 @@
     {
       "id": "capture-your-frame",
       "title": "Capture your frame",
-      "body": "The [free frame extractor on our homepage](/) is preset for a single screenshot. Open it, drop in your video, and capture the frame — and when you need more than one, the same tool exports a batch of frames as a ZIP, free, with no watermark and no account. Working from 4K footage? The [4K video frame extractor](/4k-video-frame-extractor/) is the same pipeline preset for full-resolution 3840×2160 grabs at an exact frame.",
+      "body": "The [free frame extractor on our homepage](/) is preset for a single screenshot. Open it, drop in your video, and capture the frame — and when you need more than one, the same tool exports a batch of frames as a ZIP, free, with no watermark and no account. Working from 4K footage? The [4K video frame extractor](/4k-video-frame-extractor/) is the same pipeline preset for full-resolution 3840×2160 grabs at an exact frame.\n\nNeed the saved frame as a lossless PNG file rather than a screenshot image? The [video to PNG](/video-to-png/) tool exports the same decoded frame straight to PNG.",
       "items": [
         {
           "title": "One frame",

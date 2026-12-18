@@ -155,7 +155,7 @@
     {
       "id": "handoff",
       "title": "One timestamp, one frame: hand it to the browser",
-      "body": "For a batch or a pipeline, ffmpeg earns its typing. For a single frame at a timestamp you already know, the [browser tool on the home page](/) does the same job on the same local video: type the same timecode, see the decoded frame, and save it as a PNG at the video's native size — same resolution, same frame, nothing uploaded, no flags to remember. Keep this page's recipes for the scripted jobs; click when the answer is one image."
+      "body": "For a batch or a pipeline, ffmpeg earns its typing. For a single frame at a timestamp you already know, the [browser tool on the home page](/) does the same job on the same local video: type the same timecode, see the decoded frame, and save it as a PNG at the video's native size — same resolution, same frame, nothing uploaded, no flags to remember. Keep this page's recipes for the scripted jobs; click when the answer is one image.\n\nNo terminal handy? The same export runs in the browser as a [video to PNG](/video-to-png/) tool — no commands, no upload."
     }
   ],
   "faq": [
