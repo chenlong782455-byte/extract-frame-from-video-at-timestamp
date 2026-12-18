@@ -14,7 +14,7 @@
     {
       "id": "how-a-time-maps-to-a-frame",
       "title": "How a time maps to one exact frame",
-      "body": "A video is a numbered sequence of frames, so any timestamp you enter lands on exactly one of them. The math is one multiplication:\n\n**frame number = time in seconds × frame rate**\n\nWorked example: at 30 fps, the time 4.200 s sits on frame 4.200 × 30 = **frame 126**. The actual frame time is that frame back into seconds: 126 ÷ 30 = 4.200 s — which here matches what was requested. It does not always: a video's real frame rate and keyframe layout can land the decoder a frame or two off the time you typed, so the tool shows the requested time and the actual frame time as two separate readouts, and you compare them before saving.\n\nBefore you publish a screenshot from the tool, check those two readouts in the tool and confirm the frame it actually displays is the one you meant. If you take frames with ffmpeg instead, the same frame-number arithmetic applies — the worked recipes are on our [FFmpeg frame extraction page](/ffmpeg-extract-frame/).",
+      "body": "A video is a numbered sequence of frames, so any timestamp you enter lands on exactly one of them. The math is one multiplication:\n\n**frame number = time in seconds × frame rate**\n\nAnd because a screenshot from video is pinned to one frame number, you can cite its timestamp in your notes and land on exactly the same picture again — a paused player cannot promise that. Worked example: at 30 fps, the time 4.200 s sits on frame 4.200 × 30 = **frame 126**. The actual frame time is that frame back into seconds: 126 ÷ 30 = 4.200 s — which here matches what was requested. It does not always: a video's real frame rate and keyframe layout can land the decoder a frame or two off the time you typed, so the tool shows the requested time and the actual frame time as two separate readouts, and you compare them before saving.\n\nBefore you publish a screenshot from the tool, check those two readouts in the tool and confirm the frame it actually displays is the one you meant. If you take frames with ffmpeg instead, the same frame-number arithmetic applies — the worked recipes are on our [FFmpeg frame extraction page](/ffmpeg-extract-frame/).",
       "items": [
         {
           "title": "Requested time",
@@ -44,7 +44,7 @@
     {
       "id": "how-to",
       "title": "Three steps to a frame",
-      "body": "There is nothing else to learn — the whole job is three actions, and the video never leaves your device. Nothing is uploaded at any point; the decoding happens in your browser.",
+      "body": "There is nothing else to learn — the whole job is three actions, and the video never leaves your device. Each step below produces a screenshot from video that keeps the source's own resolution, because the browser decodes the frame rather than photographing the screen. Nothing is uploaded at any point; the decoding happens in your browser.",
       "items": [
         {
           "title": "1. Load the video",
@@ -63,7 +63,7 @@
     {
       "id": "common-uses",
       "title": "What people use it for",
-      "body": "One frame, several jobs — the same capture serves all of them, because the export is clean and full-size.",
+      "body": "One frame, several jobs — the same capture serves all of them, because the export is clean and full-size. A screenshot from video taken this way carries the original pixels, so it survives printing, cropping and enlargement in a way a capture of a small player window never does.",
       "items": [
         {
           "title": "Notes and tutorial illustrations",
