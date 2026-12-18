@@ -118,8 +118,8 @@
     },
     {
       "id": "three-steps-timing",
-      "title": "Three steps and per-line timing detail",
-      "body": "The same three steps as the short path at the top of the page, with the timing detail that decides whether the finished video feels right.",
+      "title": "Per-line timing detail",
+      "body": "The timing detail that decides whether the finished video feels right, worked through on the same short path at the top of the page.",
       "steps": [
         {
           "title": "Paste the lyrics",
@@ -197,7 +197,7 @@
     },
     {
       "question": "How do I set the timing for each line?",
-      "answer": "Tap along as the song plays, exactly as the three steps above describe. If one line lands slightly off, tap that line's row again at the right moment — the new time replaces the old one, so you never redo the whole video."
+      "answer": "Tap along as the song plays while the tool records each line's start time. If one line lands slightly off, tap that line's row again at the right moment — the new time replaces the old one, so you never redo the whole video."
     },
     {
       "question": "What format is the download?",
