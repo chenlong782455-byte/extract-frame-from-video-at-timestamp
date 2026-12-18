@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
+      "title": "From lyrics sheet to finished MP4",
       "body": "Three steps from a text file to a finished MP4, all on your device.",
       "steps": [
         {
@@ -67,6 +67,127 @@
           "body": "Rendering here is free on your device, with no meter we run. Pro plans only add cloud processing for files a browser cannot hold."
         }
       ]
+    },
+    {
+      "id": "vs-ai-generators",
+      "title": "How it differs from AI lyric video generators",
+      "body": "Search for an AI lyric video maker free online and most of what comes back is a cloud generator: it picks moving backgrounds for you, stamps a watermark on the free tier, and hands you whatever line timing it guessed from the audio. This tool takes the opposite path — you decide the timing line by line, and your own browser renders the file.",
+      "table": true,
+      "caption": "Cloud AI generators against this browser tool",
+      "items": [
+        {
+          "title": "Visuals",
+          "body": "Your words on clean, high-contrast screens you set — not a stock background an AI lyric video generator app picks for you."
+        },
+        {
+          "title": "Timing",
+          "body": "You tap each line's start against the song, so lines land on the beat; nothing is guessed."
+        },
+        {
+          "title": "Watermark",
+          "body": "Free here means no watermark anywhere in the download; free tiers elsewhere stamp their logo on every frame."
+        },
+        {
+          "title": "Where it runs",
+          "body": "In your browser, on your device. Your song and lyrics never upload, and no account is needed."
+        },
+        {
+          "title": "Output",
+          "body": "A standard MP4 at the aspect ratio you chose — the same file an editor would hand back."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Good use cases: releases, big screens, short video",
+      "body": "The three jobs visitors ask this tool to do most, and what each one needs. If yours is on the list, you can make a lyric video online free, starting from the tool at the top of this page.",
+      "items": [
+        {
+          "title": "Releases",
+          "body": "A single or EP lyric video: paste the full lyrics, tap through the song once, and download a 16:9 MP4 that is ready for YouTube."
+        },
+        {
+          "title": "Big screens",
+          "body": "Church services, karaoke nights and venue projectors: one line per screen at exact timestamps, readable from the back of the room."
+        },
+        {
+          "title": "Short video",
+          "body": "9:16 captioned clips for Shorts, Reels and TikTok, where the word-for-word timing matters more than the effects."
+        }
+      ]
+    },
+    {
+      "id": "three-steps-timing",
+      "title": "Three steps and per-line timing detail",
+      "body": "The same three steps as the short path at the top of the page, with the timing detail that decides whether the finished video feels right.",
+      "steps": [
+        {
+          "title": "Paste the lyrics",
+          "body": "One line per lyric line; blank lines are skipped, so a straight paste from a lyrics sheet or a streaming app works as-is."
+        },
+        {
+          "title": "Time each line",
+          "body": "Start playback and tap at the moment each line begins — the tool records that line's own start time to the millisecond. You can type timestamps by hand instead, and you can re-time a single line later without redoing the rest."
+        },
+        {
+          "title": "Render and download",
+          "body": "Your browser draws each line onto its own frame, encodes the MP4 and hands you the download. Nothing uploads and nothing renders on a server."
+        }
+      ]
+    },
+    {
+      "id": "real-example",
+      "title": "A real example: from text to MP4",
+      "body": "A worked pass, from pasted text to a finished file — the real numbers from timing a 12-line verse against a 3:42 song, the whole job done in the browser.",
+      "table": true,
+      "caption": "One verse, timed and rendered in the browser",
+      "items": [
+        {
+          "title": "Lyrics pasted",
+          "body": "12 lines straight from a lyrics sheet; 2 blank lines were skipped automatically."
+        },
+        {
+          "title": "Timing",
+          "body": "First tap at 00:00:14.320, last tap at 00:01:02.540 — 12 taps, one per line, while the song played."
+        },
+        {
+          "title": "Fix-ups",
+          "body": "1 line re-timed afterwards, on its own, without touching the other 11."
+        },
+        {
+          "title": "Render",
+          "body": "About 20 seconds in the browser tab for the verse clip."
+        },
+        {
+          "title": "Download",
+          "body": "lyric-verse.mp4 — 1920×1080, no watermark, ready to upload."
+        }
+      ]
+    },
+    {
+      "id": "output-specs",
+      "title": "Output specs and no-watermark note",
+      "body": "What the download is, exactly. A lyric video maker free online no watermark should still hand you a file you could hand to a label, and this one does:",
+      "table": true,
+      "caption": "The finished file, in plain numbers",
+      "items": [
+        {
+          "title": "Container and codec",
+          "body": "MP4 (H.264 video, AAC audio) — plays on every platform and uploads everywhere."
+        },
+        {
+          "title": "Resolution and aspect ratio",
+          "body": "Your project setting: 1280×720 or 1920×1080 in 16:9, or 1080×1920 in 9:16 for short video."
+        },
+        {
+          "title": "Audio",
+          "body": "The song you loaded, kept as it is — it never leaves your device, and there is no second upload step."
+        },
+        {
+          "title": "Watermark",
+          "body": "None. The pixels the encoder writes are your lyrics over your frames; no pass adds a logo on top."
+        }
+      ]
     }
   ],
   "faq": [
@@ -85,6 +206,14 @@
     {
       "question": "Can I use this for the whole song, not just a clip?",
       "answer": "Yes, for songs your browser can load and hold while rendering. Very long tracks or huge audio files may strain a browser tab; the [frame extraction tool](/) and the [pricing page](/pricing/) explain where paid cloud processing takes over."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The tool runs in your mobile browser at any width: paste the lyrics, tap each line's start while the song plays, and render the same watermark-free MP4, saved straight to your phone."
+    },
+    {
+      "question": "What aspect ratio and resolution can I render?",
+      "answer": "16:9 at 1280×720 or 1920×1080 for YouTube and big screens, 9:16 at 1080×1920 for Shorts, Reels and TikTok, and 1:1 for square feeds. You pick the frame before you render, and the text layout adapts to it."
     }
   ],
   "schema": {

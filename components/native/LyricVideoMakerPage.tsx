@@ -75,7 +75,7 @@ export default function LyricVideoMakerPage({
     h1: string;
     heroText: string;
     ctas?: { label: string; href: string; primary?: boolean }[];
-    sections: Array<{ id: string; title: string; body: string; items?: Step[]; steps?: Step[] }>;
+    sections: Array<{ id: string; title: string; body: string; items?: Step[]; steps?: Step[]; table?: boolean; caption?: string }>;
     faq: Faq[];
   };
   const t = uiStringsFor(config.language);
@@ -119,10 +119,10 @@ export default function LyricVideoMakerPage({
                 </p>
               ) : null}
               {s.id === "how-it-works" ? <LyricPipelineFigure /> : null}
-              {s.id === "details" && steps?.length ? (
+              {(s.id === "details" || s.table) && steps?.length ? (
                 <div className="ss-scroll ss-quick-table">
                   <table>
-                    <caption>What you get, at a glance</caption>
+                    {s.caption || s.id === "details" ? <caption>{s.caption ?? "What you get, at a glance"}</caption> : null}
                     <tbody>
                       {steps.map((it) => (
                         <tr key={it.title}>
