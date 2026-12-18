@@ -18,7 +18,7 @@
       "steps": [
         {
           "title": "Paste the lyrics",
-          "body": "Blank lines are skipped, so you can paste straight from a lyrics sheet."
+          "body": "Blank lines are skipped, so a paste straight from a lyrics sheet or a streaming app works as-is."
         },
         {
           "title": "Time each line",
@@ -123,11 +123,11 @@
       "steps": [
         {
           "title": "Paste the lyrics",
-          "body": "One line per lyric line; blank lines are skipped, so a straight paste from a lyrics sheet or a streaming app works as-is."
+          "body": "One line per lyric line."
         },
         {
           "title": "Time each line",
-          "body": "Start playback and tap at the moment each line begins — the tool records that line's own start time to the millisecond. You can type timestamps by hand instead, and you can re-time a single line later without redoing the rest."
+          "body": "Start playback and tap at the moment each line begins — the tool records that line's own start time to the millisecond."
         },
         {
           "title": "Render and download",
@@ -167,7 +167,7 @@
     {
       "id": "output-specs",
       "title": "Output specs and no-watermark note",
-      "body": "What the download is, exactly. A lyric video maker free online no watermark should still hand you a file you could hand to a label, and this one does:",
+      "body": "What the download is, exactly — a file you could hand to a label, in plain numbers:",
       "table": true,
       "caption": "The finished file, in plain numbers",
       "items": [
@@ -193,11 +193,11 @@
   "faq": [
     {
       "question": "Is the lyric video really free and watermark-free?",
-      "answer": "Yes. Pasting lyrics, timing each line, rendering and the MP4 download are all free, with no watermark and no account. Rendering runs on your own device, so there is no usage limit to worry about."
+      "answer": "Yes — and because rendering runs on your own device, there is no usage limit to worry about."
     },
     {
       "question": "How do I set the timing for each line?",
-      "answer": "Play the song and tap at the moment each line begins; the tool records that line's start time. You can also type timestamps manually, and you can re-time a single line later without redoing the others."
+      "answer": "Tap along as the song plays, exactly as the three steps above describe. If one line lands slightly off, tap that line's row again at the right moment — the new time replaces the old one, so you never redo the whole video."
     },
     {
       "question": "What format is the download?",

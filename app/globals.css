@@ -636,6 +636,10 @@ section:has(> dl.faq) {
   display: grid;
   grid-template-columns: var(--ss-lines);
 }
+/* The head spans main's full line like a .ss-section does: from its own
+   feature track its content edge lands one gutter inside the sections'
+   left edge instead of on it (route-2 page-head, h1 36px in). */
+main > .page-head { grid-column: full; }
 .page-head > * { grid-column: content; min-inline-size: 0; }
 /* The page's own title scale: the h1 on text-display, a section head on
    text-title, so headlines hold their rank over the 18px copy (design floor). */
