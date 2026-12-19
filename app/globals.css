@@ -98,9 +98,11 @@ summary { cursor: pointer; }
 .ss-tool-body { display: flex; flex-direction: column; gap: 16px; }
 .ss-tool-part { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
-/* upload zone: a real control — visible edge, label, choose button */
+/* upload zone: a real control — visible edge, label, choose button.
+   The edge keeps 3:1+ contrast against --surface-alt on a phone: the darker
+   --line-strong measured ~1.6–1.8:1 at 390px. */
 .ss-drop {
-  border: 2px dashed var(--line-strong);
+  border: 2px dashed var(--field-line);
   border-radius: var(--radius);
   background: var(--surface-alt);
   padding: 36px 24px;

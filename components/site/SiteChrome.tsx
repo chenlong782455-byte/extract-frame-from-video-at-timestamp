@@ -15,7 +15,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Footer, Header } from "@/components/Layout";
 
-const BRAND_NAME = "Frame from Video";
+const BRAND_NAME = "Extract Frame From Video At Timestamp";
 
 export function SiteHeader({
   config,
@@ -73,7 +73,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       smallprint={
         <>
           {config.footerNote ? <p>{config.footerNote}</p> : null}
-          <p>© {new Date().getFullYear()} Frame from Video. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
         </>
       }
     >
