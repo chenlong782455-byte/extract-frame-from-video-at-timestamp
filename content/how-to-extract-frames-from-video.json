@@ -37,7 +37,7 @@
     {
       "id": "player-screenshots",
       "title": "Method 1: screenshot the player",
-      "body": "Pause the video, take a screenshot, crop. It is the fastest route and needs zero setup — which is why it's the first thing most people try. When the still is for anything published, skip the player: the site's [video screenshot page](/video-screenshot/) decodes the exact frame from the file at full resolution, with no controls or subtitles baked in.",
+      "body": "Pause the video, take a screenshot, crop. It is the fastest route and needs zero setup — which is why it's the first thing most people try. When the still is for anything published, skip the player: the [video screenshot](/video-screenshot/) page decodes the exact frame from the file at full resolution, with no controls or subtitles baked in.",
       "items": [
         {
           "title": "The catch",

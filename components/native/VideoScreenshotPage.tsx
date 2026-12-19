@@ -56,6 +56,7 @@ export default function VideoScreenshotPage({
     heroText: string;
     ctas?: { label: string; href: string; primary?: boolean }[];
     sections: Array<{ id: string; title: string; body: string; items?: Item[] }>;
+    faqTitle?: string;
     faq: Faq[];
   };
   const primaryCta = c.ctas?.find((cta) => cta.primary) ?? c.ctas?.[0];
@@ -103,7 +104,7 @@ export default function VideoScreenshotPage({
 
 
           {c.faq?.length ? (
-            <Section id="faq" title="Frequently asked questions">
+            <Section id="faq" title={c.faqTitle ?? "Frequently asked questions"}>
               <dl className="faq">
                 {c.faq.map((f) => (
                   <div key={f.question}>

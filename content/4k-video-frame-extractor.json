@@ -12,14 +12,10 @@
   ],
   "sections": [
     {
-      "id": "grab-a-single-frame",
-      "title": "Grab one frame at an exact timestamp",
-      "body": "Load the video, type or pick the time point — 00:04:17.500, or 257.5 in plain seconds — and the tool decodes to that moment and shows you the frame. You see what you are saving before you save it, and you can step one frame forward or back if the moment sits between two.",
+      "id": "one-frame-at-timecode",
+      "title": "One 4K frame at the timecode you type",
+      "body": "Load the video, type or pick the time point — 00:04:17.500, or 257.5 in plain seconds — and the in-page extractor decodes to that moment and shows you the frame: a clean 4K screenshot taken straight from the file, not a paused player. You see what you are saving before you save it, and you can step one frame forward or back if the moment sits between two. New to 4K frame extraction? [The how-to guide](/how-to-extract-frames-from-video/) walks the same steps from zero on any resolution.",
       "items": [
-        {
-          "title": "The requested time and the actual frame time, side by side",
-          "body": "This is the tool's honesty feature: video frames land on discrete timestamps, so the nearest frame may sit a few milliseconds off what you typed. The tool shows the requested time and the actual frame time as two separate readouts, and the actual frame time is the one worth keeping — it names the exact frame in your file."
-        },
         {
           "title": "No keyframe guessing",
           "body": "Command-line seeks can stop at the nearest keyframe and land early; this tool decodes forward to your timestamp, so the frame you see is the frame at your time."
@@ -27,38 +23,42 @@
       ]
     },
     {
-      "id": "full-resolution-export",
-      "title": "Saved at the source's full resolution",
-      "body": "A 4K source gives you a 3840×2160 frame — the video's own size, not a scaled preview. Export as PNG or JPG, with nothing compressed in transit, nothing uploaded, and no watermark on the image.",
+      "id": "requested-vs-actual",
+      "title": "Requested time vs actual frame time on 4K footage",
+      "body": "A 4K frame is a big picture, but its timing follows the same rule as any other video: frames exist only at fixed intervals of one divided by the frame rate, so the time you type usually falls between two of them and the nearest frame sits a few milliseconds off the request. On 3840×2160 footage that gap matters more, because the frames on either side of it are often visibly different pictures — a walking figure a metre apart, a drone a moment into its turn. When you extract 4K frames you are naming one of them, so the tool never merges the two numbers: the requested time and the actual frame time are shown as two separate readouts, and you compare them before you save.",
       "items": [
+        {
+          "title": "The requested time",
+          "body": "The timestamp you entered, kept visible beside the result so you can check what you asked for against what you got."
+        },
+        {
+          "title": "The actual frame time",
+          "body": "The decoded frame's own timestamp — the one worth keeping. It names the exact frame in your file, so it is the number to use in filenames, notes and ffmpeg commands."
+        }
+      ]
+    },
+    {
+      "id": "jpg-or-png-3840x2160",
+      "title": "JPG or PNG at 3840×2160: file size vs fidelity",
+      "body": "A 4K source gives you a 3840×2160 frame — 8.3 megapixels, the video's own size, not a scaled preview. That makes it a genuine high resolution frame grab, and it forces a real choice between the two export formats: PNG writes every pixel losslessly and a single still can weigh several megabytes, while JPG compresses the same picture to a fraction of that, at a fidelity cost you only really see on fine text and hard edges. Nothing is compressed in transit, nothing is uploaded, and there is no watermark on either format.",
+      "items": [
+        {
+          "title": "PNG, for frames you will edit",
+          "body": "Lossless and pixel-exact — choose it when the still will be cropped, re-compressed or dropped into a design. Pick the format per export; the tool remembers your choice for the next frame on this device."
+        },
+        {
+          "title": "JPG, for frames that go straight to the web",
+          "body": "Much smaller at the same 3840×2160 size and visually clean for thumbnails and articles. Saving 4K stills as lossless PNG files specifically? The [video to PNG](/video-to-png/) page is the same extractor, framed for lossless PNG export."
+        },
         {
           "title": "Why this beats screenshotting the player",
-          "body": "A player-window screenshot captures your screen's resolution, minus any player controls that leaked into the shot. A screen at 1920×1080 cannot hold a 3840×2160 frame. Extracting decodes the original frame data, so the export is as sharp as the footage itself. If what you want is a clean published still with no player interface, [the video screenshot page](/video-screenshot/) covers that framing of the same job."
-        },
-        {
-          "title": "PNG or JPG, your call",
-          "body": "Pick the format per export; the tool remembers your choice for the next frame on this device."
+          "body": "A player-window screenshot captures your screen's resolution, minus any player controls that leaked into the shot — a 1080p screen cannot hold a 3840×2160 frame, so a 4K screenshot of a player is always downscaled. Extracting decodes the original frame data, so the export is as sharp as the footage itself. If what you want is a clean published still with no player interface, [the video screenshot page](/video-screenshot/) covers that framing of the same job."
         }
       ]
     },
     {
-      "id": "frame-number-math",
-      "title": "Know the exact frame you got",
-      "body": "One formula ties time and frame numbers together: frame number = time in seconds × frame rate. At 30 fps, 00:04:17.500 is 257.5 × 30 = frame 7725. Read the actual frame time from the tool, run the same multiplication, and you know precisely which frame landed in your file — then jump back to that frame number any time instead of hunting for it on the seek bar.",
-      "items": [
-        {
-          "title": "Verify it against the command line",
-          "body": "If you also work with ffmpeg, the ffprobe recipes on [the ffmpeg frame extraction page](/ffmpeg-extract-frame/) read a PNG's own timestamp back, so you can check that a command-line grab and a browser grab landed on the same frame."
-        },
-        {
-          "title": "Name files by frame number",
-          "body": "A filename built from the frame number sorts in playback order and never overwrites its neighbours — useful once a project collects more than a handful of grabs."
-        }
-      ]
-    },
-    {
-      "id": "batch-extraction",
-      "title": "Batch-extract at even intervals, packed into a ZIP",
+      "id": "batch-4k-frames-zip",
+      "title": "Batch 4K frames into one ZIP",
       "body": "Set an interval — one frame every two seconds, every ten, whatever the job needs — and the tool walks the timeline and saves a frame at each step, all packaged into a single downloadable ZIP. It is the same local, free, no-watermark pipeline as a single frame: the decoding and the packaging both happen in your browser.",
       "items": [
         {
@@ -72,17 +72,32 @@
       ]
     },
     {
-      "id": "real-world-notes",
-      "title": "Notes from real 4K, 60fps, phone and drone footage",
-      "body": "These come from working the tool against the files people actually bring: action-camera clips, phone 4K, drone logs. They set expectations, not limits.",
+      "id": "long-file-controls",
+      "title": "More controls for long 4K files",
+      "body": "A long 4K file — an hour of drone footage, a full event recording — is where upload-based tools give up: multi-gigabyte uploads take ages and risk dying halfway, and most cloud tools cap file size below what a real 4K project weighs. Because this tool decodes locally, the limit on what it can handle is your device's memory, not a server's quota — a file your machine can play is a file it can extract from.",
+      "items": [
+        {
+          "title": "Decoded in segments, not loaded whole",
+          "body": "The tool does not load a multi-gigabyte file into memory at once. It decodes locally in segments around the times you ask for, which keeps browser memory flat no matter how long the video is."
+        },
+        {
+          "title": "Nothing to wait for before you start",
+          "body": "There is no upload progress bar at the beginning of the job, because there is no upload. The work starts when the file is picked — and confidential footage stays that way, because client cuts, unreleased products and personal clips never reach a server you have never heard of."
+        },
+        {
+          "title": "Range and interval are yours to set",
+          "body": "On a two-hour file you can sample one frame every ten seconds for a contact sheet, or sweep frame by frame across thirty seconds around the moment that matters — the batch controls take either."
+        }
+      ]
+    },
+    {
+      "id": "fps-and-drone-notes",
+      "title": "What 60fps and drone footage change",
+      "body": "These notes come from working the tool against the files people actually bring: 60fps action cams, phone 4K, drone logs. They set expectations, not limits.",
       "items": [
         {
           "title": "High frame rates mean more frames per second of timeline",
           "body": "At 60 fps there are twice as many candidate frames per second as at 30, so the frame next to yours is half as far away in time — finer stepping when you need it, and frame numbers that climb twice as fast for the same timecode."
-        },
-        {
-          "title": "Large files decode in segments",
-          "body": "The tool does not load a multi-gigabyte file into memory at once. It decodes locally in segments around the times you ask for, which keeps browser memory flat no matter how long the video is."
         },
         {
           "title": "On phones",
@@ -91,32 +106,22 @@
       ]
     },
     {
-      "id": "why-no-upload",
-      "title": "Why no-upload matters specifically at 4K",
-      "body": "At standard definition, an upload-based tool is merely slow. At 4K it usually fails outright: multi-gigabyte files take ages to upload and risk dying halfway, and most cloud tools cap file size below what a real 4K project weighs. Because this tool decodes locally, the limit on what it can handle is your device's memory, not a server's quota — a file your machine can play is a file it can extract from.",
+      "id": "check-against-frame-number",
+      "title": "Check your grab against the frame number",
+      "body": "One formula ties time and frame numbers together: frame number = time in seconds × frame rate. At 30 fps, 00:04:17.500 is 257.5 × 30 = frame 7725. Read the actual frame time from the tool, run the same multiplication, and you know precisely which frame landed in your file — then jump back to that frame number any time instead of hunting for it on the seek bar.",
       "items": [
         {
-          "title": "Nothing to wait for before you start",
-          "body": "There is no upload progress bar at the beginning of the job, because there is no upload. The work starts when the file is picked."
+          "title": "Verify it against the command line",
+          "body": "If you also work with ffmpeg, the ffprobe recipes on [the ffmpeg frame extraction page](/ffmpeg-extract-frame/) read a PNG's own timestamp back, so you can check that a command-line grab and a browser grab landed on the same frame."
         },
         {
-          "title": "Confidential footage stays confidential",
-          "body": "Client cuts, unreleased products, personal footage: a local pipeline means they cannot end up on a server you have never heard of."
-        }
-      ]
-    },
-    {
-      "id": "grab-your-first-frame",
-      "title": "Grab your first frame",
-      "body": "The extractor is preset on this page for 4K work. Pick a file, type a timestamp, and the frame — full resolution, watermark-free — is one click away.\n\nSaving frames from 4K footage as PNG stills? The [video to PNG](/video-to-png/) page is the same extractor, framed for lossless PNG export.",
-      "items": [
-        {
-          "title": "Extract your 4K frame now",
-          "body": "Scroll back to the tool at the top of this page and grab the frame at your timestamp — the whole job runs in your browser. If you are new to frame extraction, [the how-to guide](/how-to-extract-frames-from-video/) walks the same steps from zero."
+          "title": "Name files by frame number",
+          "body": "A filename built from the frame number sorts in playback order and never overwrites its neighbours — useful once a project collects more than a handful of grabs."
         }
       ]
     }
   ],
+  "faqTitle": "4K frame extraction FAQ",
   "faq": [
     {
       "question": "Does 4K slow the tool down?",
