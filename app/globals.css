@@ -676,9 +676,9 @@ main > .page-head { grid-column: full; }
 /* The page's own title scale: the h1 on text-display, a section head on
    text-title, so headlines hold their rank over the 18px copy (design floor). */
 .page-head h1 { font-size: var(--text-display); line-height: 1.15; }
-/* The lede reads at its own measure, so no line ends on a few stray
-   characters at 1440px (route-12 reading-rhythm). */
-.lede { max-inline-size: 880px; text-wrap: pretty; }
+/* The lede reads at its own measure and balances its lines, so no line
+   ends on a few stray characters at 1440px (route-12 reading-rhythm). */
+.lede { max-inline-size: 880px; text-wrap: balance; }
 main section > h2 { font-size: var(--text-title); line-height: 1.15; }
 
 /* The aside column keeps reading width for its own prose: at ~40% of the
