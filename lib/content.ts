@@ -155,14 +155,26 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+function sanitizeSentences(chunk: string): string {
+  return (chunk.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
+    .trim();
+}
+
+function sanitizeProse(value: string): string {
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  // Bodies are authored with blank-line paragraph breaks and "- " bullet
+  // lines; the sentence pass must not flatten them (a flattened "- " line
+  // would read as literal text mid-paragraph). Split on the newlines, keep
+  // every separator verbatim, sentence-sanitize only the text between them.
+  return normalized
+    .split(/(\n+)/)
+    .map((chunk) => (/^\n+$/.test(chunk) ? chunk : sanitizeSentences(chunk)))
+    .join("")
     .trim();
 }
 
