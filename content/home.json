@@ -186,7 +186,7 @@
     },
     {
       "question": "Will the extracted frame be blurry?",
-      "answer": "No. The frame is the video's own decoded picture, saved losslessly as a PNG at native resolution — any blur in it, motion blur included, was already in the source."
+      "answer": "No. The frame is the video's own decoded picture, saved losslessly as a PNG at native resolution — any blur in it, motion blur included, was already in the source. The [video to PNG](/video-to-png/) page frames that same lossless export on its own."
     },
     {
       "question": "Can I extract multiple frames at once?",
