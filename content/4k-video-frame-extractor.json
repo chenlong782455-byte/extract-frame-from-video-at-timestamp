@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "one-frame-at-timecode",
+      "id": "grab-a-single-frame",
       "title": "One 4K frame at the timecode you type",
       "body": "Load the video, type or pick the time point — 00:04:17.500, or 257.5 in plain seconds — and the in-page extractor decodes to that moment and shows you the frame: a clean 4K screenshot taken straight from the file, not a paused player. You see what you are saving before you save it, and you can step one frame forward or back if the moment sits between two. New to 4K frame extraction? [The how-to guide](/how-to-extract-frames-from-video/) walks the same steps from zero on any resolution.",
       "items": [
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "requested-vs-actual",
+      "id": "grab-your-first-frame",
       "title": "Requested time vs actual frame time on 4K footage",
       "body": "A 4K frame is a big picture, but its timing follows the same rule as any other video: frames exist only at fixed intervals of one divided by the frame rate, so the time you type usually falls between two of them and the nearest frame sits a few milliseconds off the request. On 3840×2160 footage that gap matters more, because the frames on either side of it are often visibly different pictures — a walking figure a metre apart, a drone a moment into its turn. When you extract 4K frames you are naming one of them, so the tool never merges the two numbers: the requested time and the actual frame time are shown as two separate readouts, and you compare them before you save.",
       "items": [
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "id": "jpg-or-png-3840x2160",
+      "id": "full-resolution-export",
       "title": "JPG or PNG at 3840×2160: file size vs fidelity",
       "body": "A 4K source gives you a 3840×2160 frame — 8.3 megapixels, the video's own size, not a scaled preview. That makes it a genuine high resolution frame grab, and it forces a real choice between the two export formats: PNG writes every pixel losslessly and a single still can weigh several megabytes, while JPG compresses the same picture to a fraction of that, at a fidelity cost you only really see on fine text and hard edges. Nothing is compressed in transit, nothing is uploaded, and there is no watermark on either format.",
       "items": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "id": "batch-4k-frames-zip",
+      "id": "batch-extraction",
       "title": "Batch 4K frames into one ZIP",
       "body": "Set an interval — one frame every two seconds, every ten, whatever the job needs — and the tool walks the timeline and saves a frame at each step, all packaged into a single downloadable ZIP. It is the same local, free, no-watermark pipeline as a single frame: the decoding and the packaging both happen in your browser.",
       "items": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "id": "long-file-controls",
+      "id": "why-no-upload",
       "title": "More controls for long 4K files",
       "body": "A long 4K file — an hour of drone footage, a full event recording — is where upload-based tools give up: multi-gigabyte uploads take ages and risk dying halfway, and most cloud tools cap file size below what a real 4K project weighs. Because this tool decodes locally, the limit on what it can handle is your device's memory, not a server's quota — a file your machine can play is a file it can extract from.",
       "items": [
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "id": "fps-and-drone-notes",
+      "id": "real-world-notes",
       "title": "What 60fps and drone footage change",
       "body": "These notes come from working the tool against the files people actually bring: 60fps action cams, phone 4K, drone logs. They set expectations, not limits.",
       "items": [
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "id": "check-against-frame-number",
+      "id": "frame-number-math",
       "title": "Check your grab against the frame number",
       "body": "One formula ties time and frame numbers together: frame number = time in seconds × frame rate. At 30 fps, 00:04:17.500 is 257.5 × 30 = frame 7725. Read the actual frame time from the tool, run the same multiplication, and you know precisely which frame landed in your file — then jump back to that frame number any time instead of hunting for it on the seek bar.",
       "items": [
