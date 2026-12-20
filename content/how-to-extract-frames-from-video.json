@@ -102,7 +102,7 @@
         },
         {
           "title": "JPG or PNG",
-          "body": "JPG is smaller and fine for photos and stills destined for the web. PNG is lossless — reach for it when the frame contains text, sharp UI edges, or anything you'll edit and re-save, because JPG's compression smudges exactly those details."
+          "body": "JPG is smaller and fine for photos and stills destined for the web. PNG is lossless — reach for it when the frame contains text, sharp UI edges, or anything you'll edit and re-save, because JPG's compression smudges exactly those details. The [video to PNG](/video-to-png/) page is the same extractor framed as that one-frame lossless export."
         }
       ]
     },
