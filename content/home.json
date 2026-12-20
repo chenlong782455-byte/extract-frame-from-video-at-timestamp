@@ -86,7 +86,7 @@
     {
       "id": "formats",
       "title": "Formats and frame accuracy",
-      "body": "Everything the tool saves is listed below — nothing is upsold.",
+      "body": "Everything the tool saves is listed below — nothing is upsold. The [video to png](/video-to-png/) page frames the same lossless export on its own.",
       "items": [
         {
           "title": "Under the hood",
