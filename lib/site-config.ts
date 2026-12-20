@@ -201,6 +201,9 @@ export type SiteConfig = {
     plausible?: { src?: string; domain?: string };
   };
   fontLinks?: string[];
+  /** Free-first launch: sign-in (and checkout) stay off the page until the owner
+   *  connects the accounts — deferred lists "google_sign_in" while that holds. */
+  freeFirstLaunch?: { reason?: string; deferred?: string[] };
   ogImage?: string | null;
   brandLogo?: string | null;
   assetPlan?: AssetPlanEntry[];

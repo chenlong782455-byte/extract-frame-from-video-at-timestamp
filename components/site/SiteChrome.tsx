@@ -14,7 +14,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Footer, Header } from "@/components/Layout";
-import { AccountArea } from "@/components/AccountArea";
 
 const BRAND_NAME = "Extract Frame From Video At Timestamp";
 
@@ -29,6 +28,10 @@ export function SiteHeader({
   const path = currentPath ?? routePath;
   const current = (href: string) => (path === href ? "page" : undefined);
   const guides = config.navGroups?.[0]?.items ?? [];
+  // Free-first launch: no account control anywhere — free use needs no
+  // account. When the owner connects Google sign-in (lib/site-config.json
+  // freeFirstLaunch clears), restore the header's account area from
+  // components/AccountArea.tsx as the header's "actions" slot.
   return (
     <Header
       brand={
@@ -64,7 +67,6 @@ export function SiteHeader({
             }
           : undefined
       }
-      actions={<AccountArea />}
     />
   );
 }
