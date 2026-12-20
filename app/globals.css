@@ -388,7 +388,11 @@ progress::-moz-progress-bar { background: var(--accent); }
 }
 .ss-faq-item summary { color: var(--text); font-weight: 600; padding-block: 14px; font-size: var(--step-0); }
 .ss-faq-item[open] summary { color: var(--accent); }
-.ss-faq-item > div, .ss-faq-item p { color: var(--text-dim); padding-block: 0 16px; }
+.ss-faq-item > div, .ss-faq-item p { color: var(--text-dim); padding-block: 0 16px; max-inline-size: var(--reading-measure); }
+/* A step's body is reading text too: it runs the content line's width on the
+   home page and carries 96-117 characters a line there (route-12
+   reading-rhythm), so it keeps the same measure. */
+.ss-list-steps li p { max-inline-size: var(--reading-measure); }
 
 /* ── Figures drawn in code: each shows what its section's copy says ───────── */
 
@@ -611,7 +615,8 @@ dl.faq > div + div {
 
 /* Reading measure: answers and prose cap at about 65 characters a line
    (findings 3, 4 and 6): long enough to read, short enough to find the
-   next line's start. */
+   next line's start. FAQ answers and step bodies take the same measure
+   from --reading-measure (above). */
 dd,
 .prose {
   max-inline-size: 56ch;
@@ -622,7 +627,12 @@ dd,
    measure instead of being capped a second time to 56ch — the double cap
    pinned a 560px block to the column's left and left ~240px empty on the
    right (route-12 desktop-column). Sections whose prose pairs with an
-   aside keep the 56ch column. */
+   aside keep the 56ch column. The fill measure is the site's own 66ch, not
+   the kit's 80ch: this body face carries about 98 characters on an 80ch
+   line — past the 90 a reader can follow (route-12 reading-rhythm) — while
+   66ch holds about 80 even where the glyphs run dense (the home page's
+   link-heavy FAQ answers measured 91 on a 70ch line). */
+:root { --reading-measure: 66ch; }
 .ss-section[data-reading]:not([data-brief])
   > .ss-container
   .ss-body:not([data-aside])
@@ -633,7 +643,7 @@ dd,
   .prose-list
   li
   > span {
-  max-inline-size: var(--ss-measure);
+  max-inline-size: var(--reading-measure);
 }
 
 
