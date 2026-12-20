@@ -71,7 +71,7 @@
     {
       "id": "ffmpeg",
       "title": "Method 3: FFmpeg on the command line",
-      "body": "FFmpeg is free, scriptable and everywhere — and honestly, installing and learning it just to grab one frame is overkill. If the command line is already open on your desk, it takes one short seek-and-extract command to [grab the first frame of a video with ffmpeg](/ffmpeg-extract-frame/).",
+      "body": "FFmpeg is free, scriptable and everywhere — and honestly, installing and learning it just to grab one frame is overkill. If the command line is already open on your desk, it takes one short seek-and-extract command to [grab the first frame of a video with ffmpeg](/ffmpeg-extract-frame/). For more than one frame, the [ffmpeg extract frames from video](/ffmpeg-extract-frame/) guide covers the batch commands and flags.",
       "items": [
         {
           "title": "Worth it when",
@@ -109,7 +109,7 @@
     {
       "id": "try-it-here",
       "title": "Extract your frame right here",
-      "body": "If you came here to learn how to extract frames from video and walk away with the actual image, you can do it on this page: load your local video, move to the timecode, and export a PNG — or a batch ZIP — with no upload and no account, free."
+      "body": "If you came here to learn how to extract frames from video and walk away with the actual image, you can do it on this page: load your local video, move to the timecode, and export a PNG — or a batch ZIP — with no upload and no account, free. The [video to png](/video-to-png/) page is the same extractor framed for that single lossless still."
     }
   ],
   "faq": [
