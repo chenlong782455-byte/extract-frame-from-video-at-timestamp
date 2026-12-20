@@ -28,6 +28,10 @@ export function SiteHeader({
   const path = currentPath ?? routePath;
   const current = (href: string) => (path === href ? "page" : undefined);
   const guides = config.navGroups?.[0]?.items ?? [];
+  // Free-first launch: no account control anywhere — free use needs no
+  // account. When the owner connects Google sign-in (lib/site-config.json
+  // freeFirstLaunch clears), restore the header's account area from
+  // components/AccountArea.tsx as the header's "actions" slot.
   return (
     <Header
       brand={

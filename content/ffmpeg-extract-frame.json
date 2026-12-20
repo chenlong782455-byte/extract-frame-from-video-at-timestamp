@@ -1,6 +1,6 @@
 {
   "title": "Extract Frames Without the Command Line – FFmpeg-Style, Free",
-  "description": "ffmpeg grabs frames with one line, if you know the flags. Get the same native-resolution frames from a local video by clicking instead — free, in your browser, nothing uploaded.",
+  "description": "Grab native-resolution video frames with ffmpeg — or the same frames by clicking, free in your browser, nothing uploaded.",
   "h1": "FFmpeg frame grab, without the command line",
   "heroText": "ffmpeg extracts frames with one line — once you know its flags. If you would rather click, this tool does the same job on a local video in your browser: pick the timestamp, save a native-resolution PNG, free, nothing uploaded.",
   "ctas": [
