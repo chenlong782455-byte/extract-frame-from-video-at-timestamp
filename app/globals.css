@@ -617,6 +617,26 @@ dd,
   max-inline-size: 56ch;
 }
 
+/* A prose-only section shares the kit's one centred reading container
+   (frame.css centres [data-reading] at --ss-measure): its prose fills that
+   measure instead of being capped a second time to 56ch — the double cap
+   pinned a 560px block to the column's left and left ~240px empty on the
+   right (route-12 desktop-column). Sections whose prose pairs with an
+   aside keep the 56ch column. */
+.ss-section[data-reading]:not([data-brief])
+  > .ss-container
+  .ss-body:not([data-aside])
+  .prose,
+.ss-section[data-reading]:not([data-brief])
+  > .ss-container
+  .ss-body:not([data-aside])
+  .prose-list
+  li
+  > span {
+  max-inline-size: var(--ss-measure);
+}
+
+
 /* A page whose FAQ stands alone on the content line — a raw section with the
    dl as its body, nothing beside it — reads as one centred Q&A column at the
    reading measure, heading on the column's left edge, instead of pinning the
@@ -653,6 +673,33 @@ main section > h2 { font-size: var(--text-title); line-height: 1.15; }
 .ss-body[data-aside] > aside {
   flex-basis: min(40%, 34rem);
 }
+/* The paired line must fit on one row: frame.css's 55% prose floor + this
+   40% aside + the 64px group gap overrun the content line at 1440px, so the
+   aside wrapped under the prose and the right half sat empty (route-12
+   desktop-column). A 50% floor keeps both columns beside each other — the
+   prose at its own measure, the aside at its full finding-7 width. */
+.ss-body[data-aside] > :first-child {
+  min-inline-size: 50%;
+}
+
+/* Bulleted structure inside a section's prose (route-12 page-order): the
+   list keeps the reading measure and the site's accent markers, like the
+   kit's own points. */
+.prose-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6em;
+}
+.prose-list li {
+  display: grid;
+  grid-template-columns: 1.25em minmax(0, 1fr);
+  gap: 0.35em;
+  align-items: baseline;
+}
+.prose-list li::before { content: "\2022"; color: var(--accent, currentColor); font-weight: 700; }
+.prose-list li > span { max-inline-size: 56ch; }
 
 /* Same-level blocks in a stacked page take one token of room between them
    (finding 5); the h1 head and the tool below it stay tight. A page's second

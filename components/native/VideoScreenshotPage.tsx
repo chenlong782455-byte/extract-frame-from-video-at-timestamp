@@ -27,21 +27,43 @@ function InlineRich({ text }: { text: string }): ReactNode {
   );
 }
 
-/** Bodies carry blank-line paragraph breaks; one prose paragraph each. */
+/**
+ * Bodies carry blank-line paragraph breaks; "- " lines render as a bulleted
+ * list so a long paragraph can be given a scannable structure. Returned flat
+ * (not as one fragment) so Section sees real p/ul children and can centre a
+ * prose-only section on the reading measure.
+ */
 function Body({ text }: { text: string }): ReactNode {
-  return (
-    <>
-      {text
-        .split(/\n\n+/)
-        .map((p) => p.trim())
-        .filter(Boolean)
-        .map((p, i) => (
-          <p key={i} className="prose">
-            <InlineRich text={p} />
-          </p>
-        ))}
-    </>
-  );
+  const blocks: ReactNode[] = [];
+  let bullets: string[] = [];
+  const flush = () => {
+    if (bullets.length) {
+      const items = bullets;
+      bullets = [];
+      blocks.push(
+        <ul key={`ul-${blocks.length}`} className="prose-list">
+          {items.map((b, i) => (
+            <li key={i}>
+              <span><InlineRich text={b} /></span>
+            </li>
+          ))}
+        </ul>,
+      );
+    }
+  };
+  for (const para of text.split(/\n\n+/)) {
+    const lines = para.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.length > 0 && lines.every((l) => l.startsWith("- "))) {
+      bullets = lines.map((l) => l.slice(2));
+      flush();
+    } else {
+      flush();
+      const t = para.trim();
+      if (t) blocks.push(<p key={`p-${blocks.length}`} className="prose"><InlineRich text={t} /></p>);
+    }
+  }
+  flush();
+  return blocks;
 }
 
 type Item = { title: string; body: string };
@@ -65,7 +87,7 @@ export default function VideoScreenshotPage({
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
         <article className="guide">
-          <header className="page-head">
+          <header className="page-head" id="capture-your-frame">
             <h1>{c.h1}</h1>
             <p className="lede">{c.heroText}</p>
             {primaryCta ? (
@@ -96,7 +118,7 @@ export default function VideoScreenshotPage({
             const pairedAside = list && (s.body?.length ?? 0) > 320 ? list : undefined;
             return (
               <Section key={s.id} id={s.id} title={s.title} aside={pairedAside}>
-                {s.body ? <Body text={s.body} /> : null}
+                {s.body ? Body({ text: s.body }) : null}
                 {list && !pairedAside ? list : null}
               </Section>
             );

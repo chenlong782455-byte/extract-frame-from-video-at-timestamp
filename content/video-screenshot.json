@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "screenshot-vs-frame-grab",
+      "id": "video-screenshot-vs-player-screenshot",
       "title": "Video screenshot vs frame grab: what the difference buys you",
       "body": "The two names describe one job from two directions, and the difference decides what you can do with the result. A video screenshot is the frame treated as a picture: something to drop into a slide, a document or a chat, judged by eye. A frame grab is the same frame treated as source material: exported at the video's native size, named by its frame number, repeatable — you can go back to 00:01:26.400 next week and land on exactly the same picture again. This tool serves both, because it decodes the frame from the file instead of photographing a player: the export is the frame as the video stores it, a PNG at the full original resolution, with JPG also available in the export options.\n\nPrefer the terminal? After a one-time install, a single command can [grab the first frame of a video with ffmpeg](/ffmpeg-extract-frame/) — a good route when the still is one step in a larger script.",
       "items": [
@@ -42,9 +42,9 @@
       ]
     },
     {
-      "id": "exact-millisecond-readout",
+      "id": "how-a-time-maps-to-a-frame",
       "title": "Exact millisecond readout without player extensions",
-      "body": "A video is a numbered sequence of frames, so any timestamp you enter lands on exactly one of them, and the math is one multiplication:\n\n**frame number = time in seconds × frame rate**\n\nBecause a video screenshot is pinned to one frame number, you can cite its timestamp in your notes and land on exactly the same picture again — a paused player cannot promise that. You get the exact millisecond readout from the browser's own decoder, with no player extension or plugin: the tool shows the requested time and the actual frame time as two separate readouts. They do not always match — a video's real frame rate and keyframe layout can land the decoder a frame or two off the time you typed — so compare the two before saving. If you take frames with ffmpeg instead, the same frame-number arithmetic applies; the worked recipes are on our [FFmpeg frame extraction page](/ffmpeg-extract-frame/).",
+      "body": "A video is a numbered sequence of frames, so any timestamp you enter lands on exactly one of them, and the math is one multiplication:\n\n**frame number = time in seconds × frame rate**\n\nBecause a video screenshot is pinned to one frame number, you can cite its timestamp in your notes and land on exactly the same picture again — a paused player cannot promise that.\n\n- **Exact, no extension or plugin:** the millisecond readout comes from the browser's own decoder — the tool shows the requested time and the actual frame time as two separate readouts.\n- **They do not always match:** a video's real frame rate and keyframe layout can land the decoder a frame or two off the time you typed — compare the two before saving.\n- **Taking frames with ffmpeg instead:** the same frame-number arithmetic applies; the worked recipes are on our [FFmpeg frame extraction page](/ffmpeg-extract-frame/).",
       "items": [
         {
           "title": "Requested time",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "id": "steps-load-type-save",
+      "id": "how-to",
       "title": "Steps: load, type the timecode, save the PNG",
       "body": "To take a screenshot of video this way there is nothing else to learn — the whole job is three actions, and the video never leaves your device. Each step produces a screenshot from video that keeps the source's own resolution, because the browser decodes the frame rather than photographing the screen. Nothing is uploaded at any point; the decoding happens in your browser.",
       "items": [
@@ -81,9 +81,9 @@
       "body": "Type 00:01:26.400 into the timecode field: that is 86.400 seconds into the video. At 30 fps, 86.400 × 30 = **frame 2592**, and back the other way, 2592 ÷ 30 = 86.400 s — here the actual frame time matches the request exactly, so frame 2592 is the picture you save, and frame_2592 is a filename that will still mean something next month. When the two readouts disagree instead, trust the actual one: it names the frame that is really in your file, whatever you typed. Confirm the frame the tool displays is the one you meant before the still goes out, and record its actual time alongside it."
     },
     {
-      "id": "screenshot-uses",
+      "id": "common-uses",
       "title": "Screenshot uses: thumbnails, tutorial stills, storyboard",
-      "body": "One frame, several jobs — a video still taken this way carries the original pixels, so it survives printing, cropping and enlargement in a way a capture of a small player window never does. The [free frame extractor on our homepage](/) is preset for a single screenshot: open it, drop in your video, and capture the frame — and when you need more than one, the same tool exports a batch of frames as a numbered ZIP, free, with no watermark and no account.\n\nNeed the saved frame as a lossless PNG file rather than a screenshot image? The [video to PNG](/video-to-png/) tool exports the same decoded frame straight to PNG. Working from 4K footage? The [4K video frame extractor](/4k-video-frame-extractor/) is the same pipeline preset for full-resolution 3840×2160 grabs at an exact frame.",
+      "body": "One frame, several jobs — a video still taken this way carries the original pixels, so it survives printing, cropping and enlargement in a way a capture of a small player window never does:\n\n- **One screenshot:** the [free frame extractor on our homepage](/) is preset for it — open it, drop in your video, and capture the frame.\n- **A batch of frames:** when you need more than one, the same tool exports them as a numbered ZIP, free, with no watermark and no account.\n\nNeed the saved frame as a lossless PNG file rather than a screenshot image? The [video to PNG](/video-to-png/) tool exports the same decoded frame straight to PNG. Working from 4K footage? The [4K video frame extractor](/4k-video-frame-extractor/) is the same pipeline preset for full-resolution 3840×2160 grabs at an exact frame.",
       "items": [
         {
           "title": "Thumbnails and cover images",
