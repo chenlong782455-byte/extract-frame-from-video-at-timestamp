@@ -109,7 +109,7 @@
     {
       "id": "try-it-here",
       "title": "Extract your frame right here",
-      "body": "If you came here to learn how to extract frames from video and walk away with the actual image, you can do it on this page: load your local video, move to the timecode, and export a PNG — or a batch ZIP — with no upload and no account, free. The [video to png](/video-to-png/) page is the same extractor framed for that single lossless still."
+      "body": "If you came here to learn how to extract frames from video and walk away with the actual image, you can do it on this page: load your local video, move to the timecode, and export a PNG — or a batch ZIP — with no upload and no account, free. Any video your browser can play works as the input — MP4, WebM and MOV among them — so there is no conversion step before you extract."
     }
   ],
   "faq": [
