@@ -111,6 +111,19 @@ export default function FrameTool({
   const [batchStage, setBatchStage] = useState("");
   const [batchFrames, setBatchFrames] = useState<BatchFrame[]>([]);
   const [batchOpen, setBatchOpen] = useState(false);
+  // A click near the zone (or a picker the visitor closed without choosing)
+  // leaves no video: say so beside the zone instead of doing nothing.
+  const [pickHint, setPickHint] = useState(false);
+  // The file picker's own cancel event (React has no prop for it on input):
+  // closing the picker without choosing shows the hint beside the zone.
+  useEffect(() => {
+    const el = fileRef.current;
+    if (!el) return;
+    const onPickCancel = () => setPickHint(true);
+    el.addEventListener("cancel", onPickCancel);
+    return () => el.removeEventListener("cancel", onPickCancel);
+  }, []);
+
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const fpsRef = useRef(30);
@@ -520,7 +533,7 @@ export default function FrameTool({
   // One video element serves load, seek, the preview and the batch; the
   // frame itself is drawn to a canvas and shown as the result's picture.
   return (
-    <section className="ss-hero" id="extractor" aria-label={t.heroLabel}>
+    <section className="ss-hero ss-hero-tool" id="extractor" aria-label={t.heroLabel}>
       <div className="ss-hero-head">
         <h1>{heading}</h1>
       </div>
@@ -538,9 +551,10 @@ export default function FrameTool({
           aria-label={t.openVideoLabel}
           onChange={(e) => {
             const f = e.target.files && e.target.files[0];
-            if (f) loadFile(f);
+            if (f) { setPickHint(false); loadFile(f); }
           }}
         />
+
         <div
           className="ss-tool-body"
           data-capability="frame-seek"
@@ -548,7 +562,17 @@ export default function FrameTool({
           data-state={fsState}
           data-error={state === "error" ? "decode" : undefined}
         >
-          <div className="ss-tool-part">
+          <div
+            className="ss-tool-part"
+            onClick={(e) => {
+              // Dead space around the zone still counts as the upload area:
+              // a click here opens the picker too (the label handles its own).
+              if (hasVideo) return;
+              if ((e.target as Element).closest(".ss-drop")) return;
+              e.preventDefault();
+              fileRef.current?.click();
+            }}
+          >
             {!hasVideo && (
               <label
                 htmlFor="frame-video"
@@ -586,6 +610,9 @@ export default function FrameTool({
                 <p className="ss-drop-hint">{t.toolZoneHint}</p>
                 <span className="file ss-drop-choose">{t.chooseFile}</span>
               </label>
+            )}
+            {pickHint && !hasVideo && (
+              <p className="ss-drop-hint" role="status">{t.pickHint}</p>
             )}
             {state === "reading" && (
               <div className="ss-reading" role="status">

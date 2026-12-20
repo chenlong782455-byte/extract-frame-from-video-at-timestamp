@@ -576,6 +576,201 @@ async function storeContact(request, env) {
   return json({ ok: true, id });
 }
 
+// --- Google sign-in (the owner's own client; accounts and sessions in D1) ---
+// Signed-in state is a session row keyed by the SHA-256 of an opaque cookie
+// token; the browser never sees the hash, only the token. When
+// GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are absent every route keeps its
+// not-connected answer, so nothing changes until the owner's client is on the
+// Worker — then the same routes sign visitors in.
+
+const SESSION_COOKIE = "shipsite_session";
+const HINT_COOKIE = "shipsite_session_hint";
+const STATE_COOKIE = "shipsite_oauth_state";
+const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
+
+function getCookie(request, name) {
+  const match = new RegExp(`(?:^|;\\s*)${name}=([^;]*)`).exec(String(request.headers.get("cookie") ?? ""));
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
+function hexOf(buffer) {
+  return [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function randomHex(bytes = 32) {
+  return hexOf(crypto.getRandomValues(new Uint8Array(bytes)));
+}
+
+async function sha256Hex(text) {
+  return hexOf(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+}
+
+function b64urlDecode(part) {
+  const padded = part.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (part.length % 4)) % 4);
+  return Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+}
+
+function b64urlJson(part) {
+  return JSON.parse(new TextDecoder().decode(b64urlDecode(part)));
+}
+
+let googleJwksCache = null;
+async function googleJwks() {
+  if (googleJwksCache && googleJwksCache.until > Date.now()) return googleJwksCache.jwks;
+  const response = await fetch("https://www.googleapis.com/oauth2/v3/certs", { cache: "no-store" });
+  if (!response.ok) throw new Error("jwks_unavailable");
+  const jwks = await response.json();
+  const maxAge = Number(/max-age=(\d+)/.exec(response.headers.get("cache-control") ?? "")?.[1] ?? 3600);
+  googleJwksCache = { jwks, until: Date.now() + Math.min(maxAge, 86400) * 1000 };
+  return jwks;
+}
+
+/** Checks a Google id_token: RS256 signature against Google's published keys, iss, aud, exp and our nonce. */
+async function verifyGoogleIdToken(env, idToken, expectedNonce) {
+  const parts = String(idToken).split(".");
+  if (parts.length !== 3) throw new Error("id_token_malformed");
+  const header = b64urlJson(parts[0]);
+  const claims = b64urlJson(parts[1]);
+  if (header.alg !== "RS256") throw new Error("id_token_alg");
+  const jwks = await googleJwks();
+  const jwk = (jwks.keys ?? []).find((key) => key.kid === header.kid);
+  if (!jwk) throw new Error("id_token_kid");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, key, b64urlDecode(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  if (!ok) throw new Error("id_token_signature");
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof claims.exp !== "number" || claims.exp < now - 60) throw new Error("id_token_expired");
+  const audOk = Array.isArray(claims.aud) ? claims.aud.includes(env.GOOGLE_CLIENT_ID) : claims.aud === env.GOOGLE_CLIENT_ID;
+  if (!audOk) throw new Error("id_token_audience");
+  if (claims.iss !== "accounts.google.com" && claims.iss !== "https://accounts.google.com") throw new Error("id_token_issuer");
+  if (claims.nonce !== expectedNonce) throw new Error("id_token_nonce");
+  return claims;
+}
+
+/** One place a visitor may be sent: their own site, a path on this origin. */
+function safeReturnTo(value) {
+  const path = String(value ?? "/");
+  return path.startsWith("/") && !path.startsWith("//") ? path : "/";
+}
+
+function cookiesResponse(init, cookies) {
+  const headers = new Headers(init.headers ?? {});
+  headers.set("Cache-Control", "private, no-store");
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(init.body ?? null, { status: init.status ?? 200, headers });
+}
+
+function sessionCookies(token, maxAge) {
+  const value = token === "" ? "" : token;
+  return [
+    `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`,
+    `${HINT_COOKIE}=${token === "" ? "" : "1"}; Path=/; SameSite=Lax; Max-Age=${maxAge}`,
+  ];
+}
+
+async function googleStart(request, env) {
+  const url = new URL(request.url);
+  const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
+  const state = await randomHex();
+  const nonce = await randomHex();
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authorize.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("nonce", nonce);
+  const pending = `${STATE_COOKIE}=${encodeURIComponent(JSON.stringify({ state, nonce, returnTo }))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`;
+  return cookiesResponse({ status: 302, headers: { Location: authorize.toString() } }, [pending]);
+}
+
+async function googleCallback(request, env) {
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  let pending = null;
+  try { pending = JSON.parse(getCookie(request, STATE_COOKIE)); } catch { /* missing or corrupt */ }
+  const stateOk = Boolean(code && pending && state && pending.state === state && typeof pending.nonce === "string");
+  const fail = (reason) => cookiesResponse(
+    { status: 302, headers: { Location: `${safeReturnTo(pending?.returnTo)}?auth=${reason}` } },
+    [`${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`],
+  );
+  if (!stateOk) return fail("state");
+  let tokens = null;
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (tokenResponse.ok) tokens = await tokenResponse.json();
+  } catch { /* network failure below */ }
+  if (!tokens?.id_token) return fail("token");
+  let claims = null;
+  try { claims = await verifyGoogleIdToken(env, tokens.id_token, pending.nonce); } catch { return fail("verify"); }
+  if (!env.DB) return fail("unavailable");
+  const googleSub = String(claims.sub ?? "");
+  const email = String(claims.email ?? "");
+  if (!googleSub || !email) return fail("account");
+  const now = new Date().toISOString();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_users (google_sub, email, name, picture, created_at, last_seen_at) VALUES (?1, ?2, ?3, ?4, ?5, ?5) ON CONFLICT(google_sub) DO UPDATE SET email = ?2, name = ?3, picture = ?4, last_seen_at = ?5",
+    ).bind(googleSub, email, claims.name ? String(claims.name) : null, claims.picture ? String(claims.picture) : null, now).run();
+    const token = await randomHex(32);
+    const tokenHash = await sha256Hex(token);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, created_at, expires_at) VALUES (?1, ?1, ?2, ?3, ?4, ?5)",
+    ).bind(tokenHash, googleSub, email, now, new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString()).run();
+    return cookiesResponse(
+      { status: 303, headers: { Location: safeReturnTo(pending.returnTo) } },
+      [...sessionCookies(token, SESSION_TTL_SECONDS), `${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`],
+    );
+  } catch {
+    return fail("store");
+  }
+}
+
+async function authMe(request, env) {
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token) return json({ signedIn: false }, 401);
+  if (!env.DB) return json({ error: "auth_unavailable" }, 503);
+  try {
+    const row = await env.DB.prepare(
+      "SELECT s.user_sub, s.user_email, u.name, u.picture FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.google_sub = s.user_sub WHERE s.token_hash = ?1 AND s.expires_at > ?2",
+    ).bind(await sha256Hex(token), new Date().toISOString()).first();
+    if (!row) return json({ signedIn: false }, 401);
+    return json({
+      signedIn: true,
+      user: { email: row.user_email, name: row.name ?? null, picture: row.picture ?? null },
+      plan: "free",
+      subscription: false,
+    });
+  } catch {
+    return json({ error: "auth_unavailable" }, 503);
+  }
+}
+
+async function authLogout(request, env) {
+  const token = getCookie(request, SESSION_COOKIE);
+  if (token && env.DB) {
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run();
+    } catch { /* the cookies are cleared regardless */ }
+  }
+  const wantsHtml = request.headers.get("x-requested-with") !== "fetch" && (request.headers.get("accept") ?? "").includes("text/html");
+  if (wantsHtml) {
+    return cookiesResponse({ status: 303, headers: { Location: "/" } }, sessionCookies("", 0));
+  }
+  return cookiesResponse({ status: 200, headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ ok: true }) }, sessionCookies("", 0));
+}
+
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -586,9 +781,9 @@ async function handleApi(request, env) {
     // QA reads exactly this one key. true only once Google sign-in is configured.
     return json({ sign_in_ready: googleConnected(env) });
   }
-  if (path === "/api/auth/me" && method === "GET") return json({ user: null });
-  if (path === "/api/auth/logout" && method === "POST") return json({ ok: true });
-  if ((path === "/api/auth/google/start" || path === "/api/auth/google/callback") && method === "GET") {
+  if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
+  if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
+  if (path === "/api/auth/google/start" && method === "GET") {
     if (!googleConnected(env)) {
       const body = { error: "google_auth_not_configured" };
       if (request.headers.get("accept")?.includes("text/html")) {
@@ -596,7 +791,16 @@ async function handleApi(request, env) {
       }
       return json(body, 409);
     }
-    return json({ error: "google_not_connected" }, 503);
+    return googleStart(request, env);
+  }
+  if (path === "/api/auth/google/callback" && method === "GET") {
+    if (!googleConnected(env)) {
+      if (request.headers.get("accept")?.includes("text/html")) {
+        return new Response(null, { status: 302, headers: { Location: "/contact/?auth=not_connected", "Cache-Control": "private, no-store" } });
+      }
+      return json({ error: "google_auth_not_configured" }, 409);
+    }
+    return googleCallback(request, env);
   }
   if (path === "/api/pay/plan" && method === "GET") {
     return json({

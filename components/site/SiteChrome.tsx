@@ -14,6 +14,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { Brand, Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 
 const BRAND_NAME = "Extract Frame From Video At Timestamp";
 
@@ -63,6 +64,7 @@ export function SiteHeader({
             }
           : undefined
       }
+      actions={<AccountArea />}
     />
   );
 }

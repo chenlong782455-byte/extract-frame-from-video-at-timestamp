@@ -20,6 +20,7 @@ const primary = {
   changeVideo: "Change video",
   chooseAnother: "Choose another video",
   openVideoLabel: "Open a video",
+  pickHint: "No file chosen yet — click the upload area (or drop a video on it) and pick an MP4, MOV or WebM.",
   readingTitle: "Reading your video…",
   readingHint: "Reading duration and resolution from the file, on this device.",
   readingProgress: "Reading video",
