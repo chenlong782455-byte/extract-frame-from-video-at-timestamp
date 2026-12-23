@@ -83,7 +83,7 @@
         },
         {
           "title": "The commands",
-          "body": "If you're going the command-line route, the [FFmpeg frame extraction guide](/ffmpeg-extract-frame/) walks through the exact commands, flags and gotchas."
+          "body": "If you're going the command-line route, our [ffmpeg extract frames from video](/ffmpeg-extract-frame/) guide walks through the exact commands, flags and gotchas."
         }
       ]
     },

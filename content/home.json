@@ -102,7 +102,7 @@
         },
         {
           "title": "Where the depth lives",
-          "body": "Resolutions, true frame times, every flag explained — the [frame-grab guide](/ffmpeg-extract-frame/) covers them all."
+          "body": "Resolutions, true frame times, every flag explained — our [ffmpeg extract frames from video](/ffmpeg-extract-frame/) guide covers them all."
         }
       ]
     },
