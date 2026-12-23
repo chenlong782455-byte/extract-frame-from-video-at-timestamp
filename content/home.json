@@ -163,7 +163,7 @@
     {
       "id": "batch-zip",
       "title": "Batch: paste several exact timestamps, get a ZIP",
-      "body": "For more than one moment from the same video, open the batch panel and paste one timestamp per line — 1.5, 12, 30.25, or any mix of the formats the timestamp field accepts. The tool extracts each frame at the video's native resolution and downloads them all as one ZIP in playback order. Fixed intervals and fixed counts work the same way."
+      "body": "For more than one moment from the same video, open the batch panel and paste one timestamp per line — 1.5, 12, 30.25, or any mix of the formats the timestamp field accepts. The tool extracts each frame at the video's native resolution and downloads them all as one ZIP in playback order. Fixed intervals and fixed counts work the same way. The same batch runs from a terminal with the [ffmpeg extract frames from video](/ffmpeg-extract-frame/) commands."
     },
     {
       "id": "faq",
