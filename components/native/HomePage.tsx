@@ -141,6 +141,12 @@ function LimitsTable({ items }: { items: Item[] }) {
   );
 }
 
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const month = new Date(Date.UTC(y, (m ?? 1) - 1, 1)).toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+  return `${d} ${month} ${y}`;
+}
+
 function PrivacyFigure() {
   return (
     <figure className="ss-figure">
@@ -415,6 +421,9 @@ export default function HomePage({ route, content, config }: import("@/component
             <a className="ss-primary" href="#tool">{primaryCta.label}</a>
             {secondaryCta ? (
               <Link className="quiet-link" href={secondaryCta.href}>{secondaryCta.label}</Link>
+            ) : null}
+            {route.lastModified ? (
+              <span className="ss-updated">Last updated {formatDate(route.lastModified)}</span>
             ) : null}
           </div>
         </div>

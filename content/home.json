@@ -166,6 +166,11 @@
       "body": "For more than one moment from the same video, open the batch panel and paste one timestamp per line — 1.5, 12, 30.25, or any mix of the formats the timestamp field accepts. The tool extracts each frame at the video's native resolution and downloads them all as one ZIP in playback order. Fixed intervals and fixed counts work the same way. The same batch runs from a terminal with the [ffmpeg extract frames from video](/ffmpeg-extract-frame/) commands."
     },
     {
+      "id": "privacy",
+      "title": "Your video never leaves your device",
+      "body": "The frame tools decode and capture on your own device: no video, frame, thumbnail or audio from your session is transmitted to the site or to anyone else, and nothing is written to a server. What the paid cloud path, payments and contact messages involve is covered on the [privacy policy](/privacy/) page."
+    },
+    {
       "id": "faq",
       "title": "Common questions: how long, will it be blurry, can I batch",
       "body": "Short answers to the questions people ask before their first export."

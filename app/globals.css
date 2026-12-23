@@ -569,6 +569,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .ss-sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
 .ss-cell h3 { margin: 0; }
 .ss-end { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ss-updated { color: var(--ink-soft, #8a7a64); font-size: 0.875rem; }
 
 /* Legal and reading pages: one centred column, sections in the same rhythm. */
 .ss-doc { display: grid; gap: 44px; max-width: 74ch; margin: 0 auto; padding-top: clamp(28px, 5vw, 56px); }

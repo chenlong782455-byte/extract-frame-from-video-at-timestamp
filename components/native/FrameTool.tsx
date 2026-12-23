@@ -135,10 +135,10 @@ export default function FrameTool({
   const frameUrlRef = useRef<string | null>(null);
   const batchFileRef = useRef<HTMLInputElement | null>(null);
   const lastBatchSig = useRef("");
-  // The source currently attached, and whether the single transient-error
-  // retry for this load has been spent (see onErr below).
+  // The source currently attached, and how many transient-error retries this
+  // load has spent (see onErr below).
   const lastSrcRef = useRef<string | null>(null);
-  const decodeRetryRef = useRef(false);
+  const decodeRetryRef = useRef(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const hasVideo = state === "reading" || state === "ready";
 
@@ -249,7 +249,7 @@ export default function FrameTool({
       v.removeAttribute("crossorigin");
       v.src = URL.createObjectURL(file);
       lastSrcRef.current = v.src;
-      decodeRetryRef.current = false;
+      decodeRetryRef.current = 0;
       v.load();
     },
     [setStateAll],
@@ -267,7 +267,7 @@ export default function FrameTool({
     v.setAttribute("crossorigin", "anonymous");
     v.src = SAMPLE.url;
     lastSrcRef.current = v.src;
-    decodeRetryRef.current = false;
+    decodeRetryRef.current = 0;
     v.load();
   }, [setStateAll]);
 
@@ -284,12 +284,20 @@ export default function FrameTool({
     };
     const onErr = () => {
       if (!v.src) return;
-      // WebKit can fire one error ~0.7s into the first load of a file it
-      // then decodes fine (the error races the source settling). Retry once:
-      // re-attach the same source and let loadedmetadata seek again. Only a
-      // second error means the file really cannot be decoded.
-      if (!decodeRetryRef.current && lastSrcRef.current === v.src) {
-        decodeRetryRef.current = true;
+      // A file that already decoded its metadata and first frame is a working
+      // tool: a late error (WebKit fires one ~0.7s into a first load) must
+      // never tear down a preview that exists, so keep the frame on screen.
+      if (v.videoWidth) {
+        seekTo(tsRef.current);
+        return;
+      }
+      // WebKit can fire the error ~0.7s into the first load of a file it then
+      // decodes fine (the error races the source settling). Retry the
+      // re-attach up to twice before giving up; each retry reloads the same
+      // source and lets loadedmetadata seek again. Only an error after two
+      // retries with metadata never loaded means the file cannot be decoded.
+      if (decodeRetryRef.current < 2 && lastSrcRef.current === v.src) {
+        decodeRetryRef.current += 1;
         setStateAll("reading");
         // Assigning the same string can be a no-op in WebKit's resource
         // selection, so clear the source first to force a real re-attach.
