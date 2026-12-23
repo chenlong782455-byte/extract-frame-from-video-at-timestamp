@@ -43,6 +43,7 @@ const primary = {
   errorTitle: "This file could not be decoded.",
   errorHint: "The codec inside decides, not the extension. Try a playable MP4 or WebM copy, or use the command-line guide.",
   errorGuideLinkText: "the FFmpeg guide",
+  decodeFallbackStatus: "Your video could not be decoded, so the sample video is being used instead.",
   timestampInvalid: "Enter a valid timestamp, like 1:23.500 or 83.5",
   timestampOutside: "That time is past the end of this video (it runs {duration}).",
   sampleCredit: "Sample: “{title}” by {creator}, {license}.",

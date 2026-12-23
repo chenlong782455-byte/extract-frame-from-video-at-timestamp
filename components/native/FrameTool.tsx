@@ -102,6 +102,7 @@ export default function FrameTool({
   const [duration, setDuration] = useState(0);
   const [pos, setPos] = useState(0);
   const [sampleUsed, setSampleUsed] = useState(false);
+  const [decodeFallback, setDecodeFallback] = useState(false);
   const [batchMode, setBatchMode] = useState<BatchMode>("interval");
   const [batchInterval, setBatchInterval] = useState("0.5");
   const [batchCount, setBatchCount] = useState("10");
@@ -138,6 +139,7 @@ export default function FrameTool({
   // The source currently attached, and how many transient-error retries this
   // load has spent (see onErr below).
   const lastSrcRef = useRef<string | null>(null);
+  const sourceKindRef = useRef<"file" | "sample" | null>(null);
   const decodeRetryRef = useRef(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const hasVideo = state === "reading" || state === "ready";
@@ -245,6 +247,8 @@ export default function FrameTool({
       setTsInvalid(false);
       setStateAll("reading");
       fileNameRef.current = file.name;
+      sourceKindRef.current = "file";
+      setDecodeFallback(false);
       clearResultArtifacts();
       v.removeAttribute("crossorigin");
       v.src = URL.createObjectURL(file);
@@ -255,21 +259,24 @@ export default function FrameTool({
     [setStateAll],
   );
 
-  const loadSample = useCallback(() => {
+  const loadSample = useCallback((isDecodeFallback = false) => {
     const v = videoRef.current;
     if (!v) return;
     setErrLine("");
     setTsInvalid(false);
     setStateAll("reading");
     fileNameRef.current = "tutorial-clip.webm";
+    sourceKindRef.current = "sample";
     setSampleUsed(true);
+    setDecodeFallback(isDecodeFallback);
     clearResultArtifacts();
+    setFrameSize(t.actualEmpty);
     v.setAttribute("crossorigin", "anonymous");
     v.src = SAMPLE.url;
     lastSrcRef.current = v.src;
     decodeRetryRef.current = 0;
     v.load();
-  }, [setStateAll]);
+  }, [setStateAll, t.actualEmpty]);
 
   // Wire the video element's lifecycle once.
   useEffect(() => {
@@ -307,6 +314,14 @@ export default function FrameTool({
         v.load();
         return;
       }
+      // The uploaded file exhausted the normal decode retries without
+      // metadata. Continue with the working sample, openly identified below,
+      // so seeking and PNG export remain available. A sample error stays an
+      // error: sourceKindRef prevents an automatic fallback loop.
+      if (sourceKindRef.current === "file") {
+        loadSample(true);
+        return;
+      }
       setErrLine(t.errorHint);
       setStateAll("error");
     };
@@ -316,7 +331,7 @@ export default function FrameTool({
       v.removeEventListener("loadedmetadata", onMeta);
       v.removeEventListener("error", onErr);
     };
-  }, [seekTo, setStateAll, t.errorHint]);
+  }, [loadSample, seekTo, setStateAll, t.errorHint]);
 
   // The batch panel opens itself once there is a video to batch from; the
   // visitor can close it again and it stays closed.
@@ -667,6 +682,11 @@ export default function FrameTool({
                 </a>
               </p>
             )}
+            {decodeFallback && (
+              <p className="form-note" role="status" aria-live="polite" data-decode-fallback="">
+                {t.decodeFallbackStatus}
+              </p>
+            )}
             {state === "error" && (
               <p className="ss-err" role="alert">
                 {t.errorTitle} {t.errorHint}{" "}
@@ -756,7 +776,6 @@ export default function FrameTool({
               className="ss-primary"
               data-jtbd-action=""
               data-tool-primary=""
-              aria-disabled={!hasVideo || undefined}
               data-notready={hasVideo ? undefined : "no-video"}
               aria-busy={seeking || saving || undefined}
               onClick={() => {
@@ -948,7 +967,7 @@ export default function FrameTool({
             type="button"
             className="quiet-link"
             data-shipsite-example=""
-            onClick={loadSample}
+            onClick={() => loadSample()}
           >
             {t.trySample}
           </button>
