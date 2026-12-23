@@ -83,6 +83,8 @@ PAYMENT_PRICE_PRO_ANNUAL = ""
 PAYMENT_PRICE_STUDIO = ""
 PAYMENT_PRICE_STUDIO_ANNUAL = ""
 PAYMENT_PRICE_CLOUD_PASS = ""
+# SHA-256 of the owner's mail forwarding address (never the address itself).
+SHIPSITE_MAIL_FORWARD_SHA256 = "0b975380494f4ac8f46f459f630aa5f684f637b84ed83894656598d4c59b38b6"
 
 [[env.production.d1_databases]]
 binding = "DB"
