@@ -1,3 +1,6 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -197,10 +200,6 @@ function json(body, status = 200, extra = {}) {
   });
 }
 
-function googleConnected(env) {
-  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-}
-
 function paymentConnected(env) {
   return Boolean(env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
 }
@@ -301,11 +300,11 @@ async function storeEvent(request, env) {
 // price ids are picked by the environment this Worker runs in, never by
 // which key it happens to find.
 const PAYMENT_PLANS = {
-  pro: { priceVar: "PAYMENT_PRICE_PRO", billing: "month", mode: "subscription" },
-  "pro-annual": { priceVar: "PAYMENT_PRICE_PRO_ANNUAL", billing: "year", mode: "subscription" },
-  studio: { priceVar: "PAYMENT_PRICE_STUDIO", billing: "month", mode: "subscription" },
-  "studio-annual": { priceVar: "PAYMENT_PRICE_STUDIO_ANNUAL", billing: "year", mode: "subscription" },
-  "cloud-pass": { priceVar: "PAYMENT_PRICE_CLOUD_PASS", billing: "one-off", mode: "payment" },
+  pro: { cents: 900, priceVar: "PAYMENT_PRICE_PRO", billing: "month", mode: "subscription" },
+  "pro-annual": { cents: 9000, priceVar: "PAYMENT_PRICE_PRO_ANNUAL", billing: "year", mode: "subscription" },
+  studio: { cents: 1900, priceVar: "PAYMENT_PRICE_STUDIO", billing: "month", mode: "subscription" },
+  "studio-annual": { cents: 19000, priceVar: "PAYMENT_PRICE_STUDIO_ANNUAL", billing: "year", mode: "subscription" },
+  "cloud-pass": { cents: 1200, priceVar: "PAYMENT_PRICE_CLOUD_PASS", billing: "none", mode: "payment" },
 };
 
 function payConfig(env) {
@@ -315,7 +314,7 @@ function payConfig(env) {
   const mode = /^sk_live_|^rk_live_/.test(keyText) ? "live" : /^sk_test_|^rk_test_/.test(keyText) ? "test" : "";
   const prices = {};
   for (const [plan, spec] of Object.entries(PAYMENT_PLANS)) prices[plan] = String(env[spec.priceVar] ?? "");
-  return { preview, key: keyText, mode, webhookSecret: String(env.STRIPE_WEBHOOK_SECRET ?? ""), prices };
+  return { preview, key: mode === (preview ? "test" : "live") ? keyText : "", mode, webhookSecret: String(env.STRIPE_WEBHOOK_SECRET ?? ""), prices };
 }
 
 async function stripeApi(key, path, params, method = "GET") {
@@ -387,14 +386,29 @@ async function payStatus(env) {
 }
 const priceProductCache = new Map();
 
+// Free-first release: neither test nor live keys authorize public sales.
+const salesOpen = false;
 async function payCheckout(request, env) {
+  if (!salesOpen) return json({error:"sales_paused"}, 403);
+  return createCheckout(request, env, stripeApi);
+}
+
+async function createCheckout(request, env, provider) {
   if (isCheckoutCrawler(request)) return json({ error: "crawler_forbidden" }, 403);
   const url = new URL(request.url);
   const plan = url.searchParams.get("plan") ?? "";
-  const spec = PAYMENT_PLANS[plan];
+  const spec = Object.hasOwn(PAYMENT_PLANS, plan) && PAYMENT_PLANS[plan];
   if (!spec) return json({ error: "unknown_plan" }, 400);
   const cfg = payConfig(env);
   if (!cfg.key || !cfg.prices[plan]) return json({ error: "payment_not_connected" }, 503);
+  for (const field of ["period", "interval", "billing"]) {
+    if (url.searchParams.getAll(field).some(value => value !== spec.billing)) return json({error:"wrong_interval"},400);
+  }
+  const buyer = await currentSession(request, env);
+  if (!buyer || !env.SHIPSITE_PROJECT_ID) return json({signedIn:false},401);
+  const id = crypto.randomUUID();
+  await env.DB.prepare(`INSERT INTO stripe_orders(id,project,mode,buyer,tier,period,price,cents,currency)
+    VALUES(?,?,?,?,?,?,?,?,'usd')`).bind(id,env.SHIPSITE_PROJECT_ID,cfg.mode,buyer.user_sub,plan,spec.billing,cfg.prices[plan],spec.cents).run();
   const meta = {
     shipsite_project_id: String(env.SHIPSITE_PROJECT_ID ?? ""),
     shipsite_tier_id: plan,
@@ -407,7 +421,10 @@ async function payCheckout(request, env) {
     success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/pricing/?checkout=canceled&plan=${encodeURIComponent(plan)}`,
     expires_at: String(Math.floor(Date.now() / 1000) + 7200),
-    "after_expiration[recovery][enabled]": "true",
+    client_reference_id: id,
+    customer_email: buyer.user_email,
+    "metadata[order_id]": id,
+    [`${metaPrefix}[metadata][order_id]`]: id,
     "metadata[shipsite_project_id]": meta.shipsite_project_id,
     "metadata[shipsite_tier_id]": meta.shipsite_tier_id,
     [`${metaPrefix}[metadata][shipsite_project_id]`]: meta.shipsite_project_id,
@@ -415,7 +432,9 @@ async function payCheckout(request, env) {
   };
   let session;
   try {
-    session = await stripeApi(cfg.key, "/checkout/sessions", params, "POST");
+    session = await provider(cfg.key, "/checkout/sessions", params, "POST");
+    if (!session.id || !session.url) throw new Error("missing_session");
+    await env.DB.prepare("UPDATE stripe_orders SET session=? WHERE id=?").bind(session.id,id).run();
   } catch (error) {
     return json({ error: "checkout_failed", message: String(error?.message ?? error) }, 502);
   }
@@ -424,7 +443,7 @@ async function payCheckout(request, env) {
       await storeWorkerEvent(env, "checkout_started", "/api/pay/checkout", {
         plan_id: plan,
         offer_id: "",
-        order_id: session.id,
+        order_id: await sha256Hex(id),
         provider: "stripe",
         test: cfg.mode === "test",
         ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
@@ -506,56 +525,108 @@ async function payWebhook(request, env) {
   let event;
   try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
   if (!env.DB) return json({ error: "events_unavailable" }, 503);
-  const stripeEventId = String(event?.id ?? "");
-  if (stripeEventId) {
-    // Handle each event once: a redelivery finds its id already applied.
-    const seen = await env.DB.prepare(
-      "SELECT id FROM shipsite_events WHERE json_extract(props, '$.stripe_event_id') = ? LIMIT 1",
-    ).bind(stripeEventId).first();
-    if (seen) return json({ received: true, duplicate: true });
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    return result ? json(result) : json({ error: "unverified_order" }, 409);
+  } catch {
+    return json({ error: "fulfillment_unavailable" }, 503);
   }
-  const type = String(event?.type ?? "");
-  const object = event?.data?.object ?? {};
-  const base = {
-    stripe_event_id: stripeEventId,
-    provider: "stripe",
-    test: cfg.mode === "test",
-  };
-  const tier = String(object.metadata?.shipsite_tier_id ?? object.metadata?.plan ?? "");
-  if (type === "checkout.session.completed" && object.payment_status !== "unpaid") {
-    const amountUsd = Number(object.amount_total ?? 0) / 100;
-    await storeWorkerEvent(env, "checkout_completed", "/api/pay/webhook", { ...base, plan: tier, amount_usd: amountUsd });
-    await storeWorkerEvent(env, "purchase", "/api/pay/webhook", {
-      ...base,
-      plan: tier,
-      billing_period: PAYMENT_PLANS[tier]?.billing ?? "",
-      amount_usd: amountUsd,
-      order_id: String(object.id ?? ""),
-      payment_intent: String(object.payment_intent ?? ""),
-      subscription: String(object.subscription ?? ""),
-    });
-    return json({ received: true });
+}
+
+async function entitlement(env, buyer) {
+  return env.DB.prepare(`SELECT tier AS plan, subscription FROM stripe_orders o
+    WHERE project=? AND mode=? AND buyer=? AND paid AND active AND NOT ended
+    AND EXISTS (SELECT 1 FROM stripe_payments p WHERE p.order_id=o.id AND p.expires>unixepoch() AND p.refunded<o.cents)
+    ORDER BY tier LIKE 'studio%' DESC, subscription IS NOT NULL DESC, cents DESC LIMIT 1`)
+    .bind(env.SHIPSITE_PROJECT_ID, payConfig(env).preview ? 'test' : 'live', buyer).first();
+}
+
+const stripeId = value => typeof value === 'string' ? value : value?.id ?? null;
+
+async function fulfillStripeEvent(event, env) {
+  const { type, created, livemode } = event;
+  const obj = event.data?.object;
+  const checkout = type === 'checkout.session.completed';
+  const subscription = ['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted'].includes(type);
+  const renewal = type === 'invoice.paid' && obj?.billing_reason === 'subscription_cycle';
+  const charge = type === 'charge.refunded';
+  const refund = charge || ['refund.created','refund.updated'].includes(type);
+  const ignored = { received: true, ignored: true };
+  if (!checkout && !subscription && !renewal && !refund) return ignored;
+  if (!event.id || !obj?.id || !Number.isSafeInteger(created)) return false;
+  const cfg = payConfig(env);
+  if (livemode !== !cfg.preview || (obj.livemode != null && obj.livemode !== livemode)) return ignored;
+  const project = env.SHIPSITE_PROJECT_ID;
+  const stmt = (sql, ...args) => env.DB.prepare(sql).bind(...args);
+  if (await stmt('SELECT event FROM stripe_receipts WHERE event=?', event.id).first()) return {received:true, duplicate:true};
+  const details = obj.parent?.subscription_details ?? obj.subscription_details;
+  const metas = [obj.metadata, details?.metadata].filter(Boolean);
+  if (metas.some(m => m.shipsite_project_id && m.shipsite_project_id !== project)) return ignored;
+  const sub = subscription ? obj.id : stripeId(obj.subscription ?? details?.subscription);
+  const intent = stripeId(obj.payment_intent ?? obj.payments?.data?.[0]?.payment?.payment_intent);
+  const chargeId = charge ? obj.id : stripeId(obj.charge);
+  const payment = refund && await stmt('SELECT * FROM stripe_payments WHERE intent=? OR charge=?', intent, chargeId).first();
+  const localId = m => m.order_id ?? m.shipsite_order_id ?? m.shipsite_local_order;
+  const id = payment?.order_id ?? metas.map(localId).find(Boolean);
+  const row = await stmt('SELECT * FROM stripe_orders WHERE project=? AND mode=? AND (id=? OR subscription=?)',project,livemode?'live':'test',id ?? null,sub).first();
+  if (!row) return metas.some(m => m.shipsite_project_id === project) ? false : ignored;
+  const customer = stripeId(obj.customer);
+  const spec = PAYMENT_PLANS[row.tier];
+  if (!row.session || !row.buyer || !row.price || spec?.billing !== row.period || spec.cents !== row.cents ||
+      obj.currency !== row.currency || (row.customer && customer && row.customer !== customer) ||
+      metas.some(m => (localId(m) && localId(m) !== row.id) || (m.shipsite_tier_id && m.shipsite_tier_id !== row.tier) || (m.plan && m.plan !== row.tier) || (m.buyer && m.buyer !== row.buyer))) return false;
+  const writes = [];
+  const digest = await sha256Hex(row.id);
+  function log(key, name, cents) {
+    const props = { provider:'stripe', order_id:digest, stripe_event_id:event.id, tier:row.tier, plan:row.tier, amount_usd:cents/100 };
+    writes.push(stmt(`INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING`, `stripe:${name}:${key}`,name,'/pricing/',JSON.stringify(props),new Date(created*1000).toISOString()));
   }
-  if (type === "charge.refunded") {
-    let plan = tier;
-    if (!plan && object.payment_intent) {
-      try { plan = String((await stripeApi(cfg.key, `/payment_intents/${object.payment_intent}`))?.metadata?.shipsite_tier_id ?? ""); } catch { plan = ""; }
+  if (refund) {
+    if (!payment || (intent && payment.intent !== intent) || (payment.charge && chargeId && chargeId !== payment.charge)) return false;
+    const refunds = charge ? obj.refunds?.data : [obj];
+    if (!refunds?.length) return false;
+    for (const r of refunds) {
+      if (r.status !== 'succeeded') continue;
+      if (!r.id || r.currency !== row.currency || !Number.isSafeInteger(r.amount) || r.amount <= 0 || r.amount > row.cents || (charge && stripeId(r.charge) !== chargeId)) return false;
+      writes.push(stmt('INSERT INTO stripe_refunds VALUES(?,?,?) ON CONFLICT(id) DO NOTHING',r.id,payment.id,r.amount));
+      log(r.id,'refund',r.amount);
     }
-    await storeWorkerEvent(env, "refund", "/api/pay/webhook", {
-      ...base,
-      plan,
-      amount_usd: Number(object.amount_refunded ?? 0) / 100,
-      order_id: String(object.payment_intent ?? ""),
-    });
-    return json({ received: true });
+    if (!writes.length) return ignored;
+    writes.push(stmt('UPDATE stripe_payments SET refunded=(SELECT SUM(cents) FROM stripe_refunds WHERE payment=?) WHERE id=?',payment.id,payment.id));
+  } else {
+    const recurring = spec.mode === 'subscription';
+    if (recurring !== Boolean(sub) || (row.subscription && sub !== row.subscription) || (recurring && !customer)) return false;
+    const items = (subscription ? obj.items : renewal ? obj.lines : obj.line_items)?.data;
+    const item = items?.[0];
+    if ((!checkout || items) && (items?.length !== 1 || stripeId(item.price ?? item.pricing?.price_details?.price) !== row.price || item.quantity !== 1)) return false;
+    if (subscription) {
+      if (!row.paid || !row.subscription || item.price.unit_amount !== row.cents || item.price.recurring?.interval !== row.period) return false;
+      const ended = type === 'customer.subscription.deleted' || obj.status === 'canceled';
+      writes.push(stmt(`UPDATE stripe_orders SET updated=?, active=?, ended=? WHERE id=? AND NOT ended AND (updated<=? OR ?=1)`,created,Number(obj.status==='active'),Number(ended),row.id,created,Number(ended)));
+    } else {
+      let expires, key;
+      if (checkout) {
+        const m = obj.metadata;
+        if (obj.id !== row.session || obj.client_reference_id !== row.id || obj.mode !== spec.mode || obj.payment_status !== 'paid' || obj.amount_total !== row.cents || m?.shipsite_project_id !== project || localId(m)!==row.id || m.shipsite_tier_id !== row.tier || (!recurring && !intent)) return false;
+        const end = new Date(created*1000);
+        if (row.period === 'none') end.setUTCDate(end.getUTCDate()+30);
+        else end.setUTCMonth(end.getUTCMonth()+(row.period === 'year'?12:1));
+        expires = obj.subscription?.current_period_end ?? end.getTime()/1000;
+        key = row.id;
+        writes.push(stmt('UPDATE stripe_orders SET paid=1,customer=?,subscription=? WHERE id=? AND NOT paid',customer,sub,row.id));
+        log(key,'checkout_completed',row.cents);
+      } else {
+        if (!row.paid || !row.subscription || obj.status !== 'paid' || obj.amount_paid !== row.cents || !item.period?.end) return false;
+        expires = item.period.end;
+        key = obj.id;
+      }
+      writes.push(stmt('INSERT INTO stripe_payments(id,order_id,intent,charge,expires) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING',key,row.id,intent,chargeId,expires));
+      log(key,'purchase',row.cents);
+    }
   }
-  if (type === "customer.subscription.deleted") {
-    // End of the paid period: with no account store yet there is no
-    // entitlement row to end — the period was paid for, so no refund row.
-    console.warn(`subscription_ended:${stripeEventId}:${tier}`);
-    return json({ received: true });
-  }
-  return json({ received: true });
+  writes.push(stmt('INSERT INTO stripe_receipts VALUES(?,?) ON CONFLICT(event) DO NOTHING',event.id,row.id));
+  await env.DB.batch(writes);
+  return {received:true};
 }
 
 async function storeContact(request, env) {
@@ -576,81 +647,19 @@ async function storeContact(request, env) {
   return json({ ok: true, id });
 }
 
-// --- Google sign-in (the owner's own client; accounts and sessions in D1) ---
-// Signed-in state is a session row keyed by the SHA-256 of an opaque cookie
-// token; the browser never sees the hash, only the token. When
-// GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are absent every route keeps its
-// not-connected answer, so nothing changes until the owner's client is on the
-// Worker — then the same routes sign visitors in.
-
 const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
-const STATE_COOKIE = "shipsite_oauth_state";
-const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
-
 function getCookie(request, name) {
   const match = new RegExp(`(?:^|;\\s*)${name}=([^;]*)`).exec(String(request.headers.get("cookie") ?? ""));
-  return match ? decodeURIComponent(match[1]) : "";
+  try { return match ? decodeURIComponent(match[1]) : ""; } catch { return ""; }
 }
 
 function hexOf(buffer) {
   return [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function randomHex(bytes = 32) {
-  return hexOf(crypto.getRandomValues(new Uint8Array(bytes)));
-}
-
 async function sha256Hex(text) {
   return hexOf(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
-}
-
-function b64urlDecode(part) {
-  const padded = part.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (part.length % 4)) % 4);
-  return Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
-}
-
-function b64urlJson(part) {
-  return JSON.parse(new TextDecoder().decode(b64urlDecode(part)));
-}
-
-let googleJwksCache = null;
-async function googleJwks() {
-  if (googleJwksCache && googleJwksCache.until > Date.now()) return googleJwksCache.jwks;
-  const response = await fetch("https://www.googleapis.com/oauth2/v3/certs", { cache: "no-store" });
-  if (!response.ok) throw new Error("jwks_unavailable");
-  const jwks = await response.json();
-  const maxAge = Number(/max-age=(\d+)/.exec(response.headers.get("cache-control") ?? "")?.[1] ?? 3600);
-  googleJwksCache = { jwks, until: Date.now() + Math.min(maxAge, 86400) * 1000 };
-  return jwks;
-}
-
-/** Checks a Google id_token: RS256 signature against Google's published keys, iss, aud, exp and our nonce. */
-async function verifyGoogleIdToken(env, idToken, expectedNonce) {
-  const parts = String(idToken).split(".");
-  if (parts.length !== 3) throw new Error("id_token_malformed");
-  const header = b64urlJson(parts[0]);
-  const claims = b64urlJson(parts[1]);
-  if (header.alg !== "RS256") throw new Error("id_token_alg");
-  const jwks = await googleJwks();
-  const jwk = (jwks.keys ?? []).find((key) => key.kid === header.kid);
-  if (!jwk) throw new Error("id_token_kid");
-  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, key, b64urlDecode(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
-  if (!ok) throw new Error("id_token_signature");
-  const now = Math.floor(Date.now() / 1000);
-  if (typeof claims.exp !== "number" || claims.exp < now - 60) throw new Error("id_token_expired");
-  const audOk = Array.isArray(claims.aud) ? claims.aud.includes(env.GOOGLE_CLIENT_ID) : claims.aud === env.GOOGLE_CLIENT_ID;
-  if (!audOk) throw new Error("id_token_audience");
-  if (claims.iss !== "accounts.google.com" && claims.iss !== "https://accounts.google.com") throw new Error("id_token_issuer");
-  if (claims.nonce !== expectedNonce) throw new Error("id_token_nonce");
-  return claims;
-}
-
-/** One place a visitor may be sent: their own site, a path on this origin. */
-function safeReturnTo(value) {
-  const path = String(value ?? "/");
-  return path.startsWith("/") && !path.startsWith("//") ? path : "/";
 }
 
 function cookiesResponse(init, cookies) {
@@ -668,89 +677,24 @@ function sessionCookies(token, maxAge) {
   ];
 }
 
-async function googleStart(request, env) {
-  const url = new URL(request.url);
-  const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
-  const state = await randomHex();
-  const nonce = await randomHex();
-  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-  authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-  authorize.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
-  authorize.searchParams.set("response_type", "code");
-  authorize.searchParams.set("scope", "openid email profile");
-  authorize.searchParams.set("state", state);
-  authorize.searchParams.set("nonce", nonce);
-  const pending = `${STATE_COOKIE}=${encodeURIComponent(JSON.stringify({ state, nonce, returnTo }))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`;
-  return cookiesResponse({ status: 302, headers: { Location: authorize.toString() } }, [pending]);
-}
-
-async function googleCallback(request, env) {
-  const url = new URL(request.url);
-  const code = url.searchParams.get("code");
-  const state = url.searchParams.get("state");
-  let pending = null;
-  try { pending = JSON.parse(getCookie(request, STATE_COOKIE)); } catch { /* missing or corrupt */ }
-  const stateOk = Boolean(code && pending && state && pending.state === state && typeof pending.nonce === "string");
-  const fail = (reason) => cookiesResponse(
-    { status: 302, headers: { Location: `${safeReturnTo(pending?.returnTo)}?auth=${reason}` } },
-    [`${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`],
-  );
-  if (!stateOk) return fail("state");
-  let tokens = null;
-  try {
-    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        code,
-        client_id: env.GOOGLE_CLIENT_ID,
-        client_secret: env.GOOGLE_CLIENT_SECRET,
-        redirect_uri: `${url.origin}/api/auth/google/callback`,
-        grant_type: "authorization_code",
-      }),
-    });
-    if (tokenResponse.ok) tokens = await tokenResponse.json();
-  } catch { /* network failure below */ }
-  if (!tokens?.id_token) return fail("token");
-  let claims = null;
-  try { claims = await verifyGoogleIdToken(env, tokens.id_token, pending.nonce); } catch { return fail("verify"); }
-  if (!env.DB) return fail("unavailable");
-  const googleSub = String(claims.sub ?? "");
-  const email = String(claims.email ?? "");
-  if (!googleSub || !email) return fail("account");
-  const now = new Date().toISOString();
-  try {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_users (google_sub, email, name, picture, created_at, last_seen_at) VALUES (?1, ?2, ?3, ?4, ?5, ?5) ON CONFLICT(google_sub) DO UPDATE SET email = ?2, name = ?3, picture = ?4, last_seen_at = ?5",
-    ).bind(googleSub, email, claims.name ? String(claims.name) : null, claims.picture ? String(claims.picture) : null, now).run();
-    const token = await randomHex(32);
-    const tokenHash = await sha256Hex(token);
-    await env.DB.prepare(
-      "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, created_at, expires_at) VALUES (?1, ?1, ?2, ?3, ?4, ?5)",
-    ).bind(tokenHash, googleSub, email, now, new Date(Date.now() + SESSION_TTL_SECONDS * 1000).toISOString()).run();
-    return cookiesResponse(
-      { status: 303, headers: { Location: safeReturnTo(pending.returnTo) } },
-      [...sessionCookies(token, SESSION_TTL_SECONDS), `${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`],
-    );
-  } catch {
-    return fail("store");
-  }
+async function currentSession(request, env) {
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token) return null;
+  return env.DB.prepare("SELECT user_sub,user_email FROM shipsite_sessions WHERE token_hash=? AND expires_at>?")
+    .bind(await sha256Hex(token), new Date().toISOString()).first();
 }
 
 async function authMe(request, env) {
-  const token = getCookie(request, SESSION_COOKIE);
-  if (!token) return json({ signedIn: false }, 401);
-  if (!env.DB) return json({ error: "auth_unavailable" }, 503);
   try {
-    const row = await env.DB.prepare(
-      "SELECT s.user_sub, s.user_email, u.name, u.picture FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.google_sub = s.user_sub WHERE s.token_hash = ?1 AND s.expires_at > ?2",
-    ).bind(await sha256Hex(token), new Date().toISOString()).first();
+    const row = await currentSession(request, env);
     if (!row) return json({ signedIn: false }, 401);
+    const profile = await env.DB.prepare("SELECT name,picture FROM shipsite_users WHERE google_sub=?").bind(row.user_sub).first();
+    const access = await entitlement(env, row.user_sub);
     return json({
       signedIn: true,
-      user: { email: row.user_email, name: row.name ?? null, picture: row.picture ?? null },
-      plan: "free",
-      subscription: false,
+      user: { email: row.user_email, name: profile?.name ?? null, picture: profile?.picture ?? null },
+      plan: access?.plan ?? "free",
+      subscription: Boolean(access?.subscription),
     });
   } catch {
     return json({ error: "auth_unavailable" }, 503);
@@ -759,12 +703,12 @@ async function authMe(request, env) {
 
 async function authLogout(request, env) {
   const token = getCookie(request, SESSION_COOKIE);
-  if (token && env.DB) {
+  if (token) {
     try {
       await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(await sha256Hex(token)).run();
-    } catch { /* the cookies are cleared regardless */ }
+    } catch { return json({ error: "auth_unavailable" }, 503); }
   }
-  const wantsHtml = request.headers.get("x-requested-with") !== "fetch" && (request.headers.get("accept") ?? "").includes("text/html");
+  const wantsHtml = request.headers.get("sec-fetch-mode") === "navigate" || request.headers.get("x-requested-with") !== "fetch" && (request.headers.get("accept") ?? "").includes("text/html");
   if (wantsHtml) {
     return cookiesResponse({ status: 303, headers: { Location: "/" } }, sessionCookies("", 0));
   }
@@ -777,39 +721,16 @@ async function handleApi(request, env) {
   const method = request.method.toUpperCase();
   if (method === "OPTIONS") return new Response(null, { status: 204, headers: { Allow: "GET, POST, PATCH, DELETE, OPTIONS" } });
 
-  if (path === "/api/auth/config" && method === "GET") {
-    // QA reads exactly this one key. true only once Google sign-in is configured.
-    return json({ sign_in_ready: googleConnected(env) });
-  }
   if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
-  if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
-  if (path === "/api/auth/google/start" && method === "GET") {
-    if (!googleConnected(env)) {
-      const body = { error: "google_auth_not_configured" };
-      if (request.headers.get("accept")?.includes("text/html")) {
-        return new Response(null, { status: 302, headers: { Location: "/contact/?auth=not_connected", "Cache-Control": "private, no-store" } });
-      }
-      return json(body, 409);
-    }
-    return googleStart(request, env);
-  }
-  if (path === "/api/auth/google/callback" && method === "GET") {
-    if (!googleConnected(env)) {
-      if (request.headers.get("accept")?.includes("text/html")) {
-        return new Response(null, { status: 302, headers: { Location: "/contact/?auth=not_connected", "Cache-Control": "private, no-store" } });
-      }
-      return json({ error: "google_auth_not_configured" }, 409);
-    }
-    return googleCallback(request, env);
-  }
+  if (path === "/api/auth/logout" && ["GET", "POST"].includes(method)) return authLogout(request, env);
   if (path === "/api/pay/plan" && method === "GET") {
     return json({
       tier: "free",
       billing_period: "none",
       limits: FREE_LIMITS,
-      checkout: payConfig(env).key ? "available" : "disabled",
+      checkout: salesOpen && payConfig(env).key ? "available" : "disabled",
       payment: paymentConnected(env) ? "connected" : "not_connected",
-      auth: googleConnected(env) ? "connected" : "not_connected",
+      auth: (env.SHIPSITE_SIGN_IN_BROKER && env.SHIPSITE_SIGN_IN_BROKER_KEY) ? "connected" : "not_connected",
     });
   }
   if (path === "/api/pay/status" && method === "GET") return payStatus(env);
@@ -856,6 +777,13 @@ export default {
     if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
     const api = await handleApi(request, env);
     if (api) return api;
     // Canonical-host hygiene (production only, static public pages only):
