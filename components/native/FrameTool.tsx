@@ -81,7 +81,9 @@ export default function FrameTool({
   t,
   heading,
   intro,
+  home = false,
 }: {
+  home?: boolean;
   t: UiStrings;
   heading: string;
   intro: string;
@@ -532,6 +534,17 @@ export default function FrameTool({
 
   // One video element serves load, seek, the preview and the batch; the
   // frame itself is drawn to a canvas and shown as the result's picture.
+  const sampleAction = (
+    <button
+      type="button"
+      className="quiet-link"
+      data-shipsite-example=""
+      onClick={loadSample}
+    >
+      {t.trySample}
+    </button>
+  );
+
   return (
     <section className="ss-hero ss-hero-tool" id="extractor" aria-label={t.heroLabel}>
       <div className="ss-hero-head">
@@ -574,12 +587,12 @@ export default function FrameTool({
             }}
           >
             {!hasVideo && (
-              <label
-                htmlFor="frame-video"
+              <div
                 className={"ss-drop" + (dragOver ? " is-drag" : "")}
                 data-dropzone=""
                 onClick={(e) => {
-                  // Clicking anywhere in the zone must open the file picker,
+                  if ((e.target as Element).closest("[data-shipsite-example]")) return;
+                  // Clicking anywhere else in the zone opens the file picker,
                   // even where the browser does not forward label activation
                   // to the hidden input (edge cases seen in the field).
                   e.preventDefault();
@@ -608,8 +621,14 @@ export default function FrameTool({
                 </svg>
                 <p className="ss-drop-title">{t.toolZoneTitle}</p>
                 <p className="ss-drop-hint">{t.toolZoneHint}</p>
-                <span className="file ss-drop-choose">{t.chooseFile}</span>
-              </label>
+                <label htmlFor="frame-video" className="file ss-drop-choose">{t.chooseFile}</label>
+                {home && (
+                  <>
+                    {sampleAction}
+                    <p className="ss-drop-hint">Enter a time, extract the frame, then save it as a PNG.</p>
+                  </>
+                )}
+              </div>
             )}
             {pickHint && !hasVideo && (
               <p className="ss-drop-hint" role="status">{t.pickHint}</p>
@@ -759,7 +778,7 @@ export default function FrameTool({
                 seekTo(tsValue);
               }}
             >
-              {hasVideo ? t.seekFrame : t.seekNotReady}
+              {hasVideo || home ? t.seekFrame : t.seekNotReady}
             </button>
           </div>
 
@@ -935,16 +954,7 @@ export default function FrameTool({
       </div>
 
       <div className="ss-hero-intro">
-        <p>
-          <button
-            type="button"
-            className="quiet-link"
-            data-shipsite-example=""
-            onClick={loadSample}
-          >
-            {t.trySample}
-          </button>
-        </p>
+        {(!home || hasVideo) && <p>{sampleAction}</p>}
         <p>{intro}</p>
       </div>
     </section>

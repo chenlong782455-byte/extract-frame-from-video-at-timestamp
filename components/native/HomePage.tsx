@@ -353,7 +353,7 @@ export default function HomePage({ route, content, config }: import("@/component
     <div className="wrap">
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
-        <FrameTool t={t} heading={c.h1} intro={c.heroText} />
+        <FrameTool home t={t} heading={c.h1} intro={c.heroText} />
 
         <div className="ss-body">
           {c.handoff ? (
