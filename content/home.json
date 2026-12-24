@@ -71,7 +71,7 @@
         },
         {
           "title": "Tutorial and documentation images",
-          "body": "Show the exact screen state at a given second instead of a blurry phone photo of your monitor — for a clean still of an exact moment, a [video screenshot](/video-screenshot/) of the frame beats any pause-and-capture."
+          "body": "Capture a [video screenshot](/video-screenshot/) at the exact moment a menu opens, without the player controls covering your instructions."
         },
         {
           "title": "Storyboard and reference frames",
@@ -86,7 +86,7 @@
     {
       "id": "formats",
       "title": "Formats and frame accuracy",
-      "body": "Everything the tool saves is listed below — nothing is upsold. The [video to png](/video-to-png/) page frames the same lossless export on its own.",
+      "body": "Everything the tool saves is listed below — nothing is upsold. For a lossless still at the original resolution, use [Video to PNG](/video-to-png/).",
       "items": [
         {
           "title": "Under the hood",
@@ -98,7 +98,7 @@
         },
         {
           "title": "4K sources",
-          "body": "Working from 3840×2160 footage? The [4K video frame extractor](/4k-video-frame-extractor/) is the same tool preset for native-size 4K export, frame-time readouts and batch ZIP."
+          "body": "Use the [4K video frame extractor](/4k-video-frame-extractor/) to save frames at the full 3840×2160 resolution of your footage, check frame times or download a batch as a ZIP."
         },
         {
           "title": "Where the depth lives",
@@ -186,7 +186,7 @@
     },
     {
       "question": "Will the extracted frame be blurry?",
-      "answer": "No. The frame is the video's own decoded picture, saved losslessly as a PNG at native resolution — any blur in it, motion blur included, was already in the source. The [video to PNG](/video-to-png/) page frames that same lossless export on its own."
+      "answer": "No. The frame is the video's own decoded picture, saved losslessly as a PNG at native resolution — any blur in it, motion blur included, was already in the source."
     },
     {
       "question": "Can I extract multiple frames at once?",
