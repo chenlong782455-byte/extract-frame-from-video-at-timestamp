@@ -52,7 +52,7 @@
         },
         {
           "title": "Why this beats screenshotting the player",
-          "body": "A player-window screenshot captures your screen's resolution, minus any player controls that leaked into the shot — a 1080p screen cannot hold a 3840×2160 frame, so a 4K screenshot of a player is always downscaled. Extracting decodes the original frame data, so the export is as sharp as the footage itself. If what you want is a clean published still with no player interface, [the video screenshot page](/video-screenshot/) covers that framing of the same job."
+          "body": "A player-window screenshot captures your screen's resolution, minus any player controls that leaked into the shot — a 1080p screen cannot hold a 3840×2160 frame, so a 4K screenshot of a player is always downscaled. Extracting decodes the original frame data, so the export is as sharp as the footage itself. For a clean still with no player interface, see the [video screenshot](/video-screenshot/) guide."
         }
       ]
     },
