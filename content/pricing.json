@@ -163,28 +163,60 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://framefromvideo.com/pricing/#pro",
-        "name": "Pro",
-        "description": "Cloud frame extraction for videos a browser cannot hold: 1,500 cloud frames a month.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Extract Frame From Video At Timestamp"
-        },
+        "@type": "SoftwareApplication",
+        "@id": "https://framefromvideo.com/#tool",
+        "name": "Extract Frame From Video At Timestamp",
+        "url": "https://framefromvideo.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
         "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "url": "https://framefromvideo.com/pricing/",
+            "description": "On-device browser tools, no account required."
+          },
           {
             "@type": "Offer",
             "name": "Pro monthly",
             "price": "9.00",
             "priceCurrency": "USD",
-            "url": "https://framefromvideo.com/pricing/"
+            "url": "https://framefromvideo.com/pricing/",
+            "description": "Renews monthly until cancelled. 1,500 cloud frames per month."
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
             "price": "90.00",
             "priceCurrency": "USD",
-            "url": "https://framefromvideo.com/pricing/"
+            "url": "https://framefromvideo.com/pricing/",
+            "description": "Billed yearly ($7.50/month). Renews yearly until cancelled. 1,500 cloud frames per month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio monthly",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "url": "https://framefromvideo.com/pricing/",
+            "description": "Renews monthly until cancelled. 4,000 cloud frames per month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "190.00",
+            "priceCurrency": "USD",
+            "url": "https://framefromvideo.com/pricing/",
+            "description": "Billed yearly ($15.83/month). Renews yearly until cancelled. 3,700 cloud frames per month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Cloud Pass",
+            "price": "12.00",
+            "priceCurrency": "USD",
+            "url": "https://framefromvideo.com/pricing/",
+            "description": "One-time payment for 2,500 cloud frames valid for 30 days. No renewal."
           }
         ]
       },
