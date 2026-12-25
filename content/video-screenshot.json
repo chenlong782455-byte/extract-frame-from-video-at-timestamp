@@ -29,7 +29,7 @@
     {
       "id": "why-player-screenshot-loses",
       "title": "Why a player screenshot loses resolution",
-      "body": "A player never shows you more pixels than your window holds. It scales the video to fit, lays its controls on top, and hands your screenshot key a picture that has already been resized once and compressed once — and the capture compresses it again. Every one of those steps throws away resolution the file still has. That is why a player screenshot of 4K footage taken on a 1080p screen tops out at 1080p: 3840×2160 cannot fit where only 1920×1080 exists. When you capture frame from video data directly instead, none of those steps happen — the export is as sharp as the footage itself, whatever your screen size.",
+      "body": "A player never shows you more pixels than your window holds. It scales the video to fit, lays its controls on top, and hands your screenshot key a picture that has already been resized once and compressed once — and the capture compresses it again. Every one of those steps throws away resolution the file still has. That is why a player screenshot of [4K footage](/4k-video-frame-extractor/) taken on a 1080p screen tops out at 1080p: 3840×2160 cannot fit where only 1920×1080 exists. When you capture frame from video data directly instead, none of those steps happen — the export is as sharp as the footage itself, whatever your screen size.",
       "items": [
         {
           "title": "Where the pixels go",
