@@ -10,6 +10,7 @@
  * through SiteEvents, so this file adds none.
  */
 
+import { AccountArea } from "@/components/AccountArea";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
@@ -28,12 +29,9 @@ export function SiteHeader({
   const path = currentPath ?? routePath;
   const current = (href: string) => (path === href ? "page" : undefined);
   const guides = config.navGroups?.[0]?.items ?? [];
-  // Free-first launch: no account control anywhere — free use needs no
-  // account. When the owner connects Google sign-in (lib/site-config.json
-  // freeFirstLaunch clears), restore the header's account area from
-  // components/AccountArea.tsx as the header's "actions" slot.
   return (
     <Header
+      actions={<AccountArea />}
       brand={
         <Brand
           name={BRAND_NAME}
@@ -90,6 +88,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
                 <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
+            {group.title === "Site" ? (
+              <li>
+                <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your plan</a>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ))}

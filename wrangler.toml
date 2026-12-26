@@ -71,18 +71,14 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-d3e1427c-127-extract-frame-f.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://framefromvideo.com"
 SHIPSITE_ENVIRONMENT = "production"
-# This site's own live Stripe catalog does not exist yet (the owner's live
-# key is not added and go-live has not happened). These are the price-id
-# slots the Worker reads in production; they are filled with the live price
-# ids when the live products are created at go-live, never with the test ids.
 SHIPSITE_PROJECT_ID = "prj_d3e1427c-127"
-PAYMENT_PRICE_PRO = ""
-PAYMENT_PRICE_PRO_ANNUAL = ""
-PAYMENT_PRICE_STUDIO = ""
-PAYMENT_PRICE_STUDIO_ANNUAL = ""
-PAYMENT_PRICE_CLOUD_PASS = ""
+PAYMENT_PRICE_PRO = "price_1UqpDWFFhX6zCE3HHamBivhc"
+PAYMENT_PRICE_PRO_ANNUAL = "price_1UqpDXFFhX6zCE3Hy8vQY9FE"
+PAYMENT_PRICE_STUDIO = "price_1UqpDXFFhX6zCE3HEp2t5lEu"
+PAYMENT_PRICE_STUDIO_ANNUAL = "price_1UqpDXFFhX6zCE3Hl4tQQxTE"
+PAYMENT_PRICE_CLOUD_PASS = "price_1UqpDYFFhX6zCE3H0YUz9RFx"
 
 [[env.production.d1_databases]]
 binding = "DB"
