@@ -12,6 +12,11 @@
   ],
   "sections": [
     {
+      "id": "best-way",
+      "title": "The best way to extract frames from a video",
+      "body": "For a still you will publish, the best way to extract frames from a video is to decode the frame from the file at the time you type, at the video's own size, with no player chrome in the picture. Open the [frame extractor](/), pick a local video, type the timestamp, and save a PNG. The tool shows the time you asked for and the time of the frame it actually saved, so you can check the result. If you need a still on a steady beat instead of one moment, the same page's fixed-interval batch pulls those frames from the loaded video and downloads a ZIP; the interval is in seconds, 0.1 or more. A player screenshot is only for a rough note. FFmpeg is the better way when the job is already a script or a pile of files — the [ffmpeg extract frames from video](/ffmpeg-extract-frame/) guide has those commands."
+    },
+    {
       "id": "four-ways",
       "title": "The four ways, at a glance",
       "body": "Each method gets you a still image from a video. They differ in speed, quality and setup — pick by the job in front of you.",

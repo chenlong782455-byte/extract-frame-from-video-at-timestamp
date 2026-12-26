@@ -303,7 +303,7 @@
       "description": "Player screenshots, frame-by-frame stepping, FFmpeg, or a browser tool: compare four ways to extract frames from video and pick the right one for your job.",
       "index": true,
       "navLabel": "Extract Frames Guide",
-      "lastModified": "2026-12-15",
+      "lastModified": "2026-12-26",
       "canonical": "/how-to-extract-frames-from-video/"
     },
     {
