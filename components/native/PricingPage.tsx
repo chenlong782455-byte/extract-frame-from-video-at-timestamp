@@ -113,6 +113,10 @@ export default function PricingPage({
             <p className="section-body prose" style={{ maxWidth: "65ch" }}>
               <InlineText text={plans.body} />
             </p>
+            <p className="smallprint">
+              <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your plan</a>
+              {" "}— change the card, read invoices, or cancel a subscription. The same control is in the account menu.
+            </p>
             <div className="plans" role="list">
               {(plans.items ?? []).map((p) => {
                 const tiers: Record<string, string> = {

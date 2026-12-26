@@ -88,6 +88,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
                 <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
+            {group.title === "Site" ? (
+              <li>
+                <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your plan</a>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ))}

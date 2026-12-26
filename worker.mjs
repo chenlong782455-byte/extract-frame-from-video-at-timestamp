@@ -486,15 +486,41 @@ async function payReturn(request, env) {
   return new Response(null, { status: 303, headers });
 }
 
+async function portalCustomerForRequest(request, env, cfg) {
+  const orderCookie = getCookie(request, "ss_order");
+  if (orderCookie && /^cs_(test|live)_/.test(orderCookie)) {
+    try {
+      const customer = String((await stripeApi(cfg.key, `/checkout/sessions/${encodeURIComponent(orderCookie)}`))?.customer ?? "");
+      if (customer) return customer;
+    } catch { /* fall through to the signed-in order */ }
+  }
+  if (!env.DB) return "";
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token || !/^[A-Za-z0-9_-]{16,128}$/.test(token)) return "";
+  const tokenHash = await sha256Hex(token);
+  const session = await env.DB.prepare(
+    "SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash=? LIMIT 1",
+  ).bind(tokenHash).first();
+  if (!session) return "";
+  const expires = Date.parse(String(session.expires_at ?? ""));
+  if (!Number.isFinite(expires) || expires <= Date.now()) return "";
+  const project = String(env.SHIPSITE_PROJECT_ID ?? "");
+  if (!project || !session.user_sub) return "";
+  const live = cfg.mode === "live" ? 1 : 0;
+  const row = await env.DB.prepare(
+    `SELECT customer FROM stripe_orders
+      WHERE project=? AND live=? AND paid=1 AND customer IS NOT NULL AND customer != ''
+        AND (buyer=? OR buyer=?)
+      ORDER BY paid_at DESC LIMIT 1`,
+  ).bind(project, live, session.user_sub, String(session.user_email ?? "")).first();
+  return String(row?.customer ?? "");
+}
+
 async function payPortal(request, env) {
   const url = new URL(request.url);
   const cfg = payConfig(env);
   if (!cfg.key) return json({ error: "payment_not_connected" }, 503);
-  const orderId = /(?:^|;\s*)ss_order=([^;]+)/.exec(String(request.headers.get("cookie") ?? ""))?.[1];
-  let customer = "";
-  if (orderId && /^cs_(test|live)_/.test(orderId)) {
-    try { customer = String((await stripeApi(cfg.key, `/checkout/sessions/${encodeURIComponent(orderId)}`))?.customer ?? ""); } catch { customer = ""; }
-  }
+  const customer = await portalCustomerForRequest(request, env, cfg);
   if (!customer) {
     if (wantsHtml(request)) return new Response(null, { status: 302, headers: { Location: "/pricing/?billing=manage", "Cache-Control": "private, no-store" } });
     return json({ error: "purchase_not_found" }, 401);
