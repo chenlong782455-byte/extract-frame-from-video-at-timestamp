@@ -548,7 +548,12 @@ export default function FrameTool({
   return (
     <section className="ss-hero ss-hero-tool" id="extractor" aria-label={t.heroLabel}>
       <div className="ss-hero-head">
-        <h1>{heading}</h1>
+        {home ? (
+          <div>
+            <h1>{heading}</h1>
+            <p className="ss-drop-hint">{intro}</p>
+          </div>
+        ) : <h1>{heading}</h1>}
       </div>
 
       <div className="ss-tool" ref={toolRef} id="tool" data-instrument="" data-state={state}>
@@ -622,12 +627,7 @@ export default function FrameTool({
                 <p className="ss-drop-title">{t.toolZoneTitle}</p>
                 <p className="ss-drop-hint">{t.toolZoneHint}</p>
                 <label htmlFor="frame-video" className="file ss-drop-choose">{t.chooseFile}</label>
-                {home && (
-                  <>
-                    {sampleAction}
-                    <p className="ss-drop-hint">Enter a time, extract the frame, then save it as a PNG.</p>
-                  </>
-                )}
+                {home && sampleAction}
               </div>
             )}
             {pickHint && !hasVideo && (
@@ -953,10 +953,12 @@ export default function FrameTool({
         </div>
       </div>
 
-      <div className="ss-hero-intro">
-        {(!home || hasVideo) && <p>{sampleAction}</p>}
-        <p>{intro}</p>
-      </div>
+      {(!home || hasVideo) && (
+        <div className="ss-hero-intro">
+          <p>{sampleAction}</p>
+          {!home && <p>{intro}</p>}
+        </div>
+      )}
     </section>
   );
 }

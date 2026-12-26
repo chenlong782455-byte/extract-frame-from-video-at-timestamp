@@ -2,8 +2,7 @@
   "title": "Extract Frame From Video at Timestamp – Free, No Upload",
   "description": "Extract a frame from any local video at an exact timestamp in your browser. Full-resolution PNG, batch ZIP, nothing uploaded, no account — free.",
   "h1": "Extract frame from video at timestamp",
-  "heroText": "Paste nothing, upload nothing: pick a local video, type the timecode, and save that exact frame as a full-resolution PNG — right here in your browser, free, with no sign-up. Need many frames at once? Extract them in a batch and download a ZIP.",
-  "handoff": "The extractor above is live — drop a video in, type the timecode, and save that exact frame; everything below explains the details.",
+  "heroText": "Free in your browser. No upload or sign-up.",
   "ctas": [
     {
       "label": "Extract a frame now",
@@ -20,7 +19,7 @@
     {
       "id": "ai-direct-answer",
       "title": "Short answer",
-      "body": "To extract a frame at an exact timestamp, open the video in the tool above, type the timecode (for example 00:04:17.500), and save the decoded frame as a full-resolution PNG — the tool shows the requested time and the actual frame time it lands on as two separate readouts, so you can verify the result yourself; the frame-number arithmetic behind that example is in the conversion section below."
+      "body": "In the [frame extractor](#tool), choose a local video longer than 4 minutes and 17.5 seconds. Type or paste 00:04:17.500 and select Extract frame. Compare the requested time with the actual frame time, then save one PNG at the video’s original resolution. For several frames, choose Pasted timestamps under More options to download the JPGs together in one ZIP."
     },
     {
       "id": "exact-timestamp",

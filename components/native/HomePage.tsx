@@ -16,6 +16,7 @@ function InlineText({ text }: { text: Inline }): ReactNode {
         const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (m) {
           const href = m[2];
+          if (href.startsWith("#")) return <a key={i} href={href}>{m[1]}</a>;
           return href.startsWith("/") ? (
             <Link key={i} href={href}>{m[1]}</Link>
           ) : (
@@ -186,7 +187,7 @@ function PrivacyFigure() {
 function AnswerFigure() {
   return (
     <figure className="ss-figure">
-      <svg viewBox="0 0 730 122" role="img" aria-label="One timecode through the tool: 00:04:17.500 becomes 4.200 s, times 30 fps, frame 126, saved as a full-resolution PNG">
+      <svg viewBox="0 0 730 122" role="img" aria-label="One timecode through the tool: 00:04:17.500 becomes 257.500 s, times 30 fps, frame 7725, saved as a full-resolution PNG">
         <rect className="fx-box" x="8" y="34" width="190" height="54" rx="10" />
         <text x="103" y="57" textAnchor="middle">00:04:17.500</text>
         <text className="fx-sub" x="103" y="76" textAnchor="middle">the timecode you type</text>
@@ -195,17 +196,17 @@ function AnswerFigure() {
           <polygon points="240,55 254,61 240,67" />
         </g>
         <rect className="fx-box" x="262" y="34" width="190" height="54" rx="10" />
-        <text x="357" y="57" textAnchor="middle">4.200 s × 30 fps</text>
+        <text x="357" y="57" textAnchor="middle">257.500 s × 30 fps</text>
         <text className="fx-sub" x="357" y="76" textAnchor="middle">time × frame rate</text>
         <g className="fx-flow">
           <line x1="452" y1="61" x2="494" y2="61" />
           <polygon points="494,55 508,61 494,67" />
         </g>
         <rect className="fx-inner" x="516" y="34" width="206" height="54" rx="10" />
-        <text x="619" y="57" textAnchor="middle">frame 126</text>
+        <text x="619" y="57" textAnchor="middle">frame 7725</text>
         <text className="fx-sub" x="619" y="76" textAnchor="middle">saved as a full-resolution PNG</text>
       </svg>
-      <figcaption>One timecode, one frame: the readout the tool shows for 00:04:17.500.</figcaption>
+      <figcaption>This example assumes a constant 30 fps and counts frames from zero.</figcaption>
     </figure>
   );
 }
@@ -341,7 +342,6 @@ export default function HomePage({ route, content, config }: import("@/component
     description: string;
     h1: string;
     heroText: string;
-    handoff?: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
     sections: Section[];
     faq: Array<{ question: string; answer: string }>;
@@ -356,11 +356,6 @@ export default function HomePage({ route, content, config }: import("@/component
         <FrameTool home t={t} heading={c.h1} intro={c.heroText} />
 
         <div className="ss-body">
-          {c.handoff ? (
-            <p className="ss-sec-lede ss-handoff">
-              <a href="#tool">{c.handoff}</a>
-            </p>
-          ) : null}
           {c.sections.map((s) => (
             <section key={s.id} id={s.id} className="ss-sec" aria-labelledby={`${s.id}-h`}>
               <h2 id={`${s.id}-h`}>{s.title}</h2>
