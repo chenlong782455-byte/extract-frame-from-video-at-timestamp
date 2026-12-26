@@ -405,6 +405,11 @@ async function payCheckout(request, env) {
   if (!env.DB || !env.SHIPSITE_PROJECT_ID) return json({ error: "payment_not_connected" }, 503);
   const buyer = await env.DB.prepare("SELECT user_sub FROM shipsite_sessions WHERE token_hash=? AND expires_at>?")
     .bind(await sha256Hex(getCookie(request, SESSION_COOKIE) || ""), new Date().toISOString()).first();
+  if (!buyer?.user_sub && request.headers.get("sec-fetch-mode") === "navigate") {
+    const login = new URL("/api/auth/google/start", url);
+    login.searchParams.set("returnTo", `/api/pay/checkout?plan=${plan}`);
+    return Response.redirect(login.href, 303);
+  }
   if (!buyer?.user_sub) return json({ error: "sign_in_required" }, 401);
   const orderId = crypto.randomUUID();
   await env.DB.prepare(`INSERT INTO stripe_orders(id,project,buyer,tier,period,price,cents,currency,live)
@@ -423,9 +428,13 @@ async function payCheckout(request, env) {
     expires_at: String(Math.floor(Date.now() / 1000) + 7200),
     client_reference_id: orderId,
     "metadata[order_id]": orderId,
+    "metadata[buyer]": buyer.user_sub,
+    "metadata[price]": cfg.prices[plan],
     [`${metaPrefix}[metadata][order_id]`]: orderId,
     "metadata[shipsite_project_id]": meta.shipsite_project_id,
     "metadata[shipsite_tier_id]": meta.shipsite_tier_id,
+    "metadata[shipsite_order_id]": orderId,
+    "metadata[shipsite_local_order]": orderId,
     [`${metaPrefix}[metadata][shipsite_project_id]`]: meta.shipsite_project_id,
     [`${metaPrefix}[metadata][shipsite_tier_id]`]: meta.shipsite_tier_id,
   };

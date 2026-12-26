@@ -115,8 +115,12 @@ export default function PricingPage({
             </p>
             <div className="plans" role="list">
               {(plans.items ?? []).map((p) => {
-                const offer =
-                  p.title === "Workflow, monthly" ? "workflow" : p.title === "Workflow, yearly" ? "workflow-annual" : null;
+                const tiers: Record<string, string> = {
+                  Pro: "pro", "Pro (yearly)": "pro-annual",
+                  Studio: "studio", "Studio (yearly)": "studio-annual",
+                  "Cloud Pass": "cloud-pass",
+                };
+                const offer = tiers[p.title];
                 return (
                   <article
                     key={p.title}
@@ -127,6 +131,12 @@ export default function PricingPage({
                   >
                     <h3>{p.title}</h3>
                     <p className="prose plan-body"><InlineText text={p.body} /></p>
+                    {offer && (
+                      <a href={`/api/pay/checkout?plan=${offer}`} data-shipsite-checkout="true"
+                        data-shipsite-cta="true" data-product={offer}>
+                        Get {p.title} — {p.body.split(/\. |,/)[0]}
+                      </a>
+                    )}
                   </article>
                 );
               })}
@@ -140,12 +150,6 @@ export default function PricingPage({
               through the <Link href="/contact/">contact form</Link>. Full terms
               on the <Link href="/refund/">refund policy</Link> page.
             </p>
-            {(plans.items ?? []).some((p) => p.title.startsWith("Workflow")) ? (
-              <p className="coming-soon" style={{ maxWidth: "65ch", marginTop: "16px" }}>
-                <span className="pill">Coming soon</span> Checkout is not open yet; the free
-                tools need no account.
-              </p>
-            ) : null}
           </section>
         ) : null}
 
