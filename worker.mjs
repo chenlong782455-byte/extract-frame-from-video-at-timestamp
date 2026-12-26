@@ -1,5 +1,6 @@
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { TRIAL_TASK_NAME } from "./backend/trial-task.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -237,6 +238,8 @@ const WORKER_ONLY_EVENTS = new Set([
   "refund",
   "checkout_started",
   "checkout_completed",
+  // trial_task is settled only by the Worker. A browser POST stores nothing.
+  TRIAL_TASK_NAME,
 ]);
 const eventRates = new Map();
 
